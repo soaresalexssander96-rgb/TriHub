@@ -537,6 +537,8 @@
   const MSG = 'Olá! Vi o site e quero saber mais.';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lead = {};
+  let chatStarted = false, waitingName = false;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const brl = (v, d = 0) => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:d, minimumFractionDigits:d});
@@ -569,7 +571,7 @@
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
     try { sessionStorage.setItem('introVisto', '1'); } catch(e) {}
-    startChat();
+    setTimeout(startChat, 0);
   }
   let seen = false; try { seen = sessionStorage.getItem('introVisto') === '1'; } catch(e) {}
   if (reduce || seen) startSite();
@@ -717,8 +719,6 @@
 
   // contato em forma de conversa
   const body = $('#chatBody'), input = $('#chatInput'), form = $('#chatForm');
-  const lead = {};
-  let chatStarted = false, waitingName = false;
   const add = (html, who = 'bot') => { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; body.appendChild(d); body.scrollTop = body.scrollHeight; return d; };
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function botSay(html, delay = 700){
