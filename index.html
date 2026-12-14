@@ -244,8 +244,10 @@
   .cov-a{background:radial-gradient(circle at 80% 10%,#ffb34766,transparent 50%),linear-gradient(135deg,#141414,#2e1c0c)}
   .cov-b{background:radial-gradient(circle at 85% 20%,#f4d8a855,transparent 45%),linear-gradient(135deg,#2b1f14,#5d3e22)}
   .cov-c{background:radial-gradient(circle at 80% 15%,#3fd29a55,transparent 45%),linear-gradient(135deg,#0c1626,#17304d)}
-  .preview iframe{position:absolute;top:0;left:0;width:1280px;height:900px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s}
-  .preview iframe.ok{opacity:1}
+  .preview picture,.preview img{position:absolute;inset:0;width:100%;height:100%}
+  .preview img{object-fit:cover;object-position:top center;opacity:0;transform:scale(1.02);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .preview img.ok{opacity:1;transform:scale(1)}
+  .proj:hover .preview img.ok{transform:scale(1.04)}
   .open-tag{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(7,9,13,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--text);transform:translateY(8px);opacity:0;transition:transform .3s var(--ease),opacity .3s}
   .proj:hover .open-tag{transform:none;opacity:1}
   .pbody{padding:20px 22px 24px}
@@ -520,19 +522,19 @@
     <div class="wrap">
       <div class="head reveal"><div class="kicker">Projetos</div><h2 class="title">Funcionando <span class="out">de verdade</span></h2><p class="sub">Veja a tela de cada projeto aqui mesmo. Clique para navegar sem sair da página.</p></div>
       <div class="projects">
-        <button class="proj reveal" style="--d:0s" data-url="https://torettobebidas-delivery.vercel.app/" data-title="Toretto Bebidas">
+        <button class="proj reveal" style="--d:0s" data-url="https://torettobebidas-delivery.vercel.app/" data-shot="toretto" data-title="Toretto Bebidas">
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>torettobebidas-delivery.vercel.app</span></div>
           <div class="preview"><div class="fallback cov-a"><h4>Toretto Bebidas</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
           <div class="pbody"><span class="tag">Delivery</span><h3>Toretto Bebidas</h3><p>Cardápio, carrinho e pedido finalizado no WhatsApp, com área do proprietário.</p></div>
         </button>
-        <button class="proj reveal" style="--d:.12s" data-url="https://eloraparfums.vercel.app/" data-title="Elora Parfums">
+        <button class="proj reveal" style="--d:.12s" data-url="https://eloraparfums.vercel.app/" data-shot="elora" data-title="Elora Parfums">
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>eloraparfums.vercel.app</span></div>
           <div class="preview"><div class="fallback cov-b"><h4>Elora Parfums</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
           <div class="pbody"><span class="tag">Loja online</span><h3>Elora Parfums</h3><p>Perfumes árabes com envio para todo o Brasil, parcelamento e desconto no PIX.</p></div>
         </button>
-        <button class="proj reveal" style="--d:.24s" data-url="ranking-demo.html" data-title="Ranking de Vendas · demonstração">
+        <button class="proj reveal" style="--d:.24s" data-url="ranking-demo.html" data-shot="ranking" data-title="Ranking de Vendas · demonstração">
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>ranking de vendas · demonstração</span></div>
           <div class="preview"><div class="fallback cov-c"><h4>Ranking de Vendas</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
@@ -767,14 +769,15 @@
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
   onScroll();
 
-  // prévia ao vivo nos cards
+  // prévia dos cards: foto da tela inicial de cada projeto (já depois da abertura)
   const pio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const card = e.target, box = card.querySelector('.preview'), f = document.createElement('iframe');
-    f.src = card.dataset.url; f.title = 'Prévia de ' + card.dataset.title; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-    f.addEventListener('load', () => f.classList.add('ok'));
-    box.insertBefore(f, box.querySelector('.open-tag'));
-    const fit = () => f.style.transform = `scale(${box.clientWidth / 1280})`; fit(); new ResizeObserver(fit).observe(box);
+    const card = e.target, box = card.querySelector('.preview'), n = card.dataset.shot;
+    const pic = document.createElement('picture');
+    pic.innerHTML = `<source srcset="img/${n}.webp" type="image/webp"><img src="img/${n}.jpg" alt="Tela inicial de ${card.dataset.title}" decoding="async">`;
+    const img = pic.querySelector('img'), ok = () => img.classList.add('ok');
+    img.addEventListener('load', ok); if (img.complete && img.naturalWidth) ok();
+    box.insertBefore(pic, box.querySelector('.open-tag'));
     pio.unobserve(card);
   }), {rootMargin:'300px'});
   $$('.proj').forEach(c => pio.observe(c));
