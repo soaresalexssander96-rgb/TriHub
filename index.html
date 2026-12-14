@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07090d">
-<title>Sistemas para o comércio local</title>
-<meta name="description" content="Delivery próprio com pedido no WhatsApp, lojas online e ranking de vendas para equipes. Sistemas simples para o comércio local.">
+<title>TriHub · Gestão Completa para Empresas</title>
+<meta name="description" content="Sites, sistemas, gestão de equipe e ranking de vendas para empresas. Delivery próprio com pedido no WhatsApp, loja online e metas da equipe num só lugar.">
+<meta property="og:title" content="TriHub · Gestão Completa para Empresas">
+<meta property="og:description" content="Sites, sistemas, gestão de equipe e ranking de vendas para empresas. Delivery próprio com pedido no WhatsApp, loja online e metas da equipe num só lugar.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -513,11 +517,11 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Sistemas para o comércio local vender mais, sem pagar comissão para aplicativo.</p></div>
+      <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Gestão completa para empresas: sites, sistemas, gestão de equipe e ranking de vendas.</p></div>
       <div><h5>Soluções</h5><ul><li><a href="#solucoes">Delivery próprio</a></li><li><a href="#solucoes">Loja online</a></li><li><a href="#solucoes">Ranking de Vendas</a></li></ul></div>
       <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Calcular economia</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
     </div>
-    <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · atendimento online para todo o Brasil</div>
+    <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil</div>
   </div>
 </footer>
 
@@ -544,7 +548,7 @@
   const brl = (v, d = 0) => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:d, minimumFractionDigits:d});
 
   $$('.js-brand').forEach(el => el.textContent = BRAND);
-  document.title = BRAND + ' · Sistemas para o comércio local';
+  document.title = BRAND + ' · Gestão Completa para Empresas';
   $('#ano').textContent = new Date().getFullYear();
   const waUrl = t => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
   if (WHATSAPP) $$('.js-whats').forEach(a => { a.href = waUrl(MSG); a.target = '_blank'; a.rel = 'noopener'; });
