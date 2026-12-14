@@ -43,18 +43,19 @@
   .spot{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff8a3d14,transparent 60%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%);left:-999px;top:-999px;transition:opacity .3s}
 
   /* abertura */
-  .intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+  .intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity 1.1s var(--ease),visibility 1.1s}
+  .intro-glow{position:absolute;width:min(560px,120vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.28),transparent 65%);opacity:0;pointer-events:none}
   .intro.done{opacity:0;visibility:hidden}
-  .intro-stage{position:relative;width:min(380px,86vw);height:300px}
-  .notif{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0}
-  .notif .ic{width:38px;height:38px;border-radius:11px;background:#25d366;display:grid;place-items:center;flex:none}
-  .notif .ic svg{width:22px;height:22px}
-  .notif b{display:block;font-size:14px}
-  .notif small{color:var(--muted);font-size:12.5px}
-  .notif em{margin-left:auto;font-style:normal;font-weight:700;color:var(--accent-2);font-size:14px;font-variant-numeric:tabular-nums}
-  .intro-brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0}
-  .intro-brand .mark{width:54px;height:54px}
-  .intro-brand b{font-family:var(--display);font-weight:700;font-size:clamp(34px,8vw,52px);letter-spacing:-.03em}
+  .intro-stage{position:relative;width:min(420px,90vw);height:300px;display:grid;place-items:center}
+  .intro-brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px}
+  .intro-brand .mark{width:64px;height:64px;opacity:0}
+  .intro-brand .mark svg,.intro-brand .mark .m-line,.intro-brand .mark .m-head{animation:none!important}
+  .intro-brand .mark .m-line{stroke-dasharray:26;stroke-dashoffset:26}
+  .intro-brand .mark .m-head{opacity:0}
+  .intro-brand b{display:inline-flex;overflow:hidden}
+  .intro-brand b span{display:inline-block;opacity:0}
+  .intro-brand b{font-family:var(--display);font-weight:700;font-size:clamp(38px,9vw,60px);letter-spacing:-.03em}
+  .intro-tag{position:absolute;left:0;right:0;top:calc(50% + 58px);text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:0}
   .skip{position:fixed;right:22px;bottom:22px;background:var(--card-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 14px var(--body);cursor:pointer}
 
 
@@ -109,7 +110,7 @@
   .word p.def{color:var(--text);font-size:17px;font-weight:500;line-height:1.4}
   .purpose{margin-top:30px;position:relative;padding:26px 26px 26px 28px;border-radius:20px;background:linear-gradient(135deg,rgba(255,138,61,.12),rgba(63,210,154,.06));border:1px solid rgba(255,138,61,.28)}
   .purpose small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
-  .purpose p{font-family:var(--display);font-weight:500;font-size:clamp(19px,2vw,23px);line-height:1.35;letter-spacing:-.02em}
+  .purpose p{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.025em}
   .purpose p b{color:var(--accent);font-weight:700}
   @media (max-width:960px){.why-grid{grid-template-columns:1fr;gap:30px}.tri-svg{max-width:440px}}
   @media (max-width:560px){.word{flex-direction:column;gap:6px}.word .w{font-size:26px}.purpose{padding:22px 20px}}
@@ -290,7 +291,26 @@
   .res small{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
   .res .lost{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;color:#ff6b6b;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#ff6b6b99}
   .res .save{font-family:var(--display);font-weight:700;font-size:clamp(44px,5.8vw,72px);letter-spacing:-.045em;color:var(--accent-2);line-height:1;text-shadow:0 0 40px #3fd29a44;margin:4px 0 8px}
-  .res hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+  .res hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
+  .res .lost{text-decoration:none}
+  .res .lost::after{content:' /mês';font-size:.45em;color:var(--muted);font-weight:500;letter-spacing:0}
+  .impact{color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.45}
+  .impact b{color:#ff8a8a;font-weight:600}
+  .own{font-size:15px;color:var(--muted)}
+  .own b{font-family:var(--display);font-size:30px;color:var(--text);letter-spacing:-.03em;margin-right:4px}
+  .own span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+  .save2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .save2 b{font-family:var(--display);font-size:22px;color:var(--accent-2);letter-spacing:-.02em}
+  .save2 em{font-style:normal;font-size:13px}
+  .cmp{margin:26px 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#0c1018}
+  .cmp-row{display:grid;grid-template-columns:108px 1fr auto;gap:12px;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .cmp-row b{font-variant-numeric:tabular-nums;color:var(--text);font-size:14px;min-width:84px;text-align:right}
+  .cmp .bar{height:12px;border-radius:9px;background:#151c28;overflow:hidden}
+  .cmp .bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s var(--ease)}
+  .b-app{background:linear-gradient(90deg,#ff6b6b,#ff8a8a)}
+  .b-own{background:linear-gradient(90deg,#2fb383,#3fd29a)}
+  .cmp small{display:block;font-size:12px;color:var(--dim)}
+  @media (max-width:400px){.cmp-row{grid-template-columns:86px 1fr auto;gap:8px}.cmp-row b{min-width:0}}
 
   /* projetos */
   .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -443,10 +463,9 @@
 <!-- ABERTURA -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-stage">
-    <div class="notif" id="n1" style="top:40px"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><div><b>Novo pedido</b><small>Combo churrasco · entrega</small></div><em>R$ 89,90</em></div>
-    <div class="notif" id="n2" style="top:110px"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><div><b>Novo pedido</b><small>Perfume 100 ml · PIX</small></div><em>R$ 249,00</em></div>
-    <div class="notif" id="n3" style="top:180px"><span class="ic" style="background:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Meta da loja batida</b><small>Juliana · 1ª no ranking</small></div><em>104%</em></div>
-    <div class="intro-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><b class="js-brand">TriHub</b></div>
+    <div class="intro-glow" id="introGlow"></div>
+    <div class="intro-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><b class="js-brand" id="introName">TriHub</b></div>
+    <div class="intro-tag" id="introTag">Gestão · Processos · Resultados</div>
   </div>
   <button class="skip" id="skip">Pular abertura</button>
 </div>
@@ -487,7 +506,7 @@
 
     <div class="wrap">
       <span class="badge up" style="animation-delay:.1s"><b>Novo</b>Ranking de Vendas<span class="hide-xs">&nbsp;para lojas com equipe</span></span>
-      <h1 id="heroTitle">Seu negócio vendendo mais, <span class="hl">sem pagar comissão</span> para aplicativo</h1>
+      <h1 id="heroTitle">Seu negócio vendendo mais, e com <span class="hl">suporte mensal ILIMITADO</span></h1>
       <p class="lead up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online e ranking de vendas para a sua equipe. Simples para o cliente, prático para você.</p>
       <div class="hero-ctas up" style="animation-delay:1.15s">
         <a class="btn btn-primary magnet" href="#economia">Calcular minha economia</a>
@@ -502,8 +521,8 @@
   </section>
 
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="tick">
-    <span>pedido direto no WhatsApp</span><span>zero comissão</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
-    <span>pedido direto no WhatsApp</span><span>zero comissão</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
+    <span>pedido direto no WhatsApp</span><span>suporte ilimitado</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
+    <span>pedido direto no WhatsApp</span><span>suporte ilimitado</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
   </div></div></div>
 
 
@@ -535,7 +554,7 @@
             <div class="pillars" id="pillars"><button class="pillar" data-i="0">Gestão</button><button class="pillar" data-i="1">Processos</button><button class="pillar" data-i="2">Resultados</button></div>
             <p class="pdesc" id="pdesc"></p></div></div>
           <div class="word"><span class="w hub-w">Hub</span><div><p class="def">O centro que conecta tudo isso em um só lugar.</p><p class="pdesc" style="min-height:0">Site, pedidos, equipe e números conversando entre si, sem planilha solta e sem sistema espalhado.</p></div></div>
-          <div class="purpose"><small>Nosso propósito</small><p>Dar ao pequeno e médio negócio a clareza que antes só as grandes empresas tinham: <b>gestão, processos e resultados</b> conectados em um só lugar, para o dono parar de apagar incêndio e voltar a crescer.</p></div>
+          <div class="purpose"><small>Nosso propósito</small><p>Levar ao pequeno negócio a <b>gestão das grandes empresas</b>.</p></div>
         </div>
       </div>
     </div>
@@ -598,20 +617,30 @@
   <!-- CALCULADORA -->
   <section class="sec" id="economia">
     <div class="wrap">
-      <div class="head reveal"><div class="kicker">Economia</div><h2 class="title">Quanto o aplicativo <span class="out">leva</span> de você?</h2><p class="sub">Mexa nos valores e veja quanto fica no seu bolso com um delivery próprio.</p></div>
+      <div class="head reveal"><div class="kicker">Economia</div><h2 class="title">Simule quanto você gasta com <span class="out">aplicativos terceiros</span></h2><p class="sub">e qual impacto isso traz para as suas despesas variáveis. Veja também quanto você economiza tendo um sistema próprio.</p></div>
       <div class="calc reveal">
         <div class="calc-in">
-          <div class="field"><div class="top"><label for="rv">Vendas por mês em aplicativos</label><output id="rvO"></output></div><input type="range" id="rv" min="2000" max="100000" step="1000" value="20000"></div>
-          <div class="field"><div class="top"><label for="rc">Comissão + taxas do aplicativo</label><output id="rcO"></output></div><input type="range" id="rc" min="5" max="30" step="1" value="20"></div>
-          <p class="calc-note">Simulação. A comissão real depende do plano que você tem no aplicativo. O custo do delivery próprio considera implantação de R$ 900 e mensalidade de R$ 149.</p>
+          <div class="field"><div class="top"><label for="rv">Quanto você vende por mês pelos aplicativos</label><output id="rvO"></output></div><input type="range" id="rv" min="2000" max="100000" step="1000" value="20000"></div>
+          <div class="field"><div class="top"><label for="rc">Comissão + taxas que o aplicativo cobra</label><output id="rcO"></output></div><input type="range" id="rc" min="5" max="30" step="1" value="20"></div>
+          <div class="cmp" id="cmp">
+            <div class="cmp-row"><span>Aplicativos</span><div class="bar"><i class="b-app" id="bApp"></i></div><b id="cApp">R$ 0</b></div>
+            <div class="cmp-row"><span>Sistema próprio</span><div class="bar"><i class="b-own" id="bOwn"></i></div><b id="cOwn">R$ 0</b></div>
+            <small>Custo de 12 meses em cada opção</small>
+          </div>
+          <p class="calc-note">Simulação. A comissão real depende do plano que você tem no aplicativo. O sistema próprio considera implantação de R$ 900 (paga uma vez) e mensalidade fixa de R$ 149 com suporte ilimitado.</p>
         </div>
         <div class="calc-out res">
-          <small>Você paga ao aplicativo em 1 ano</small>
+          <small>Você gasta com aplicativos</small>
           <div class="lost" id="lost">R$ 0</div>
+          <p class="impact" id="impact"></p>
           <hr>
-          <small>Fica no seu bolso no 1º ano com delivery próprio</small>
+          <small>Com sistema próprio você paga</small>
+          <div class="own"><b>R$ 149</b>/mês fixo <span>+ R$ 900 de implantação, uma vez</span></div>
+          <hr>
+          <small>Sua economia no 1º ano</small>
           <div class="save" id="save">R$ 0</div>
           <small id="perMonth"></small>
+          <div class="save2"><span>A partir do 2º ano</span><b id="save2">R$ 0</b><em>por ano</em></div>
         </div>
       </div>
     </div>
@@ -742,13 +771,15 @@
   if (reduce || seen) startSite();
   else {
     const anim = (el, kf, o) => el.animate(kf, Object.assign({fill:'forwards', easing:'cubic-bezier(.2,.7,.2,1)'}, o));
-    const show = [{opacity:0, transform:'translateY(30px) scale(.96)'}, {opacity:1, transform:'none'}];
-    ['#n1','#n2','#n3'].forEach((s, k) => {
-      anim($(s), show, {duration:600, delay:200 + k * 500});
-      anim($(s), [{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(-24px) scale(.9)'}], {duration:500, delay:2200 + k * 80});
-    });
-    anim($('.intro-brand'), [{opacity:0, transform:'scale(.85)', filter:'blur(10px)'}, {opacity:1, transform:'none', filter:'blur(0)'}], {duration:800, delay:2600});
-    const t = setTimeout(startSite, 3800);
+    const mark = $('.intro-brand .mark'), name = $('#introName');
+    name.innerHTML = [...name.textContent].map(c => `<span>${c}</span>`).join('');
+    anim($('#introGlow'), [{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'scale(1)'}], {duration:2200, delay:200});
+    anim(mark, [{opacity:0, transform:'scale(.55) rotate(-12deg)', filter:'blur(12px)'}, {opacity:1, transform:'none', filter:'blur(0)'}], {duration:1400, delay:300});
+    anim($('.intro-brand .m-line'), [{strokeDashoffset:26}, {strokeDashoffset:0}], {duration:1300, delay:1200});
+    anim($('.intro-brand .m-head'), [{opacity:0, transform:'translate(-3px,3px)'}, {opacity:1, transform:'none'}], {duration:500, delay:2300});
+    [...name.children].forEach((l, k) => anim(l, [{opacity:0, transform:'translateY(70%)', filter:'blur(6px)'}, {opacity:1, transform:'none', filter:'blur(0)'}], {duration:700, delay:1500 + k * 110}));
+    anim($('#introTag'), [{opacity:0, transform:'translateY(8px)', letterSpacing:'.5em'}, {opacity:1, transform:'none', letterSpacing:'.24em'}], {duration:1200, delay:2500});
+    const t = setTimeout(startSite, 4900);
     $('#skip').onclick = () => { clearTimeout(t); startSite(); };
   }
 
@@ -833,10 +864,17 @@
     const v = +rv.value, c = +rc.value;
     [rv, rc].forEach(r => r.style.setProperty('--fill', (r.value - r.min) / (r.max - r.min) * 100 + '%'));
     $('#rvO').textContent = brl(v); $('#rcO').textContent = c + '%';
-    const lost = v * c / 100 * 12, cost = 900 + 149 * 12, save = Math.max(lost - cost, 0);
-    animNum($('#lost'), lost, x => brl(Math.round(x)));
-    animNum($('#save'), save, x => brl(Math.round(x)));
-    $('#perMonth').textContent = save > 0 ? `cerca de ${brl(Math.round(save / 12))} por mês a mais no caixa` : 'com esse volume, o aplicativo ainda compensa';
+    const appMonth = v * c / 100, appYear = appMonth * 12;
+    const ownYear1 = 900 + 149 * 12, ownYear2 = 149 * 12;
+    const save = appYear - ownYear1, save2 = appYear - ownYear2;
+    animNum($('#lost'), appMonth, x => brl(Math.round(x)));
+    animNum($('#save'), Math.max(save, 0), x => brl(Math.round(x)));
+    animNum($('#save2'), Math.max(save2, 0), x => brl(Math.round(x)));
+    $('#impact').innerHTML = `São <b>${brl(Math.round(appYear))} por ano</b>. A cada R$ 100 vendidos, <b>R$ ${c}</b> viram despesa variável, e ela cresce junto com as suas vendas.`;
+    $('#perMonth').textContent = save > 0 ? `cerca de ${brl(Math.round(save / 12))} por mês a mais no caixa` : 'com esse volume, o aplicativo ainda compensa no 1º ano';
+    const mx = Math.max(appYear, ownYear1);
+    $('#bApp').style.width = appYear / mx * 100 + '%'; $('#bOwn').style.width = ownYear1 / mx * 100 + '%';
+    $('#cApp').textContent = brl(Math.round(appYear)); $('#cOwn').textContent = brl(ownYear1);
   }
   rv.addEventListener('input', calc); rc.addEventListener('input', calc); calc();
 
