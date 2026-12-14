@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranking de Vendas · Demonstração</title>
+<style>
+  :root{
+    --bg:#0d1726; --panel:#14233b; --panel-2:#1a2d4a; --line:#243a5c;
+    --text:#eef2f8; --muted:#94a3bb; --accent:#3fbf8a; --accent-2:#e0812b;
+    --warn:#f0b44c; --bad:#e46a6a; --gold:#f2c14e; --silver:#c9d1dc; --bronze:#d08a52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px}
+  .demo-bar{background:var(--accent-2);color:#fff;text-align:center;font-size:13px;font-weight:650;padding:8px 12px}
+  .demo-bar a{text-decoration:underline;color:#fff}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center}
+  .brand h1{font-size:20px;letter-spacing:-.02em}
+  .brand small{display:block;color:var(--muted);font-size:13px}
+  .filters{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:12px;flex-wrap:wrap}
+  .filters button{background:transparent;color:var(--muted);border:0;font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:9px;cursor:pointer}
+  .filters button.on{background:var(--panel-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+
+  .grid{display:grid;gap:16px}
+  .kpis{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .kpi small{color:var(--muted);font-size:13px;font-weight:600}
+  .kpi b{display:block;font-size:28px;letter-spacing:-.03em;margin:6px 0 2px}
+  .kpi span{font-size:13px;color:var(--muted)}
+  .up{color:var(--accent)!important}.down{color:var(--bad)!important}
+
+  .meta-card{margin-bottom:16px}
+  .meta-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .meta-head h2{font-size:17px}
+  .meta-head span{color:var(--muted);font-size:14px}
+  .track{position:relative;height:18px;background:var(--panel-2);border-radius:99px;overflow:visible}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2f9e72,var(--accent));transition:width .6s ease}
+  .pace{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--text);opacity:.8}
+  .pace::after{content:attr(data-label);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .meta-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
+
+  .two{grid-template-columns:1.55fr 1fr;margin-bottom:16px}
+  h3{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  h3 small{font-size:12.5px;color:var(--muted);font-weight:500}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;padding:0 8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--panel-2);color:var(--muted)}
+  .pos.p1{background:var(--gold);color:#3b2b00}.pos.p2{background:var(--silver);color:#1d2633}.pos.p3{background:var(--bronze);color:#2e1605}
+  .who b{display:block;font-size:14px}.who small{color:var(--muted);font-size:12px}
+  .mini{display:flex;align-items:center;gap:8px;min-width:120px}
+  .mini .t{flex:1;height:7px;background:var(--panel-2);border-radius:9px;overflow:hidden}
+  .mini .t i{display:block;height:100%;border-radius:9px}
+  .mini em{font-style:normal;font-size:12.5px;width:42px;text-align:right;font-variant-numeric:tabular-nums}
+
+  .camp-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .camp-item:last-child{border-bottom:0}
+  .camp-item .pos{flex:none}
+  .camp-item div{flex:1}
+  .camp-item b{font-size:14px}
+  .camp-item small{display:block;color:var(--muted);font-size:12px}
+  .camp-item strong{font-size:16px;font-variant-numeric:tabular-nums}
+  .prize{margin-top:14px;background:var(--panel-2);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+  .prize b{color:var(--gold)}
+
+  .chart{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+  .lojas{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+  .loja b{font-size:15px}
+  .loja .pct{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  .loja small{color:var(--muted);font-size:12.5px}
+
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 0 26px}
+
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .two,.lojas{grid-template-columns:1fr}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demonstração com dados fictícios · <a href="index.html">voltar ao portfólio</a></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fbf8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3a3 3 0 01-3 4M7 5H4a3 3 0 003 4"/></svg></span>
+      <div><h1>Ranking de Vendas</h1><small>Rede Exemplo · Calçados e Moda · <span id="periodo"></span></small></div>
+    </div>
+    <div class="filters" id="filters"></div>
+  </header>
+
+  <section class="grid kpis" id="kpis"></section>
+
+  <section class="card meta-card">
+    <div class="meta-head"><h2 id="metaTitle">Meta do mês</h2><span id="metaSub"></span></div>
+    <div class="track"><div class="fill" id="metaFill"></div><div class="pace" id="pace"></div></div>
+    <div class="meta-foot"><span id="metaLeft"></span><span id="metaRight"></span></div>
+  </section>
+
+  <section class="grid lojas" id="lojas"></section>
+
+  <section class="grid two">
+    <div class="card">
+      <h3>Ranking de vendedores <small>% da meta individual</small></h3>
+      <table>
+        <thead><tr><th></th><th>Vendedor</th><th class="num">Vendas</th><th>Meta</th><th class="num hide-sm">Comissão</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Campanha de Natal <small>tênis de corrida vendidos</small></h3>
+      <div id="campanha"></div>
+      <div class="prize">Prêmio: <b>vale-compras de R$ 300</b> para o 1º lugar e folga extra para o 2º.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Vendas por dia <small>em mil reais</small></h3>
+    <svg class="chart" id="chart" viewBox="0 0 1000 260" role="img" aria-label="Vendas por dia comparadas com a meta diária"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Dia acima da meta</span><span><i style="background:#5b7396"></i>Dia abaixo da meta</span><span><i style="background:var(--accent-2);height:2px"></i>Meta diária</span></div>
+  </section>
+
+  <footer>Ranking de Vendas · todos os nomes e números desta página são fictícios</footer>
+</div>
+
+<script>
+const DIA = 18, DIAS_MES = 31, MES = 'dezembro';
+const LOJAS = [
+  {id:'centro', nome:'Loja Centro', meta:420000},
+  {id:'shopping', nome:'Loja Shopping', meta:560000},
+  {id:'bairro', nome:'Loja Bairro', meta:260000}
+];
+const VENDEDORES = [
+  {nome:'Juliana M.', loja:'shopping', meta:110000, vendas:101800, atend:412, pecas:803, tenis:31},
+  {nome:'Rafael S.', loja:'shopping', meta:110000, vendas:88400, atend:388, pecas:690, tenis:27},
+  {nome:'Camila R.', loja:'centro', meta:95000, vendas:79300, atend:341, pecas:672, tenis:22},
+  {nome:'Bruno A.', loja:'shopping', meta:100000, vendas:70100, atend:352, pecas:598, tenis:24},
+  {nome:'Patrícia L.', loja:'centro', meta:90000, vendas:66200, atend:298, pecas:551, tenis:18},
+  {nome:'Diego F.', loja:'bairro', meta:70000, vendas:57900, atend:260, pecas:487, tenis:15},
+  {nome:'Larissa T.', loja:'centro', meta:85000, vendas:52800, atend:276, pecas:470, tenis:13},
+  {nome:'Marcos V.', loja:'shopping', meta:95000, vendas:51600, atend:301, pecas:455, tenis:19},
+  {nome:'Aline C.', loja:'bairro', meta:65000, vendas:43100, atend:214, pecas:370, tenis:11},
+  {nome:'Thiago P.', loja:'centro', meta:80000, vendas:41900, atend:240, pecas:392, tenis:9},
+  {nome:'Renata G.', loja:'bairro', meta:60000, vendas:33600, atend:188, pecas:301, tenis:8},
+  {nome:'Felipe D.', loja:'shopping', meta:90000, vendas:44700, atend:259, pecas:402, tenis:16}
+];
+// vendas diárias (mil R$) da rede, dias 1..DIA, com pico perto do Natal
+const DIARIO = [52,48,55,61,74,83,58,54,57,63,66,79,92,71,69,73,81,96];
+
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct = v => (v*100).toLocaleString('pt-BR',{maximumFractionDigits:0}) + '%';
+const cor = p => p >= DIA/DIAS_MES ? 'var(--accent)' : (p >= DIA/DIAS_MES*0.85 ? 'var(--warn)' : 'var(--bad)');
+const comissao = v => { const p = v.vendas / v.meta; return v.vendas * (p >= 1 ? 0.03 : 0.02); };
+
+let filtro = 'todas';
+document.getElementById('periodo').textContent = `${MES} · dia ${DIA} de ${DIAS_MES}`;
+
+function renderFiltros(){
+  const opts = [{id:'todas', nome:'Todas as lojas'}, ...LOJAS];
+  document.getElementById('filters').innerHTML = opts.map(o =>
+    `<button class="${o.id===filtro?'on':''}" data-id="${o.id}">${o.nome.replace('Loja ','')}</button>`).join('');
+  document.querySelectorAll('#filters button').forEach(b => b.onclick = () => { filtro = b.dataset.id; render(); });
+}
+
+function render(){
+  renderFiltros();
+  const vs = VENDEDORES.filter(v => filtro === 'todas' || v.loja === filtro);
+  const lojasSel = LOJAS.filter(l => filtro === 'todas' || l.id === filtro);
+  const meta = lojasSel.reduce((s,l) => s + l.meta, 0);
+  const vendas = vs.reduce((s,v) => s + v.vendas, 0);
+  const atend = vs.reduce((s,v) => s + v.atend, 0);
+  const pecas = vs.reduce((s,v) => s + v.pecas, 0);
+  const atingido = vendas / meta;
+  const ritmo = DIA / DIAS_MES;
+  const projecao = vendas / DIA * DIAS_MES;
+  const falta = Math.max(meta - vendas, 0);
+  const porDia = falta / (DIAS_MES - DIA);
+
+  document.getElementById('kpis').innerHTML = [
+    ['Vendido no mês', brl(vendas), `de ${brl(meta)} de meta`, ''],
+    ['Projeção para o mês', brl(projecao), pct(projecao/meta) + ' da meta no ritmo atual', projecao >= meta ? 'up' : 'down'],
+    ['Ticket médio', brl(vendas/atend), `${atend.toLocaleString('pt-BR')} atendimentos`, ''],
+    ['Peças por atendimento', (pecas/atend).toLocaleString('pt-BR',{maximumFractionDigits:2}), 'meta da rede: 2,00', pecas/atend >= 2 ? 'up' : 'down']
+  ].map(([t,v,s,c]) => `<div class="card kpi"><small>${t}</small><b>${v}</b><span class="${c}">${s}</span></div>`).join('');
+
+  const nomeSel = filtro === 'todas' ? 'Meta da rede' : 'Meta da ' + lojasSel[0].nome;
+  document.getElementById('metaTitle').textContent = nomeSel + ' em ' + MES;
+  document.getElementById('metaSub').innerHTML = `<b style="color:var(--text)">${pct(atingido)}</b> atingido`;
+  const mf = document.getElementById('metaFill'); mf.style.width = Math.min(atingido,1)*100 + '%'; mf.style.background = cor(atingido);
+  const pace = document.getElementById('pace');
+  pace.style.left = ritmo*100 + '%';
+  pace.dataset.label = `ritmo ideal hoje: ${pct(ritmo)}`;
+  document.getElementById('metaLeft').textContent = `Faltam ${brl(falta)}`;
+  document.getElementById('metaRight').textContent = `${brl(porDia)} por dia nos ${DIAS_MES - DIA} dias restantes`;
+
+  document.getElementById('lojas').innerHTML = LOJAS.map(l => {
+    const lv = VENDEDORES.filter(v => v.loja === l.id).reduce((s,v) => s + v.vendas, 0);
+    const p = lv / l.meta;
+    const dim = filtro !== 'todas' && filtro !== l.id ? 'style="opacity:.4"' : '';
+    return `<div class="card loja" ${dim}><b>${l.nome}</b><div class="pct" style="color:${cor(p)}">${pct(p)}</div>
+      <div class="mini"><span class="t"><i style="width:${Math.min(p,1)*100}%;background:${cor(p)}"></i></span></div>
+      <small>${brl(lv)} de ${brl(l.meta)}</small></div>`;
+  }).join('');
+
+  const rank = [...vs].sort((a,b) => b.vendas/b.meta - a.vendas/a.meta);
+  document.getElementById('ranking').innerHTML = rank.map((v,i) => {
+    const p = v.vendas / v.meta;
+    const loja = LOJAS.find(l => l.id === v.loja).nome.replace('Loja ','');
+    return `<tr><td><span class="pos ${i<3?'p'+(i+1):''}">${i+1}</span></td>
+      <td class="who"><b>${v.nome}</b><small>${loja}</small></td>
+      <td class="num">${brl(v.vendas)}</td>
+      <td><div class="mini"><span class="t"><i style="width:${Math.min(p,1)*100}%;background:${cor(p)}"></i></span><em>${pct(p)}</em></div></td>
+      <td class="num hide-sm">${brl(comissao(v))}</td></tr>`;
+  }).join('');
+
+  const camp = [...vs].sort((a,b) => b.tenis - a.tenis).slice(0,5);
+  document.getElementById('campanha').innerHTML = camp.map((v,i) =>
+    `<div class="camp-item"><span class="pos ${i<3?'p'+(i+1):''}">${i+1}</span>
+      <div><b>${v.nome}</b><small>${LOJAS.find(l => l.id === v.loja).nome}</small></div><strong>${v.tenis}</strong></div>`).join('');
+
+  renderChart(meta, vendas);
+}
+
+function renderChart(meta, vendas){
+  const soma = DIARIO.reduce((s,v) => s + v, 0);
+  const dados = DIARIO.map(v => v / soma * vendas / 1000);
+  const metaDia = meta / DIAS_MES / 1000;
+  const W = 1000, H = 260, x0 = 44, y0 = 16, yb = 226;
+  const max = Math.max(...dados, metaDia) * 1.15;
+  const bw = (W - x0 - 10) / DIAS_MES;
+  const y = v => yb - v / max * (yb - y0);
+  let s = '';
+  [0, .5, 1].forEach(f => { const v = max * f; s += `<line x1="${x0}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#243a5c"/><text x="${x0-8}" y="${y(v)+4}" fill="#94a3bb" font-size="12" text-anchor="end">${Math.round(v)}</text>`; });
+  for (let d = 0; d < DIAS_MES; d++){
+    const cx = x0 + d * bw + bw * .18;
+    if (d < dados.length){
+      const v = dados[d];
+      s += `<rect x="${cx}" y="${y(v)}" width="${bw*.64}" height="${yb-y(v)}" rx="3" fill="${v >= metaDia ? '#3fbf8a' : '#5b7396'}"><title>Dia ${d+1}: ${brl(v*1000)}</title></rect>`;
+    } else {
+      s += `<rect x="${cx}" y="${y(metaDia)}" width="${bw*.64}" height="${yb-y(metaDia)}" rx="3" fill="none" stroke="#243a5c" stroke-dasharray="3 3"/>`;
+    }
+    if ((d+1) % 5 === 0 || d === 0) s += `<text x="${cx + bw*.32}" y="${yb+20}" fill="#94a3bb" font-size="12" text-anchor="middle">${d+1}</text>`;
+  }
+  s += `<line x1="${x0}" x2="${W-10}" y1="${y(metaDia)}" y2="${y(metaDia)}" stroke="#e0812b" stroke-width="2"/>`;
+  s += `<text x="${W-12}" y="${y(metaDia)-7}" fill="#e0812b" font-size="12" text-anchor="end">meta diária ${brl(metaDia*1000)}</text>`;
+  document.getElementById('chart').innerHTML = s;
+}
+
+render();
+</script>
+</body>
+</html>
