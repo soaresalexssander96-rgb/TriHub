@@ -89,6 +89,36 @@
     .two,.lojas{grid-template-columns:1fr}
     .hide-sm{display:none}
   }
+  .grid>*{min-width:0}
+  @media (max-width:600px){
+    .wrap{padding:14px}
+    .kpi b{font-size:21px}
+    .kpi small,.kpi span{font-size:12px}
+    .card{padding:14px}
+    table{font-size:13px}
+    th,td{padding:9px 4px}
+    .mini{min-width:0}
+    .mini em{width:34px}
+    .who b{font-size:13px}
+    td.num{white-space:nowrap}
+    .pos{width:26px;height:26px;font-size:12px}
+    .brand h1{font-size:18px}
+    .filters{width:100%;justify-content:space-between}
+    .filters button{padding:8px 10px;font-size:13px}
+    .meta-head h2{font-size:15px}
+    .pace::after{content:none}
+    .mini .t{min-width:44px}
+    .lojas{grid-template-columns:repeat(3,1fr);gap:10px}
+    .loja b{font-size:12.5px}
+    .loja-pre{display:none}
+    .loja .pct{font-size:20px}
+    .loja small{font-size:10.5px;display:block;line-height:1.3}
+    .meta-foot{flex-direction:column;gap:2px}
+  }
+  @media (max-width:360px){
+    .kpis{grid-template-columns:1fr}
+    th:nth-child(3),td:nth-child(3){display:none}
+  }
 </style>
 </head>
 <body>
@@ -211,7 +241,7 @@ function render(){
     const lv = VENDEDORES.filter(v => v.loja === l.id).reduce((s,v) => s + v.vendas, 0);
     const p = lv / l.meta;
     const dim = filtro !== 'todas' && filtro !== l.id ? 'style="opacity:.4"' : '';
-    return `<div class="card loja" ${dim}><b>${l.nome}</b><div class="pct" style="color:${cor(p)}">${pct(p)}</div>
+    return `<div class="card loja" ${dim}><b><span class="loja-pre">Loja </span>${l.nome.replace('Loja ','')}</b><div class="pct" style="color:${cor(p)}">${pct(p)}</div>
       <div class="mini"><span class="t"><i style="width:${Math.min(p,1)*100}%;background:${cor(p)}"></i></span></div>
       <small>${brl(lv)} de ${brl(l.meta)}</small></div>`;
   }).join('');

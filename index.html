@@ -72,7 +72,7 @@
   /* header */
   .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);z-index:60}
   header{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1132px,calc(100% - 24px));border:1px solid transparent;border-radius:18px;transition:background .3s,border-color .3s,top .3s}
-  header.scrolled{background:rgba(12,16,24,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+  header.scrolled{background:rgba(12,16,24,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 10px 0 14px}
   .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em}
   .nav-links{display:flex;gap:2px;font-size:14.5px;color:var(--muted)}
@@ -87,7 +87,7 @@
   .nav .btn{padding:10px 16px;font-size:14px;border-radius:12px}
 
   /* hero */
-  .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:140px 0 90px;position:relative}
+  .hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:140px 0 90px;position:relative}
   .badge{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text);border:1px solid var(--line);background:#ffffff06;padding:6px 14px 6px 6px;border-radius:999px;margin-bottom:28px}
   .badge b{background:var(--accent-2);color:#06281b;font-size:11.5px;padding:3px 9px;border-radius:999px}
   h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6.6vw,84px);line-height:1;letter-spacing:-.045em;max-width:1000px;margin:0 auto 26px}
@@ -107,7 +107,8 @@
   .products i svg{width:17px;height:17px}
 
   /* notificações flutuando no hero */
-  .chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(21,28,40,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:12.5px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;will-change:transform}
+  .chip-zone{position:absolute;inset:0;max-width:1560px;margin:0 auto;pointer-events:none}
+  .chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(21,28,40,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:12.5px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;will-change:transform}
   .ready .chip{animation:upIn 1s var(--ease) forwards}
   .chip .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}
   .chip b{display:block;font-size:13px}.chip small{color:var(--muted)}
@@ -117,7 +118,10 @@
   @media (max-width:1240px){.chip{display:none}}
 
   /* faixa */
-  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0f16;overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:20px -20px}
+  .ticker-wrap{overflow:hidden;padding:24px 0}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0f16;overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:0 -20px}
+  main{overflow-x:hidden}
+  @supports (overflow:clip){main{overflow-x:clip}}
   .tick{display:flex;width:max-content;animation:marq 34s linear infinite}
   .tick span{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;padding:0 26px;display:inline-flex;align-items:center;gap:52px;color:var(--muted)}
   .tick span:nth-child(odd){color:var(--text)}
@@ -126,7 +130,7 @@
 
   /* soluções fixas enquanto rola */
   .story{height:340vh;position:relative}
-  .story-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+  .story-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
   .story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;width:100%}
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
   .list{display:grid;gap:8px;margin-top:8px}
@@ -170,9 +174,10 @@
   .bbar i{width:9px;height:9px;border-radius:50%;background:#2a3446}
   .bbar span{margin-left:8px;flex:1;background:var(--card-2);border-radius:6px;font-size:11px;color:var(--muted);padding:4px 10px}
   .shop{padding:16px;display:grid;gap:12px}
-  .shop-hero{border-radius:12px;padding:18px;background:linear-gradient(120deg,#2a1a10,#5b3418);display:flex;justify-content:space-between;align-items:center}
+  .shop-hero{gap:12px;border-radius:12px;padding:18px;background:linear-gradient(120deg,#2a1a10,#5b3418);display:flex;justify-content:space-between;align-items:center}
   .shop-hero .l i{display:block;height:10px;border-radius:6px;background:#ffffff55;margin-bottom:8px}
-  .shop-hero .l i:first-child{width:170px;height:14px;background:#ffffffcc}
+  .shop-hero .l{flex:1;min-width:0}
+  .shop-hero .l i:first-child{width:min(170px,90%);height:14px;background:#ffffffcc}
   .shop-hero .l .b{display:inline-block;margin-top:6px;background:var(--accent);color:#1a0d02;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px}
   .bottle{width:64px;height:84px;border-radius:14px;background:linear-gradient(160deg,#ffe2b8,#c9883f);position:relative;box-shadow:0 0 30px #ffbf7a55;animation:bob 4s ease-in-out infinite}
   .bottle::before{content:"";position:absolute;top:-14px;left:22px;width:20px;height:16px;border-radius:4px;background:#e9c58f}
@@ -214,7 +219,8 @@
   .field .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
   .field label{color:var(--muted);font-size:15px}
   .field output{font-family:var(--display);font-weight:700;font-size:22px}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#1f2836 var(--fill,50%));outline:none}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#1f2836 var(--fill,50%)) center/100% 6px no-repeat;outline:none;touch-action:pan-y;cursor:pointer}
+  input[type=range]::-moz-range-track{background:transparent}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer;box-shadow:0 0 16px var(--glow)}
   input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer}
   .calc-note{color:var(--dim);font-size:12.5px}
@@ -240,16 +246,16 @@
   .cov-c{background:radial-gradient(circle at 80% 15%,#3fd29a55,transparent 45%),linear-gradient(135deg,#0c1626,#17304d)}
   .preview iframe{position:absolute;top:0;left:0;width:1280px;height:900px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s}
   .preview iframe.ok{opacity:1}
-  .open-tag{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(7,9,13,.8);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--text);transform:translateY(8px);opacity:0;transition:transform .3s var(--ease),opacity .3s}
+  .open-tag{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(7,9,13,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--text);transform:translateY(8px);opacity:0;transition:transform .3s var(--ease),opacity .3s}
   .proj:hover .open-tag{transform:none;opacity:1}
   .pbody{padding:20px 22px 24px}
   .pbody .tag{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
   .pbody h3{font-family:var(--display);font-size:22px;letter-spacing:-.02em;margin:6px 0 8px}
   .pbody p{color:var(--muted);font-size:14.5px}
 
-  .modal{position:fixed;inset:0;z-index:90;background:rgba(3,5,8,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(3,5,8,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
   .modal.open{opacity:1;pointer-events:auto}
-  .modal-box{width:min(1200px,100%);height:min(820px,100%);background:#0c1018;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transform:translateY(30px) scale(.97);transition:transform .45s var(--ease)}
+  .modal-box{width:min(1200px,100%);height:min(820px,100%);max-height:100%;background:#0c1018;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transform:translateY(30px) scale(.97);transition:transform .45s var(--ease)}
   .modal.open .modal-box{transform:none}
   .modal-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
   .modal-top b{font-size:14px}.modal-top .sp{flex:1}
@@ -287,7 +293,7 @@
   .opts button{font:500 14px var(--body);color:var(--accent-2);background:transparent;border:1px solid #3fd29a66;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s}
   .opts button:hover{background:#3fd29a1a}
   .chat-in{display:flex;gap:8px;padding:12px;background:#121c23;border-top:1px solid #1d2a33}
-  .chat-in input{flex:1;background:#1d2a33;border:0;border-radius:12px;padding:12px 14px;color:var(--text);font:15px var(--body)}
+  .chat-in input{flex:1;min-width:0;background:#1d2a33;border:0;border-radius:12px;padding:12px 14px;color:var(--text);font:16px var(--body)}
   .chat-in input:focus{outline:1px solid #3fd29a66}
   .chat-in button{width:46px;border-radius:12px;border:0;background:var(--accent-2);cursor:pointer;display:grid;place-items:center}
   .chat-in button svg{width:20px;height:20px}
@@ -305,7 +311,19 @@
   .wa-float.show{transform:none}
   .wa-float svg{width:30px;height:30px}
 
+  .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s var(--ease),opacity .2s}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{position:fixed;top:84px;left:12px;right:12px;z-index:49;background:rgba(12,16,24,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{padding:14px 16px;border-radius:12px;font-size:17px;color:var(--text)}
+  .mobile-menu a:not(.btn):active{background:#ffffff0d}
+  .mobile-menu .btn{justify-content:center;margin-top:6px}
   @media (max-width:960px){
+    .menu-btn{display:flex}
+    .nav{gap:10px}
     .nav-links,.chip{display:none}
     .story{height:auto}
     .story-pin{position:static;height:auto;display:block;padding:90px 0 40px}
@@ -316,7 +334,35 @@
     .projects,.contact-grid,.calc,.foot{grid-template-columns:1fr}
     .calc-out{border-left:0;border-top:1px solid var(--line)}
     .calc-in,.calc-out{padding:28px}
-    section.sec{padding:90px 0}
+    section.sec{padding:80px 0}
+    .hero{min-height:auto;padding:130px 0 70px}
+  }
+  @media (max-width:560px){
+    .nav-cta{display:none}
+    .hide-xs{display:none}
+    .wrap{padding:0 18px}
+    .hero-ctas .btn{width:100%;justify-content:center}
+    .products{margin-top:40px}
+    .stage{height:500px}
+    .phone{width:240px}
+    .float{display:none}
+    .calc-in,.calc-out{padding:22px}
+    .chat-body{min-height:300px}
+    .tl{grid-template-columns:40px 1fr;gap:12px}
+    .tl .num{width:40px;height:40px}
+    .timeline::before,.timeline .fill{left:19px}
+    .tl .when{float:none;display:inline-block;margin-bottom:8px}
+    section.sec{padding:70px 0}
+  }
+  @media (max-width:340px){
+    h1{font-size:32px}
+    .logo{font-size:17px}
+    .phone{width:220px}
+    .stage{height:470px}
+  }
+  @media (min-width:1800px){
+    .wrap{max-width:1320px}
+    header{width:min(1272px,calc(100% - 24px))}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -350,20 +396,30 @@
       <a href="#projetos">Projetos</a>
       <a href="#como">Como funciona</a>
     </nav>
-    <a class="btn btn-primary magnet" href="#contato">Fale com a gente</a>
+    <a class="btn btn-primary magnet nav-cta" href="#contato">Fale com a gente</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
+<nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#solucoes">Soluções</a>
+  <a href="#economia">Economia</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#como">Como funciona</a>
+  <a href="#contato" class="btn btn-primary">Fale com a gente</a>
+</nav>
 
 <main id="topo">
   <!-- HERO -->
   <section class="hero" id="hero">
+    <div class="chip-zone" aria-hidden="true">
     <div class="chip c1" style="animation-delay:1.3s" data-depth="18"><div class="inner" style="display:flex;gap:10px;align-items:center"><span class="ic" style="background:#25d366"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><div><b>Novo pedido</b><small>R$ 166,80 · agora</small></div></div></div>
     <div class="chip c2" style="animation-delay:1.5s" data-depth="-14"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-2s"><span class="ic" style="background:#f2c14e"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b2b00" stroke-width="2.4" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/></svg></span><div><b>1ª no ranking</b><small>Juliana · 104% da meta</small></div></div></div>
     <div class="chip c3" style="animation-delay:1.7s" data-depth="10"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-4s"><span class="ic" style="background:#3fd29a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06281b" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><div><b>0% de comissão</b><small>no pedido pelo site</small></div></div></div>
     <div class="chip c4" style="animation-delay:1.9s" data-depth="-20"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-1s"><span class="ic" style="background:#ff8a3d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.4" stroke-linecap="round"><path d="M4 17l6-6 4 4 6-8"/></svg></span><div><b>Meta da semana batida</b><small>equipe da loja Centro</small></div></div></div>
+    </div>
 
     <div class="wrap">
-      <span class="badge up" style="animation-delay:.1s"><b>Novo</b>Ranking de Vendas para lojas com equipe</span>
+      <span class="badge up" style="animation-delay:.1s"><b>Novo</b>Ranking de Vendas<span class="hide-xs">&nbsp;para lojas com equipe</span></span>
       <h1 id="heroTitle">Seu negócio vendendo mais, <span class="hl">sem pagar comissão</span> para aplicativo</h1>
       <p class="lead up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online e ranking de vendas para a sua equipe. Simples para o cliente, prático para você.</p>
       <div class="hero-ctas up" style="animation-delay:1.15s">
@@ -378,10 +434,10 @@
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="tick">
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="tick">
     <span>pedido direto no WhatsApp</span><span>zero comissão</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
     <span>pedido direto no WhatsApp</span><span>zero comissão</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
-  </div></div>
+  </div></div></div>
 
   <!-- SOLUÇÕES -->
   <section class="story" id="solucoes">
@@ -506,7 +562,7 @@
       <div class="reveal">
         <div class="kicker">Contato</div>
         <h2 class="title">Uma conversa e a gente <span class="out">começa</span></h2>
-        <p class="sub">Responda duas perguntas rápidas ao lado e continue a conversa direto no WhatsApp, com tudo já explicado.</p>
+        <p class="sub">Responda duas perguntas rápidas e continue a conversa direto no WhatsApp, com tudo já explicado.</p>
       </div>
       <div class="chat reveal" style="--d:.12s">
         <div class="chat-top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><div><b class="js-brand">TriHub</b><small>online agora</small></div></div>
@@ -615,6 +671,13 @@
       c.addEventListener('mouseleave', () => c.style.transform = '');
     });
   }
+
+  // menu do celular
+  const menuBtn = $('#menuBtn'), mMenu = $('#mobileMenu');
+  const setMenu = open => { menuBtn.classList.toggle('open', open); mMenu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); mMenu.setAttribute('aria-hidden', !open); };
+  menuBtn.addEventListener('click', () => setMenu(!mMenu.classList.contains('open')));
+  mMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   // aparecer ao rolar
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
