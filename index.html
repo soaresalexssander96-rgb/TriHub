@@ -8,9 +8,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07090d">
-<title>TriHub · Gestão Completa para Empresas</title>
+<title>TriHub · Gestão Comercial e Marketing para Empresas</title>
 <meta name="description" content="Sites, sistemas, gestão de equipe e ranking de vendas para empresas. Delivery próprio com pedido no WhatsApp, loja online e metas da equipe num só lugar.">
-<meta property="og:title" content="TriHub · Gestão Completa para Empresas">
+<meta property="og:title" content="TriHub · Gestão Comercial e Marketing para Empresas">
 <meta property="og:description" content="Sites, sistemas, gestão de equipe e ranking de vendas para empresas. Delivery próprio com pedido no WhatsApp, loja online e metas da equipe num só lugar.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -738,7 +738,7 @@
   const brl = (v, d = 0) => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:d, minimumFractionDigits:d});
 
   $$('.js-brand').forEach(el => el.textContent = BRAND);
-  document.title = BRAND + ' · Gestão Completa para Empresas';
+  document.title = BRAND + ' · Gestão Comercial e Marketing para Empresas';
   $('#ano').textContent = new Date().getFullYear();
   const waUrl = t => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
   if (WHATSAPP) $$('.js-whats').forEach(a => { a.href = waUrl(MSG); a.target = '_blank'; a.rel = 'noopener'; });
