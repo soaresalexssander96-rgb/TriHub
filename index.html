@@ -792,9 +792,8 @@
         const w = el.getBoundingClientRect().width;
         anim(el, [{width:w + 'px', opacity:1}, {width:'1.1em', opacity:0}], {duration:1100, easing:'cubic-bezier(.7,0,.2,1)'});
       });
-      tag.querySelectorAll('.ini').forEach((el, k) => anim(el, [{transform:'none', textShadow:'0 0 0 rgba(255,138,61,0)'}, {transform:'scale(1.9)', textShadow:'0 0 18px rgba(255,138,61,.7)'}], {duration:700, delay:1050 + k * 120, easing:'cubic-bezier(.3,1.4,.5,1)'}));
     }, 4000);
-    const t = setTimeout(startSite, 7300);
+    const t = setTimeout(startSite, 6800);
     $('#skip').onclick = () => { clearTimeout(t); startSite(); };
   }
 
