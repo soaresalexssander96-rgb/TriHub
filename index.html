@@ -55,7 +55,9 @@
   .intro-brand b{display:inline-flex;overflow:hidden}
   .intro-brand b span{display:inline-block;opacity:0}
   .intro-brand b{font-family:var(--display);font-weight:700;font-size:clamp(38px,9vw,60px);letter-spacing:-.03em}
-  .intro-tag{position:absolute;left:0;right:0;top:calc(50% + 58px);text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:0}
+  .intro-tag{position:absolute;left:0;right:0;top:calc(50% + 58px);display:flex;justify-content:center;align-items:baseline;white-space:nowrap;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:0}
+  .intro-tag .ini{display:inline-block;transform-origin:50% 60%}
+  .intro-tag .rest,.intro-tag .sep{display:inline-block;overflow:hidden;vertical-align:bottom}
   .skip{position:fixed;right:22px;bottom:22px;background:var(--card-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 14px var(--body);cursor:pointer}
 
 
@@ -465,7 +467,7 @@
   <div class="intro-stage">
     <div class="intro-glow" id="introGlow"></div>
     <div class="intro-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><b class="js-brand" id="introName">TriHub</b></div>
-    <div class="intro-tag" id="introTag">Gestão · Processos · Resultados</div>
+    <div class="intro-tag" id="introTag" aria-label="Gestão, Processos, Resultados"><span class="ini">G</span><span class="rest">estão</span><span class="sep">&nbsp;·&nbsp;</span><span class="ini">P</span><span class="rest">rocessos</span><span class="sep">&nbsp;·&nbsp;</span><span class="ini">R</span><span class="rest">esultados</span></div>
   </div>
   <button class="skip" id="skip">Pular abertura</button>
 </div>
@@ -779,7 +781,20 @@
     anim($('.intro-brand .m-head'), [{opacity:0, transform:'translate(-3px,3px)'}, {opacity:1, transform:'none'}], {duration:500, delay:2300});
     [...name.children].forEach((l, k) => anim(l, [{opacity:0, transform:'translateY(70%)', filter:'blur(6px)'}, {opacity:1, transform:'none', filter:'blur(0)'}], {duration:700, delay:1500 + k * 110}));
     anim($('#introTag'), [{opacity:0, transform:'translateY(8px)', letterSpacing:'.5em'}, {opacity:1, transform:'none', letterSpacing:'.24em'}], {duration:1200, delay:2500});
-    const t = setTimeout(startSite, 4900);
+    // as letras recuam e ficam só as iniciais: G P R
+    const tag = $('#introTag');
+    setTimeout(() => {
+      tag.querySelectorAll('.rest').forEach(el => {
+        const w = el.getBoundingClientRect().width;
+        anim(el, [{width:w + 'px', opacity:1, filter:'blur(0)'}, {width:'0px', opacity:0, filter:'blur(4px)'}], {duration:1100, easing:'cubic-bezier(.7,0,.2,1)'});
+      });
+      tag.querySelectorAll('.sep').forEach(el => {
+        const w = el.getBoundingClientRect().width;
+        anim(el, [{width:w + 'px', opacity:1}, {width:'1.1em', opacity:0}], {duration:1100, easing:'cubic-bezier(.7,0,.2,1)'});
+      });
+      tag.querySelectorAll('.ini').forEach((el, k) => anim(el, [{transform:'none', textShadow:'0 0 0 rgba(255,138,61,0)'}, {transform:'scale(1.9)', textShadow:'0 0 18px rgba(255,138,61,.7)'}], {duration:700, delay:1050 + k * 120, easing:'cubic-bezier(.3,1.4,.5,1)'}));
+    }, 4000);
+    const t = setTimeout(startSite, 7300);
     $('#skip').onclick = () => { clearTimeout(t); startSite(); };
   }
 
