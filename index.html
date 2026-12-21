@@ -497,30 +497,315 @@
 </nav>
 
 <main id="topo">
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="chip-zone" aria-hidden="true">
-    <div class="chip c1" style="animation-delay:1.3s" data-depth="18"><div class="inner" style="display:flex;gap:10px;align-items:center"><span class="ic" style="background:#25d366"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><div><b>Novo pedido</b><small>R$ 166,80 · agora</small></div></div></div>
-    <div class="chip c2" style="animation-delay:1.5s" data-depth="-14"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-2s"><span class="ic" style="background:#f2c14e"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b2b00" stroke-width="2.4" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/></svg></span><div><b>1ª no ranking</b><small>Juliana · 104% da meta</small></div></div></div>
-    <div class="chip c3" style="animation-delay:1.7s" data-depth="10"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-4s"><span class="ic" style="background:#3fd29a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06281b" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><div><b>0% de comissão</b><small>no pedido pelo site</small></div></div></div>
-    <div class="chip c4" style="animation-delay:1.9s" data-depth="-20"><div class="inner" style="display:flex;gap:10px;align-items:center;animation-delay:-1s"><span class="ic" style="background:#ff8a3d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.4" stroke-linecap="round"><path d="M4 17l6-6 4 4 6-8"/></svg></span><div><b>Meta da semana batida</b><small>equipe da loja Centro</small></div></div></div>
+  <!-- HERO CINEMATOGRÁFICO: ao rolar, o celular conta a história por nicho (adega, perfumaria, barbearia, ranking) -->
+  <style>
+
+#hero.cx-story{--or:var(--accent);--gr:#2bd47d;--mute:var(--muted);--ink:var(--text);height:700vh;position:relative}
+#hero .cx-pin{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(70% 55% at var(--gx,70%) 55%,rgba(255,138,61,var(--ga,.16)),transparent 70%)}
+#hero .cx-copy{position:absolute;z-index:4;left:clamp(16px,5vw,72px);right:clamp(16px,5vw,72px);top:96px}
+#hero .cx-txt{position:absolute;top:0;left:0;right:0;max-width:540px;will-change:transform,opacity}
+#hero .cx-txt small{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--or)}
+#hero .cx-txt small b{background:var(--gr);color:#062514;border-radius:999px;padding:2px 9px;font-size:12px}
+#hero .cx-txt h1,#hero .cx-txt h2{font:700 clamp(32px,8.4vw,62px)/1.04 var(--display);letter-spacing:-.04em;margin:10px 0 12px;max-width:none;text-align:left}
+#hero .cx-txt h2 em{font-style:normal;color:var(--or)}
+#hero .cx-txt p{margin:0;color:var(--mute);font-size:16px;max-width:42ch}
+#hero .cx-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#hero .cx-ctas a{border-radius:12px;padding:13px 18px;font-weight:600;font-size:15px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center}
+#hero .cx-ctas a:first-child{background:var(--or);color:#1a0d04}
+#hero .cx-ctas a:last-child{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+#hero .cx-ctas a:focus-visible,#hero .cx-bar{position:absolute;z-index:5;right:clamp(12px,2.5vw,32px);top:50%;transform:translateY(-50%);display:grid;gap:8px}
+#hero .cx-bar span{width:4px;height:22px;border-radius:2px;background:var(--line);overflow:hidden}
+#hero .cx-bar span i{display:block;width:100%;height:0;background:var(--or)}
+#hero .cx-hint{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+@media(max-width:899px){#hero .cx-txt .cx-ctas a{padding:11px 14px;font-size:14px;min-height:44px}}
+@media(min-width:900px){#hero .cx-copy{top:50%;transform:translateY(-50%);right:auto;width:min(46vw,560px);height:340px}}
+
+
+/* ===== celular ===== */
+#hero .cx-dev{position:absolute;z-index:3;--ph:min(54svh,640px);height:var(--ph);aspect-ratio:9/19;left:50%;bottom:calc(var(--ph)*-.02);translate:-50% 0;perspective:1400px}
+@media(min-width:900px){#hero .cx-dev{--ph:min(78svh,680px);left:auto;right:14vw;bottom:auto;top:50%;translate:0 -50%}}
+#hero .cx-phone{position:absolute;inset:0;border-radius:calc(var(--ph)*.07);background:#05070a;padding:calc(var(--ph)*.014);
+  box-shadow:0 0 0 2px #2b313b,0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(255,138,61,.12);transform-style:preserve-3d;will-change:transform;font-size:calc(var(--ph)*.021)}
+#hero .cx-scr{position:relative;height:100%;border-radius:calc(var(--ph)*.058);overflow:hidden;background:#f5f2ec;color:#16130f}
+#hero .cx-island{position:absolute;z-index:9;top:1.1em;left:50%;translate:-50% 0;width:30%;height:1.7em;border-radius:1em;background:#05070a}
+#hero .cx-view{position:absolute;inset:0;padding:3.6em 1.2em 1.2em;will-change:transform,opacity}
+#hero .cx-view h4{margin:0;font:700 1.35em var(--display)}
+#hero .cx-sub{font-size:.85em;color:#6e675d}
+#hero .cx-pic svg,#hero .cx-pic img{width:100%;height:100%;display:block;object-fit:contain}
+/* adega */
+#hero .cx-tabs{display:flex;gap:.5em;margin:.9em 0}
+#hero .cx-tabs span{font-size:.8em;padding:.4em .9em;border-radius:1em;background:#ebe5da}
+#hero .cx-tabs span:first-child{background:#16130f;color:#fff}
+#hero .cx-item{display:flex;align-items:center;gap:.8em;padding:.6em .7em;border-radius:.9em;background:#fff;margin-bottom:.6em;box-shadow:0 1px 0 #e6dfd3;transition:background .3s}
+#hero .cx-item.cx-add{background:#fff3e8}
+#hero .cx-thumb{width:3.8em;height:3.8em;border-radius:.7em;flex:none;background:#f3eee6;padding:.25em}
+#hero .cx-item div:not(.cx-pic){flex:1}
+#hero .cx-item b{display:block;font-size:.92em}
+#hero .cx-item em{font-style:normal;font-size:.85em;color:#6e675d}
+#hero .cx-plus{width:2em;height:2em;border-radius:50%;background:#16130f;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;transition:background .3s}
+#hero .cx-item.cx-add .cx-plus{background:var(--or)}
+#hero .cx-cart{position:absolute;left:1.2em;right:1.2em;bottom:1.2em;background:#1f9d57;color:#fff;border-radius:1em;padding:.95em 1.1em;display:flex;justify-content:space-between;font-weight:700;font-size:.95em;white-space:nowrap}
+/* whatsapp */
+#hero .cx-wa{background:#e9e1d6;padding:0}
+#hero .cx-wa .cx-head{background:#0f5f4d;color:#fff;padding:3.5em 1.1em .9em;display:flex;gap:.7em;align-items:center}
+#hero .cx-wa .cx-av{width:2.4em;height:2.4em;border-radius:50%;background:var(--or)}
+#hero .cx-wa .cx-head b{display:block;font-size:.95em}.cx-wa .cx-head span{font-size:.75em;opacity:.8}
+#hero .cx-msgs{padding:1em}
+#hero .cx-bub{background:#dcf8c6;border-radius:.9em .2em .9em .9em;padding:.9em 1em;margin-left:auto;max-width:92%;font-size:.86em;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+#hero .cx-bub hr{border:0;border-top:1px dashed #9cbf8a;margin:.5em 0}
+#hero .cx-bub .cx-t{font-weight:700}
+#hero .cx-bub time{display:block;text-align:right;font-size:.75em;color:#5d7a52;margin-top:.3em}
+#hero .cx-reply{background:#fff;border-radius:.2em .9em .9em .9em;padding:.8em 1em;margin-top:.7em;max-width:80%;font-size:.86em}
+/* perfumaria */
+#hero .cx-shop{background:#f4ede2}
+#hero .cx-shop .cx-hero{height:46%;border-radius:1em;background:radial-gradient(circle at 50% 62%,#fff8ea 0 28%,#e6d3b3 75%);margin:.8em 0;padding:.6em}
+#hero .cx-price{font:800 1.7em var(--display);margin:.1em 0 0}
+#hero .cx-pix{display:inline-block;margin:.4em 0 .8em;background:#e5f7ee;color:#0d6b3f;border-radius:.5em;padding:.3em .6em;font-size:.82em;font-weight:600}
+#hero .cx-buy{background:#1f9d57;color:#fff;border-radius:1em;padding:.95em;text-align:center;font-weight:700;font-size:.95em}
+/* barbearia */
+#hero .cx-barb{background:#151311;color:#f1ebe2}
+#hero .cx-barb .cx-sub{color:#a99f92}
+#hero .cx-svc{display:flex;align-items:center;gap:.7em;padding:.6em .7em;border-radius:.8em;border:1px solid #2c2824;margin-top:.55em;transition:border-color .3s,background .3s}
+#hero .cx-svc .cx-pic{width:2.6em;height:2.6em;flex:none}
+#hero .cx-svc b{flex:1;font-size:.9em}.cx-svc em{font-style:normal;font-size:.85em;color:#c9a56a}
+#hero .cx-svc.cx-on{border-color:#c9a56a;background:#221d17}
+#hero .cx-days{display:flex;gap:.4em;margin:.9em 0 .6em}
+#hero .cx-days span{flex:1;text-align:center;padding:.45em 0;border-radius:.6em;background:#221d17;font-size:.75em;line-height:1.3}
+#hero .cx-days span.cx-on{background:#c9a56a;color:#151311;font-weight:700}
+#hero .cx-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}
+#hero .cx-slots span{text-align:center;padding:.5em 0;border-radius:.5em;background:#221d17;font-size:.78em;transition:background .3s}
+#hero .cx-slots span.cx-off{opacity:.35;text-decoration:line-through}
+#hero .cx-slots span.cx-on{background:#c9a56a;color:#151311;font-weight:700}
+#hero .cx-book{position:absolute;left:1.2em;right:1.2em;bottom:1.2em;background:#c9a56a;color:#151311;border-radius:1em;padding:.95em;text-align:center;font-weight:700;font-size:.92em;transition:background .3s,color .3s}
+#hero .cx-book.cx-ok{background:#1f9d57;color:#fff}
+/* ranking */
+#hero .cx-rank{background:#0f141b;color:#f3f1ec}
+#hero .cx-rank .cx-sub{color:#8e96a1}
+#hero .cx-goal{font:800 2.1em var(--display);margin:.15em 0 .2em}
+#hero .cx-gbar{height:.6em;border-radius:.3em;background:#232a35;overflow:hidden;margin-bottom:1.2em}
+#hero .cx-gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#ffc27a)}
+#hero .cx-list{position:relative;height:16em}
+#hero .cx-row{position:absolute;left:0;right:0;height:3.6em;display:flex;align-items:center;gap:.7em;padding:0 .8em;border-radius:.8em;background:#161d27;will-change:transform}
+#hero .cx-row .cx-n{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:700;background:#232a35}
+#hero .cx-row b{flex:1;font-size:.95em}
+#hero .cx-row .cx-pb{width:32%;height:.45em;border-radius:.3em;background:#232a35;overflow:hidden}
+#hero .cx-row .cx-pb i{display:block;height:100%;background:var(--gr)}
+#hero .cx-row em{font-style:normal;font-weight:700;width:3em;text-align:right;font-size:.9em}
+#hero .cx-won{margin-top:.6em;text-align:center;font-weight:700;color:var(--gr);font-size:.95em}
+/* cartões flutuando */
+#hero .cx-chip{position:absolute;z-index:6;background:rgba(20,25,34,.92);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;will-change:transform,opacity;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#hero .cx-chip b{display:block;font-size:14px}
+#hero .cx-chip span{color:var(--mute)}
+#hero .cx-chip .cx-g{color:var(--gr)}
+#hero #k1{left:-36%;top:20%}#k2{right:-36%;top:56%}#k3{left:-36%;top:30%}#k4{right:-36%;top:62%}#k5{right:-36%;top:18%}
+@media(min-width:900px){#hero #k1,#hero #k3{left:-50%}#hero #k2,#hero #k4,#hero #k5{right:-44%}}
+#hero .cx-notif{position:absolute;z-index:8;left:4%;right:4%;top:3.2em;background:rgba(250,248,244,.96);color:#16130f;border-radius:1.1em;padding:.8em 1em;display:flex;gap:.7em;align-items:center;font-size:.85em;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0}
+#hero .cx-notif i{width:2.2em;height:2.2em;border-radius:.6em;background:#25d366;flex:none}
+#hero .cx-notif b{display:block}
+
+  </style>
+  <section class="cx-story" id="hero" aria-label="Apresentação">
+  <div class="cx-pin" id="pin">
+    
+
+    <div class="cx-copy">
+      <div class="cx-txt" data-a="-1" data-b=".11">
+        <small class="up" style="animation-delay:.1s"><b>Novo</b> Ranking de Vendas para lojas com equipe</small>
+        <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal ilimitado</span></h1>
+        <p class="up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online, agenda e ranking de vendas para a sua equipe.</p>
+        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#economia">Calcular minha economia</a><a href="#solucoes">Conhecer as soluções</a></div>
+      </div>
+      <div class="cx-txt" data-a=".12" data-b=".31"><small>01 / Adega e delivery</small><h2>Cerveja, gelo e carvão <em>no seu cardápio</em>.</h2><p>O cliente monta o pedido do churrasco sem aplicativo no meio e sem taxa por venda.</p></div>
+      <div class="cx-txt" data-a=".31" data-b=".47"><small>02 / Direto no WhatsApp</small><h2>E o pedido chega <em>pronto</em> no seu WhatsApp.</h2><p>Itens, total, endereço e pagamento. É só confirmar e mandar entregar.</p></div>
+      <div class="cx-txt" data-a=".48" data-b=".64"><small>03 / Perfumaria</small><h2>Sua vitrine <em>aberta 24 horas</em>.</h2><p>Perfume árabe com parcelamento e desconto no PIX, pronto para Instagram e anúncios.</p></div>
+      <div class="cx-txt" data-a=".64" data-b=".81"><small>04 / Barbearia</small><h2>A agenda <em>cheia</em>, sem ficar no celular.</h2><p>O cliente escolhe serviço, barbeiro e horário. A confirmação chega no WhatsApp.</p></div>
+      <div class="cx-txt" data-a=".81" data-b="1.1"><small>05 / Ranking de Vendas</small><h2>E a equipe <em>disputando o topo</em>.</h2><p>Metas, comissões e campanhas que todo vendedor acompanha pelo celular.</p></div>
     </div>
 
-    <div class="wrap">
-      <span class="badge up" style="animation-delay:.1s"><b>Novo</b>Ranking de Vendas<span class="hide-xs">&nbsp;para lojas com equipe</span></span>
-      <h1 id="heroTitle">Seu negócio vendendo mais, e com <span class="hl">suporte mensal Ilimitado</span></h1>
-      <p class="lead up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online e ranking de vendas para a sua equipe. Simples para o cliente, prático para você.</p>
-      <div class="hero-ctas up" style="animation-delay:1.15s">
-        <a class="btn btn-primary magnet" href="#economia">Calcular minha economia</a>
-        <a class="btn btn-ghost magnet" href="#solucoes">Conhecer as soluções</a>
-      </div>
-      <div class="products up" style="animation-delay:1.35s">
-        <a href="#solucoes" data-go="0"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3 5v5h-3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></i>Delivery próprio</a>
-        <a href="#solucoes" data-go="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 11a2 2 0 01-2 2h-9a2 2 0 01-2-2z"/><path d="M9 7a3 3 0 016 0"/></svg></i>Loja online</a>
-        <a href="#solucoes" data-go="2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/></svg></i>Ranking de Vendas</a>
-      </div>
+    <div class="cx-dev" id="dev">
+      <div class="cx-phone" id="phone"><div class="cx-scr">
+        <div class="cx-island"></div>
+        <div class="cx-notif" id="notif"><i></i><div><b>Novo pedido · R$ 101,80</b>3 itens · PIX na entrega</div></div>
+
+        <div class="cx-view" id="v0">
+          <h4>Adega do Bairro</h4><div class="cx-sub">Delivery · aberto até 00h</div>
+          <div class="cx-tabs"><span>Churrasco</span><span>Cervejas</span><span>Gelo</span><span>Carvão</span></div>
+          <div class="cx-item"><span class="cx-thumb cx-pic" data-pic="cerveja"></span><div><b>Heineken long neck · 12 un</b><em>R$ 64,90</em></div><span class="cx-plus">+</span></div>
+          <div class="cx-item"><span class="cx-thumb cx-pic" data-pic="gelo"></span><div><b>Gelo em cubos 5 kg</b><em>R$ 12,00</em></div><span class="cx-plus">+</span></div>
+          <div class="cx-item"><span class="cx-thumb cx-pic" data-pic="carvao"></span><div><b>Carvão vegetal 3 kg</b><em>R$ 24,90</em></div><span class="cx-plus">+</span></div>
+          <div class="cx-cart"><span id="ccount">Finalizar no WhatsApp</span><span id="ctotal">R$ 0,00</span></div>
+        </div>
+
+        <div class="cx-view cx-wa" id="v1">
+          <div class="cx-head"><span class="cx-av"></span><div><b>Adega do Bairro · Pedidos</b><span>online</span></div></div>
+          <div class="cx-msgs"><div class="cx-bub" id="bub">
+            <div class="cx-t">Novo pedido #482</div><hr>
+            <div>1x Heineken long neck 12 un · R$ 64,90</div>
+            <div>1x Gelo em cubos 5 kg · R$ 12,00</div>
+            <div>1x Carvão vegetal 3 kg · R$ 24,90</div><hr>
+            <div class="cx-t">Total: R$ 101,80</div>
+            <div>Entrega: Rua das Flores, 120</div>
+            <div>Pagamento: PIX na entrega</div>
+            <time>21:48</time>
+          </div>
+          <div class="cx-reply" id="reply">Pedido confirmado! Chega gelada em 25 min.</div></div>
+        </div>
+
+        <div class="cx-view cx-shop" id="v2">
+          <h4>Casa Âmbar Perfumes</h4><div class="cx-sub">perfumes árabes · envio para todo o Brasil</div>
+          <div class="cx-hero cx-pic" data-pic="perfume"></div>
+          <div class="cx-sub">Lattafa Khamrah · Eau de Parfum 100 ml</div>
+          <div class="cx-price">R$ 189,90</div>
+          <div class="cx-sub">ou 3x de R$ 63,30 sem juros</div>
+          <span class="cx-pix">PIX: R$ 180,41 (5% off)</span>
+          <div class="cx-buy">Comprar no WhatsApp</div>
+        </div>
+
+        <div class="cx-view cx-barb" id="v3">
+          <h4>Barbearia Navalha</h4><div class="cx-sub">com Rafa, Léo ou Dudu</div>
+          <div class="cx-svc" data-s="0"><span class="cx-pic" data-pic="tesoura"></span><b>Corte</b><em>R$ 45</em></div>
+          <div class="cx-svc" data-s="1"><span class="cx-pic" data-pic="navalha"></span><b>Barba na toalha quente</b><em>R$ 35</em></div>
+          <div class="cx-svc" data-s="2"><span class="cx-pic" data-pic="combo"></span><b>Corte + barba</b><em>R$ 70</em></div>
+          <div class="cx-days" id="days"><span>qui<br>18</span><span>sex<br>19</span><span>sáb<br>20</span><span>dom<br>21</span></div>
+          <div class="cx-slots" id="slots"><span class="cx-off">17:00</span><span>17:30</span><span class="cx-off">18:00</span><span>18:30</span><span class="cx-off">19:00</span><span>19:30</span><span>20:00</span><span class="cx-off">20:30</span></div>
+          <div class="cx-book" id="book">Confirmar no WhatsApp</div>
+        </div>
+
+        <div class="cx-view cx-rank" id="v4">
+          <div class="cx-sub">Meta da loja em dezembro</div>
+          <div class="cx-goal" id="goal">R$ 0</div>
+          <div class="cx-gbar"><i id="gfill"></i></div>
+          <div class="cx-list" id="list"></div>
+          <div class="cx-won" id="won">Meta batida! Campanha de Natal: prêmio para o 1º lugar</div>
+        </div>
+      </div></div>
+
+      <div class="cx-chip" id="k1"><b>Taxa por venda</b><span class="cx-g">R$ 0,00</span></div>
+      <div class="cx-chip" id="k2"><b>Pedido recebido</b><span>3 itens · PIX na entrega</span></div>
+      <div class="cx-chip" id="k3"><b>PIX aprovado</b><span class="cx-g">R$ 180,41 · 5% off</span></div>
+      <div class="cx-chip" id="k4"><b>Horário confirmado</b><span>sáb 20 · 19:30 com Rafa</span></div>
+      <div class="cx-chip" id="k5"><b>Camila passou para 1º</b><span class="cx-g">104% da meta</span></div>
     </div>
-  </section>
+
+    <div class="cx-bar" id="bar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <div class="cx-hint" id="hint">role para ver ↓</div>
+  </div>
+</section>
+  <script>
+(function(){
+
+/* ===== FOTOS REAIS: coloque aqui o caminho de cada imagem (PNG/WebP com fundo transparente).
+   Enquanto estiver vazio, o site usa a ilustração. ===== */
+const FOTOS={cerveja:'',gelo:'',carvao:'',perfume:'',tesoura:'',navalha:'',combo:''};
+
+const ART={
+cerveja:`<svg viewBox="0 0 100 100"><defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#3b1d05"/><stop offset=".4" stop-color="#a5600f"/><stop offset=".55" stop-color="#e0a54a"/><stop offset="1" stop-color="#3b1d05"/></linearGradient></defs>
+<g transform="translate(22 6)"><path d="M10 34c0-10 6-12 6-20V4h8v10c0 8 6 10 6 20v52c0 4-2 6-6 6h-8c-4 0-6-2-6-6z" fill="url(#gb)"/><rect x="15" y="0" width="10" height="5" rx="1" fill="#c9ccd1"/><rect x="10" y="50" width="20" height="22" fill="#f3e6cf"/><rect x="10" y="57" width="20" height="5" fill="#7a1712"/><rect x="13" y="30" width="2" height="54" fill="rgba(255,255,255,.4)"/></g>
+<g transform="translate(46 14)"><path d="M10 34c0-10 6-12 6-20V4h8v10c0 8 6 10 6 20v52c0 4-2 6-6 6h-8c-4 0-6-2-6-6z" fill="url(#gb)"/><rect x="15" y="0" width="10" height="5" rx="1" fill="#c9ccd1"/><rect x="10" y="50" width="20" height="22" fill="#f3e6cf"/><rect x="10" y="57" width="20" height="5" fill="#7a1712"/><rect x="13" y="30" width="2" height="54" fill="rgba(255,255,255,.4)"/></g></svg>`,
+gelo:`<svg viewBox="0 0 100 100"><path d="M40 10q10-6 20 0l-4 10H44z" fill="#cfe6f7"/><path d="M22 22q28-6 56 0l4 64q-32 10-64 0z" fill="rgba(180,220,248,.75)" stroke="#9cc9e8" stroke-width="1.5"/>
+<g fill="#eef8ff" stroke="#b6dcf4"><rect x="28" y="58" width="14" height="14" rx="3" transform="rotate(-12 35 65)"/><rect x="46" y="62" width="14" height="14" rx="3" transform="rotate(8 53 69)"/><rect x="60" y="54" width="13" height="13" rx="3" transform="rotate(20 66 60)"/><rect x="36" y="72" width="13" height="13" rx="3"/><rect x="54" y="74" width="13" height="13" rx="3" transform="rotate(-10 60 80)"/></g>
+<rect x="24" y="32" width="52" height="16" rx="2" fill="#1d6fb8"/><text x="50" y="44" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="#fff">GELO 5kg</text></svg>`,
+carvao:`<svg viewBox="0 0 100 100"><g fill="#2a2522"><circle cx="38" cy="18" r="7"/><circle cx="52" cy="14" r="8"/><circle cx="64" cy="19" r="7"/><circle cx="46" cy="22" r="6"/></g><path d="M24 20h52l6 70H18z" fill="#b8915e"/><path d="M24 20h52l1 8H23z" fill="#9a7647"/>
+<rect x="21" y="44" width="58" height="22" fill="#1b1714"/><text x="50" y="56" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="10" fill="#f2b632">CARVÃO</text><text x="50" y="63" text-anchor="middle" font-family="Inter,Arial" font-size="5.5" fill="#d9cbb5">VEGETAL · 3 KG</text>
+<path d="M30 70l-2 16M70 70l2 16" stroke="#9a7647" stroke-width="1.2"/></svg>`,
+perfume:`<svg viewBox="0 0 100 100"><defs><linearGradient id="pg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b3b2e"/><stop offset=".45" stop-color="#1b8a67"/><stop offset="1" stop-color="#062419"/></linearGradient><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2e"/><stop offset=".5" stop-color="#f3d68a"/><stop offset="1" stop-color="#7a5a22"/></linearGradient></defs>
+<ellipse cx="50" cy="92" rx="26" ry="4" fill="rgba(0,0,0,.15)"/>
+<circle cx="50" cy="10" r="6" fill="url(#au)"/><path d="M44 14h12l3 16H41z" fill="url(#au)"/><rect x="40" y="30" width="20" height="5" fill="url(#au)"/>
+<path d="M32 38h36l8 10v34l-8 10H32l-8-10V48z" fill="url(#pg)"/><path d="M32 38h36l-6 8H38z" fill="rgba(255,255,255,.25)"/><path d="M24 48l8-2v40l-8-4z" fill="rgba(0,0,0,.2)"/>
+<path d="M38 56h24v18H38z" fill="none" stroke="url(#au)" stroke-width="1.6"/><path d="M50 58l3 7-3 7-3-7z" fill="url(#au)"/><rect x="34" y="44" width="3" height="40" fill="rgba(255,255,255,.3)"/></svg>`,
+tesoura:`<svg viewBox="0 0 100 100" fill="none" stroke="#c9a56a" stroke-width="6" stroke-linecap="round"><circle cx="28" cy="70" r="12"/><circle cx="28" cy="34" r="12"/><path d="M38 64L86 30M38 40l48 34"/></svg>`,
+navalha:`<svg viewBox="0 0 100 100"><path d="M14 60l50-30q12-4 18 4L30 68z" fill="#d9dde2"/><path d="M14 60l16 8 4 18q-12 4-24-8z" fill="#c9a56a"/></svg>`,
+combo:`<svg viewBox="0 0 100 100"><rect x="44" y="10" width="12" height="80" rx="6" fill="#f1ebe2"/><path d="M44 20l12 10M44 36l12 10M44 52l12 10M44 68l12 10" stroke="#c4122f" stroke-width="5"/><path d="M44 28l12 10M44 44l12 10M44 60l12 10" stroke="#1d4fa8" stroke-width="5"/><circle cx="50" cy="10" r="7" fill="#c9a56a"/><circle cx="50" cy="90" r="7" fill="#c9a56a"/></svg>`
+};
+document.querySelectorAll('[data-pic]').forEach(el=>{const k=el.dataset.pic;el.innerHTML=FOTOS[k]?`<img src="${FOTOS[k]}" alt="">`:ART[k]});
+
+const $=id=>document.getElementById(id);
+const story=$('hero'),pin=$('pin'),phone=$('phone');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(v,a,b)=>cl((v-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const mix=(a,b,t)=>a+(b-a)*t;
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kf=(p,pts)=>{for(let i=1;i<pts.length;i++)if(p<=pts[i][0])return mix(pts[i-1][1],pts[i][1],ease(seg(p,pts[i-1][0],pts[i][0])));return pts[pts.length-1][1]};
+
+const txts=[...document.querySelectorAll('.cx-txt')];
+const views=['v0','v1','v2','v3','v4'].map($);
+const cuts=[[-1,.305],[.305,.475],[.475,.64],[.64,.805],[.805,2]];
+const items=[...document.querySelectorAll('#v0 .cx-item')], prices=[64.90,12.00,24.90];
+const lines=[...$('bub').children];
+const svcs=[...document.querySelectorAll('.cx-svc')],days=[...$('days').children],slots=[...$('slots').children];
+const chips=['k1','k2','k3','k4','k5'].map($);
+const bars=[...document.querySelectorAll('#bar i')];
+
+const team=[{n:'Juliana',a:.58,b:.97},{n:'Camila',a:.52,b:1.04},{n:'Diego',a:.44,b:.81},{n:'Rafael',a:.36,b:.74}];
+$('list').innerHTML=team.map(t=>`<div class="cx-row"><span class="cx-n"></span><b>${t.n}</b><span class="cx-pb"><i></i></span><em></em></div>`).join('');
+const rows=[...$('list').children];
+
+let target=0,p=0;
+function draw(){
+  txts.forEach(t=>{
+    const a=+t.dataset.a,b=+t.dataset.b,inn=seg(p,a,a+.03),out=1-seg(p,b-.03,b),v=Math.min(inn,out);
+    t.style.opacity=v;t.style.transform=`translateY(${(1-v)*(p>b-.03?-28:28)}px)`;
+    t.style.pointerEvents=v>.5?'auto':'none';
+  });
+  const ry=kf(p,[[0,-18],[.12,0],[.31,9],[.48,-7],[.64,7],[.81,0],[1,0]]);
+  const rx=kf(p,[[0,8],[.12,0],[1,0]]);
+  const y=kf(p,[[0,innerWidth<900?20:6],[.12,0],[1,0]]);
+  phone.style.transform=`rotateY(${ry}deg) rotateX(${rx}deg) translateY(${y}%)`;
+  pin.style.setProperty('--gx',kf(p,[[0,70],[.31,40],[.48,65],[.64,45],[.81,55]])+'%');
+  pin.style.setProperty('--ga',kf(p,[[0,.16],[.31,.2],[.81,.26],[1,.3]]));
+
+  views.forEach((v,i)=>{
+    const [a,b]=cuts[i],inn=i?ease(seg(p,a-.015,a+.025)):1,out=ease(seg(p,b-.015,b+.025));
+    v.style.opacity=Math.min(inn,1-out);v.style.transform=`translateX(${(1-inn)*30-out*30}%)`;
+  });
+
+  /* 01 adega: itens entram no carrinho */
+  const n=Math.min(3,Math.floor(seg(p,.14,.29)*3.6));
+  items.forEach((it,i)=>it.classList.toggle('cx-add',i<n));
+  $('ctotal').textContent=brl(prices.slice(0,n).reduce((s,v)=>s+v,0));
+  $('ccount').textContent=n?`Finalizar (${n} ${n>1?'itens':'item'})`:'Finalizar no WhatsApp';
+
+  /* 02 whatsapp */
+  const nt=seg(p,.305,.335)-seg(p,.39,.42);
+  const nf=$('notif');nf.style.opacity=nt;nf.style.transform=`translateY(${(nt-1)*120}%)`;
+  const c2=seg(p,.335,.44);
+  lines.forEach((l,i)=>l.style.opacity=cl(c2*lines.length*1.1-i));
+  const rp=seg(p,.44,.465);$('reply').style.opacity=rp;$('reply').style.transform=`translateY(${(1-rp)*10}px)`;
+
+  /* 04 barbearia: escolhe serviço, dia, horário e confirma */
+  const c4=seg(p,.66,.79);
+  svcs.forEach((s,i)=>s.classList.toggle('cx-on',c4>.12&&i===2));
+  days.forEach((d,i)=>d.classList.toggle('cx-on',c4>.35&&i===2));
+  slots.forEach((s,i)=>s.classList.toggle('cx-on',c4>.58&&i===5));
+  const ok=c4>.82;$('book').classList.toggle('cx-ok',ok);$('book').textContent=ok?'Agendado · sáb 20 às 19:30':'Confirmar no WhatsApp';
+
+  /* 05 ranking */
+  const c5=ease(seg(p,.83,.97));
+  $('goal').textContent='R$ '+Math.round(c5*327600).toLocaleString('pt-BR');
+  $('gfill').style.width=(c5*100)+'%';
+  const vals=team.map(t=>mix(t.a,t.b,c5)*(.35+.65*seg(p,.81,.85)));
+  const order=vals.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]);
+  order.forEach(([v,i],pos)=>{const r=rows[i];r.style.transform=`translateY(${pos*4}em)`;
+    const nn=r.querySelector('.cx-n');nn.textContent=pos+1;nn.style.background=pos?'':'#ff8a3d';nn.style.color=pos?'':'#1a0d04';
+    r.querySelector('.cx-pb i').style.width=Math.min(100,v*100)+'%';r.querySelector('em').textContent=Math.round(v*100)+'%'});
+  $('won').style.opacity=seg(p,.95,.99);
+
+  const show=[[.16,.30],[.35,.47],[.53,.64],[.76,.81],[.92,1.2]];
+  chips.forEach((c,i)=>{const [a,b]=show[i],v=Math.min(seg(p,a,a+.025),1-seg(p,b-.025,b));
+    c.style.opacity=v;c.style.transform=`translateY(${(1-v)*16}px) scale(${.94+.06*v})`});
+
+  [[.12,.305],[.305,.475],[.475,.64],[.64,.805],[.805,1]].forEach(([a,b],i)=>bars[i].style.height=seg(p,a,b)*100+'%');
+  $('hint').style.opacity=p<.03&&document.body.classList.contains('ready')?1:0;
+}
+function read(){const r=story.getBoundingClientRect();target=cl(-r.top/(r.height-innerHeight))}
+function loop(){const d=target-p;p+=calm?d:d*.12;if(Math.abs(d)>.0004||calm)draw();requestAnimationFrame(loop)}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);
+read();p=target;draw();loop();
+})();
+  </script>
 
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="tick">
     <span>pedido direto no WhatsApp</span><span>suporte ilimitado</span><span>equipe disputando o topo</span><span>loja aberta 24 horas</span><span>meta batida</span>
