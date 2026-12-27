@@ -13,7 +13,16 @@
 <meta property="og:title" content="TriHub · Gestão Comercial e Marketing para Empresas">
 <meta property="og:description" content="Sites, sistemas, gestão de equipe e ranking de vendas para empresas. Delivery próprio com pedido no WhatsApp, loja online e metas da equipe num só lugar.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://www.trihub-gpr.com.br/">
+<meta property="og:site_name" content="TriHub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://www.trihub-gpr.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TriHub: seu negócio vendendo mais">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.trihub-gpr.com.br/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TriHub", "url": "https://www.trihub-gpr.com.br/", "logo": "https://www.trihub-gpr.com.br/apple-touch-icon.png", "description": "Sites, sistemas, gestão de equipe e ranking de vendas para empresas.", "areaServed": "BR", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-45-99805-9555", "contactType": "sales", "availableLanguage": "pt-BR"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Soluções", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Delivery próprio", "description": "Cardápio online com carrinho e pedido no WhatsApp, sem taxa por venda."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Loja online", "description": "Catálogo na internet com parcelamento, PIX e compra pelo WhatsApp."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ranking de Vendas", "description": "Metas, ranking de vendedores, comissões e campanhas com premiação."}}]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -394,6 +403,7 @@
   .foot ul a:hover{color:var(--text)}
   .copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 
+  @media(max-width:760px){.copy{padding-bottom:76px}}
   .wa-float{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:18px;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.35);z-index:40;transform:scale(0) rotate(-20deg);transition:transform .45s var(--ease)}
   .wa-float.show{transform:none}
   .wa-float svg{width:30px;height:30px}
@@ -998,7 +1008,7 @@ read();p=target;draw();loop();
       <div><h5>Soluções</h5><ul><li><a href="#solucoes">Delivery próprio</a></li><li><a href="#solucoes">Loja online</a></li><li><a href="#solucoes">Ranking de Vendas</a></li></ul></div>
       <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Calcular economia</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
     </div>
-    <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil</div>
+    <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil · <a href="/privacidade.html" style="text-decoration:underline">Política de Privacidade</a> <button type="button" class="js-cookies" hidden style="background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:8px">Cookies</button></div>
   </div>
 </footer>
 
@@ -1289,5 +1299,6 @@ read();p=target;draw();loop();
     body.appendChild(a); body.scrollTop = body.scrollHeight;
   });
 </script>
+<script src="/rastreio.js" defer></script>
 </body>
 </html>
