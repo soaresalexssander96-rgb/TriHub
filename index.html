@@ -264,42 +264,40 @@
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
   .reveal.in{opacity:1;transform:none}
 
-  /* calculadora */
-  .calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}
-  .calc-in{padding:40px}
-  .calc-out{padding:40px;background:radial-gradient(circle at 70% 20%,#ff8a3d26,transparent 60%),#0c1018;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-  .field{margin-bottom:30px}
-  .field .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-  .field label{color:var(--muted);font-size:15px}
-  .field output{font-family:var(--display);font-weight:700;font-size:22px}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#1f2836 var(--fill,50%)) center/100% 6px no-repeat;outline:none;touch-action:pan-y;cursor:pointer}
+  /* onde perde venda */
+  .dores{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+  .dor-l{display:grid;gap:12px;list-style:none}
+  .dor{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:border-color .3s,background .3s}
+  .dor.on{border-color:#ff8a3d88;background:linear-gradient(135deg,#ff8a3d14,transparent 60%),var(--card)}
+  .dor>button{width:100%;min-height:64px;display:flex;align-items:center;gap:16px;padding:18px 20px;border:0;background:none;color:var(--text);font:600 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.015em;text-align:left;cursor:pointer}
+  .dor>button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:18px}
+  @media (hover:hover){.dor:not(.on):hover{border-color:#ff8a3d55}}
+  .ck{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #3a4658;display:grid;place-items:center;transition:background .25s,border-color .25s}
+  .ck svg{width:16px;height:16px;fill:none;stroke:#1a0d02;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s var(--ease)}
+  .dor.on .ck{background:var(--accent);border-color:var(--accent)}
+  .dor.on .ck svg{stroke-dashoffset:0}
+  .dor-m{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
+  .dor.on .dor-m{grid-template-rows:1fr;visibility:visible}
+  .dor-m>div{overflow:hidden}
+  .dor-t{padding:0 20px 22px 64px;display:grid;gap:14px;font-size:16px}
+  .dor-t p{color:#b4bccb;max-width:58ch}
+  .dor-t .sol{color:var(--text);padding-left:16px;border-left:3px solid var(--accent-2)}
+  .conta{padding:18px;border-radius:14px;background:#0c1018;border:1px solid var(--line)}
+  .conta label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--muted);font-size:14.5px;margin-bottom:8px}
+  .conta output{font:700 18px var(--display);color:var(--text);white-space:nowrap}
+  .conta b{display:block;font:700 clamp(28px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.03em;color:#ff8a8a;margin-top:10px}
+  .conta small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#1f2836 var(--fill,50%)) center/100% 6px no-repeat;outline:none;touch-action:pan-y;cursor:pointer}
+  input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   input[type=range]::-moz-range-track{background:transparent}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer;box-shadow:0 0 16px var(--glow)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer;box-shadow:0 0 16px var(--glow)}
   input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer}
-  .calc-note{color:var(--dim);font-size:12.5px}
-  .res small{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
-  .res .lost{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;color:#ff6b6b;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#ff6b6b99}
-  .res .save{font-family:var(--display);font-weight:700;font-size:clamp(44px,5.8vw,72px);letter-spacing:-.045em;color:var(--accent-2);line-height:1;text-shadow:0 0 40px #3fd29a44;margin:4px 0 8px}
-  .res hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
-  .res .lost{text-decoration:none}
-  .res .lost::after{content:' /mês';font-size:.45em;color:var(--muted);font-weight:500;letter-spacing:0}
-  .impact{color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.45}
-  .impact b{color:#ff8a8a;font-weight:600}
-  .own{font-size:15px;color:var(--muted)}
-  .own b{font-family:var(--display);font-size:30px;color:var(--text);letter-spacing:-.03em;margin-right:4px}
-  .own span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
-  .save2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .save2 b{font-family:var(--display);font-size:22px;color:var(--accent-2);letter-spacing:-.02em}
-  .save2 em{font-style:normal;font-size:13px}
-  .cmp{margin:26px 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#0c1018}
-  .cmp-row{display:grid;grid-template-columns:108px 1fr auto;gap:12px;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:12px}
-  .cmp-row b{font-variant-numeric:tabular-nums;color:var(--text);font-size:14px;min-width:84px;text-align:right}
-  .cmp .bar{height:12px;border-radius:9px;background:#151c28;overflow:hidden}
-  .cmp .bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s var(--ease)}
-  .b-app{background:linear-gradient(90deg,#ff6b6b,#ff8a8a)}
-  .b-own{background:linear-gradient(90deg,#2fb383,#3fd29a)}
-  .cmp small{display:block;font-size:12px;color:var(--dim)}
-  @media (max-width:400px){.cmp-row{grid-template-columns:86px 1fr auto;gap:8px}.cmp-row b{min-width:0}}
+  .dor-fim{position:sticky;top:110px;padding:30px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 80% 0,#ff8a3d26,transparent 60%),#0c1018}
+  .dor-n{font:700 84px/.9 var(--display);letter-spacing:-.05em;color:var(--accent);margin-bottom:14px}
+  .dor-fim:not(.tem) .dor-n{display:none}
+  .dor-fim h3{font:700 23px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+  .dor-fim p{color:var(--muted);font-size:15.5px;margin-bottom:22px}
+  .dor-fim .btn{width:100%;justify-content:center;text-align:center}
 
   /* projetos */
   .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -405,9 +403,9 @@
     .stage{height:460px;order:-1}
     .scene,.scene.on{transform:none}
     .scene:not(.on){transform:scale(.95)}
-    .projects,.contact-grid,.calc,.foot{grid-template-columns:1fr}
-    .calc-out{border-left:0;border-top:1px solid var(--line)}
-    .calc-in,.calc-out{padding:28px}
+    .projects,.contact-grid,.dores,.foot{grid-template-columns:1fr}
+    .dor-fim{position:static}
+    #diagnostico{scroll-margin-top:36px}
     section.sec{padding:80px 0}
     .hero{min-height:auto;padding:130px 0 70px}
   }
@@ -420,7 +418,7 @@
     .stage{height:500px}
     .phone{width:240px}
     .float{display:none}
-    .calc-in,.calc-out{padding:22px}
+    .dor>button{padding:16px;gap:13px}.dor-t{padding:0 16px 20px}.dor-fim{padding:24px}
     .chat-body{min-height:300px}
     .tl{grid-template-columns:40px 1fr;gap:12px}
     .tl .num{width:40px;height:40px}
@@ -466,7 +464,7 @@
     <nav class="nav-links">
       <a href="#proposito">Propósito</a>
       <a href="#solucoes">Soluções</a>
-      <a href="#economia">Economia</a>
+      <a href="#diagnostico">Diagnóstico</a>
       <a href="#projetos">Projetos</a>
       <a href="#como">Como funciona</a>
     </nav>
@@ -477,7 +475,7 @@
 <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <a href="#proposito">Propósito</a>
   <a href="#solucoes">Soluções</a>
-  <a href="#economia">Economia</a>
+  <a href="#diagnostico">Diagnóstico</a>
   <a href="#projetos">Projetos</a>
   <a href="#como">Como funciona</a>
   <a href="#contato" class="btn btn-primary">Fale com a gente</a>
@@ -587,7 +585,7 @@
         <small class="up" style="animation-delay:.1s">Sites e sistemas para o seu negócio</small>
         <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal ilimitado</span></h1>
         <p class="up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online e agenda, tudo no seu próprio site.</p>
-        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#economia">Calcular minha economia</a><a href="#solucoes">Conhecer as soluções</a></div>
+        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#diagnostico">Descobrir onde perco venda</a><a href="#solucoes">Conhecer as soluções</a></div>
       </div>
       <div class="cx-txt" data-a=".12" data-b=".31"><small>01 / Disk bebidas e delivery</small><h2>Cerveja, gelo e carvão <em>no seu cardápio</em>.</h2><p>O cliente monta o pedido do churrasco sem aplicativo no meio e sem taxa por venda.</p></div>
       <div class="cx-txt" data-a=".31" data-b=".47"><small>02 / Direto no WhatsApp</small><h2>E o pedido chega <em>pronto</em> no seu WhatsApp.</h2><p>Itens, total, endereço e pagamento. É só confirmar e mandar entregar.</p></div>
@@ -837,33 +835,28 @@ read();p=target;draw();loop();
     </div>
   </section>
 
-  <!-- CALCULADORA -->
-  <section class="sec" id="economia">
+  <!-- ONDE PERDE VENDA -->
+  <section class="sec" id="diagnostico">
     <div class="wrap">
-      <div class="head reveal"><div class="kicker">Economia</div><h2 class="title">Simule quanto você gasta com <span class="out">aplicativos terceiros</span></h2><p class="sub">e qual impacto isso traz para as suas despesas variáveis. Veja também quanto você economiza tendo um sistema próprio.</p></div>
-      <div class="calc reveal">
-        <div class="calc-in">
-          <div class="field"><div class="top"><label for="rv">Quanto você vende por mês pelos aplicativos</label><output id="rvO"></output></div><input type="range" id="rv" min="2000" max="100000" step="1000" value="20000"></div>
-          <div class="field"><div class="top"><label for="rc">Comissão + taxas que o aplicativo cobra</label><output id="rcO"></output></div><input type="range" id="rc" min="5" max="30" step="1" value="20"></div>
-          <div class="cmp" id="cmp">
-            <div class="cmp-row"><span>Aplicativos</span><div class="bar"><i class="b-app" id="bApp"></i></div><b id="cApp">R$ 0</b></div>
-            <div class="cmp-row"><span>Sistema próprio</span><div class="bar"><i class="b-own" id="bOwn"></i></div><b id="cOwn">R$ 0</b></div>
-            <small>Custo de 12 meses em cada opção</small>
-          </div>
-          <p class="calc-note">Simulação. A comissão real depende do plano que você tem no aplicativo. O sistema próprio considera implantação de R$ 900 (paga uma vez) e mensalidade fixa de R$ 149 com suporte ilimitado.</p>
-        </div>
-        <div class="calc-out res">
-          <small>Você gasta com aplicativos</small>
-          <div class="lost" id="lost">R$ 0</div>
-          <p class="impact" id="impact"></p>
-          <hr>
-          <small>Com sistema próprio você paga</small>
-          <div class="own"><b>R$ 149</b>/mês fixo <span>+ R$ 900 de implantação, uma vez</span></div>
-          <hr>
-          <small>Sua economia no 1º ano</small>
-          <div class="save" id="save">R$ 0</div>
-          <small id="perMonth"></small>
-          <div class="save2"><span>A partir do 2º ano</span><b id="save2">R$ 0</b><em>por ano</em></div>
+      <div class="head reveal"><h2 class="title">Onde você está <span class="out">perdendo venda?</span></h2><p class="sub">Toque em tudo o que acontece no seu negócio.</p></div>
+      <div class="dores reveal">
+        <ul class="dor-l" id="dores">
+          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor0"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Perguntam o preço no WhatsApp e somem</span></button>
+            <div class="dor-m" id="dor0"><div><div class="dor-t"><p>Quem espera resposta pergunta em outro lugar. Muitas vezes a pessoa só queria ver foto e preço para decidir.</p><p class="sol">Seu catálogo fica aberto com foto, preço e botão de compra. Quem te chama já escolheu.</p></div></div></div></li>
+          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor1"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Respondo a mesma coisa o dia inteiro</span></button>
+            <div class="dor-m" id="dor1"><div><div class="dor-t"><p>“Tem?”, “Quanto custa?”, “Entrega aqui?”. O tempo que vai nessas respostas falta para atender quem está pronto para comprar.</p><p class="sol">O site responde sozinho, e o pedido chega no seu WhatsApp com itens, endereço e pagamento.</p></div></div></div></li>
+          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor2"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Fora do horário, ninguém atende</span></button>
+            <div class="dor-m" id="dor2"><div><div class="dor-t"><p>Tem gente que só consegue escolher à noite ou no domingo. Se não encontra você, compra de quem estiver aberto.</p><p class="sol">A loja mostra tudo e recebe o pedido a qualquer hora. Quando você abre, ele já está esperando.</p></div></div></div></li>
+          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor3"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Pago taxa em cada venda do aplicativo</span></button>
+            <div class="dor-m" id="dor3"><div><div class="dor-t"><p>Quanto mais você vende, mais o aplicativo leva. E o cliente fica sendo dele, não seu.</p>
+                <div class="conta"><label for="rv"><span>Quanto você vende por mês no aplicativo</span><output id="rvO" for="rv"></output></label><input type="range" id="rv" min="2000" max="100000" step="1000" value="20000"><b id="lost"></b><small>por mês ficam com o aplicativo, num exemplo de 20% entre comissão e taxas. A sua porcentagem depende do seu plano.</small></div><p class="sol">No seu próprio delivery não tem taxa por venda. O valor é fixo por mês, e o cliente fala direto com você.</p></div></div></div></li>
+          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor4"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Procuram no Google e não me acham</span></button>
+            <div class="dor-m" id="dor4"><div><div class="dor-t"><p>Quem procura e não encontra você encontra outra empresa. Só o Instagram nem sempre aparece nessa busca.</p><p class="sol">Um site seu, com endereço, horário e produtos, dá ao Google o que mostrar quando procurarem por você.</p></div></div></div></li>
+        </ul>
+        <div class="dor-fim" id="dorFim">
+          <div class="dor-n" id="dorN" aria-hidden="true">0</div>
+          <div aria-live="polite"><h3 id="dorH"></h3><p id="dorP"></p></div>
+          <a class="btn go" id="dorW" href="#contato">Falar com a TriHub</a>
         </div>
       </div>
     </div>
@@ -932,7 +925,7 @@ read();p=target;draw();loop();
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Gestão completa para empresas: sites, sistemas e atendimento pelo WhatsApp.</p></div>
       <div><h5>Soluções</h5><ul><li><a href="#solucoes">Delivery próprio</a></li><li><a href="#solucoes">Loja online</a></li></ul></div>
-      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Calcular economia</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil</div>
   </div>
@@ -1078,30 +1071,22 @@ read();p=target;draw();loop();
   $$('.products a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goScene(+a.dataset.go); }));
   if (!desktop()) { let k = 0; setInterval(() => { k = (k + 1) % 2; setScene(k); }, 5000); }
 
-  // calculadora
-  const rv = $('#rv'), rc = $('#rc');
-  function animNum(el, to, fmt){
-    const from = +(el.dataset.v || 0), t0 = performance.now(); el.dataset.v = to;
-    const st = t => { const p = Math.min((t - t0) / 500, 1); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(st); };
-    reduce ? el.textContent = fmt(to) : requestAnimationFrame(st);
+  // onde perde venda: marca os problemas e leva a lista para o WhatsApp
+  const rv = $('#rv'), dores = [...$$('.dor')];
+  function conta(){
+    const v = +rv.value; rv.style.setProperty('--fill', (v - rv.min) / (rv.max - rv.min) * 100 + '%');
+    $('#rvO').textContent = brl(v); $('#lost').textContent = brl(v * .2);
   }
-  function calc(){
-    const v = +rv.value, c = +rc.value;
-    [rv, rc].forEach(r => r.style.setProperty('--fill', (r.value - r.min) / (r.max - r.min) * 100 + '%'));
-    $('#rvO').textContent = brl(v); $('#rcO').textContent = c + '%';
-    const appMonth = v * c / 100, appYear = appMonth * 12;
-    const ownYear1 = 900 + 149 * 12, ownYear2 = 149 * 12;
-    const save = appYear - ownYear1, save2 = appYear - ownYear2;
-    animNum($('#lost'), appMonth, x => brl(Math.round(x)));
-    animNum($('#save'), Math.max(save, 0), x => brl(Math.round(x)));
-    animNum($('#save2'), Math.max(save2, 0), x => brl(Math.round(x)));
-    $('#impact').innerHTML = `São <b>${brl(Math.round(appYear))} por ano</b>. A cada R$ 100 vendidos, <b>R$ ${c}</b> viram despesa variável, e ela cresce junto com as suas vendas.`;
-    $('#perMonth').textContent = save > 0 ? `cerca de ${brl(Math.round(save / 12))} por mês a mais no caixa` : 'com esse volume, o aplicativo ainda compensa no 1º ano';
-    const mx = Math.max(appYear, ownYear1);
-    $('#bApp').style.width = appYear / mx * 100 + '%'; $('#bOwn').style.width = ownYear1 / mx * 100 + '%';
-    $('#cApp').textContent = brl(Math.round(appYear)); $('#cOwn').textContent = brl(ownYear1);
+  function resumo(){
+    const m = dores.filter(d => d.classList.contains('on')).map(d => d.querySelector('.q').textContent), n = m.length;
+    $('#dorN').textContent = n; $('#dorFim').classList.toggle('tem', n > 0);
+    $('#dorH').textContent = !n ? 'Marque o que você reconhece' : n === 1 ? 'ponto onde a venda escapa' : 'pontos onde a venda escapa';
+    $('#dorP').textContent = !n ? 'Ou fale direto com a gente e conte como você vende hoje.' : 'Mande sua lista e a conversa já começa pelo que importa.';
+    $('#dorW').textContent = n ? 'Enviar minha lista no WhatsApp' : 'Falar com a TriHub';
+    if (WHATSAPP) { const a = $('#dorW'); a.href = waUrl(n ? 'Olá! Vim pelo site da TriHub. Isto acontece no meu negócio:\n' + m.map(t => '• ' + t).join('\n') + '\nQuero resolver.' : MSG); a.target = '_blank'; a.rel = 'noopener'; }
   }
-  rv.addEventListener('input', calc); rc.addEventListener('input', calc); calc();
+  dores.forEach(d => { const b = d.querySelector('button'); b.addEventListener('click', () => { b.setAttribute('aria-expanded', d.classList.toggle('on')); resumo(); }); });
+  rv.addEventListener('input', conta); conta(); resumo();
 
   // linha do tempo que acende ao rolar
   const tlBox = $('#timeline'), tlFill = $('#tlFill'), tls = $$('.tl');
