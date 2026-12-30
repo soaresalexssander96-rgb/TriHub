@@ -9,9 +9,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07090d">
 <title>TriHub · Gestão Comercial e Marketing para Empresas</title>
-<meta name="description" content="Sites e sistemas para o seu negócio vender mais. Delivery próprio com pedido no WhatsApp, loja online e agenda num só lugar.">
+<meta name="description" content="Sites e sistemas para o seu negócio vender mais. Site Cinematográfico, Delivery Próprio ou Página de Vendas, com suporte todo mês.">
 <meta property="og:title" content="TriHub · Gestão Comercial e Marketing para Empresas">
-<meta property="og:description" content="Sites e sistemas para o seu negócio vender mais. Delivery próprio com pedido no WhatsApp, loja online e agenda num só lugar.">
+<meta property="og:description" content="Sites e sistemas para o seu negócio vender mais. Site Cinematográfico, Delivery Próprio ou Página de Vendas, com suporte todo mês.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,67 +194,36 @@
   .tick span::after{content:"✦";color:var(--accent);font-size:.7em}
   @keyframes marq{to{transform:translateX(-50%)}}
 
-  /* soluções fixas enquanto rola */
-  .story{height:260vh;position:relative}
-  .story-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
-  .story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;width:100%}
+  /* preços */
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
-  .list{display:grid;gap:8px;margin-top:8px}
-  .li{position:relative;padding:18px 20px 18px 26px;border-radius:16px;border:1px solid transparent;cursor:pointer;transition:background .4s,border-color .4s}
-  .li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:#1f2836}
-  .li::after{content:"";position:absolute;left:0;top:14px;width:3px;border-radius:3px;height:calc((100% - 28px) * var(--p,0));background:linear-gradient(var(--accent),var(--accent-2))}
-  .li h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.8vw,36px);letter-spacing:-.03em;color:var(--dim);transition:color .4s}
-  .li .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-  .li .more>div{overflow:hidden}
-  .li p{color:var(--muted);font-size:16px;padding-top:8px}
-  .li .price{font-size:14px;color:var(--muted);padding-top:10px}
-  .li .price b{color:var(--text);font-size:16px}
-  .li.on{background:#ffffff05;border-color:var(--line)}
-  .li.on h3{color:var(--text)}
-  .li.on .more{grid-template-rows:1fr}
-  .stage{position:relative;height:540px}
-  .stage .halo{position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle,#ff8a3d26,transparent 65%);transition:background .6s}
-  .scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:perspective(1200px) rotateY(-14deg) translateX(40px) scale(.94);transition:opacity .6s,transform .9s var(--ease);pointer-events:none}
-  .scene.on{opacity:1;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg)}
-
-  .phone{width:270px;background:#0c1018;border:1px solid #263042;border-radius:40px;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px #ff8a3d22}
-  .phone .scr{background:#fff;color:#111;border-radius:31px;overflow:hidden}
-  .scr-top{background:#16181d;color:#fff;padding:20px 16px 14px}
-  .scr-top small{opacity:.6;font-size:11px}.scr-top div{font-weight:800;font-size:17px}
-  .tabs{display:flex;gap:6px;padding:10px 12px 4px}
-  .tabs span{font-size:10.5px;padding:4px 9px;border-radius:999px;background:#f0f0f0}
-  .tabs span.on{background:var(--accent);color:#fff}
-  .it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f1f1}
-  .th{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#ffd0a8,#ff8a3d)}
-  .th.b{background:linear-gradient(135deg,#cfe0f5,#1d3557)}.th.c{background:linear-gradient(135deg,#d6f5e8,#1f9d6c)}
-  .it p{font-size:12px;font-weight:700;line-height:1.2}.it small{font-size:10.5px;color:#777}
-  .it .add{margin-left:auto;width:24px;height:24px;border-radius:7px;background:#16181d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;transition:transform .2s,background .2s}
-  .it .add.pop{transform:scale(1.3);background:var(--accent)}
-  .cart{margin:10px 12px 14px;background:#25d366;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between}
-  .float{position:absolute;display:flex;align-items:center;gap:10px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.5);font-size:13px;animation:bob 5s ease-in-out infinite}
-  .float .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
-  .float b{display:block}.float small{color:var(--muted)}
-
-  .browser{width:min(520px,92%);background:#0c1018;border:1px solid #263042;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px #ffc46b18}
-  .bbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #1d2533}
-  .bbar i{width:9px;height:9px;border-radius:50%;background:#2a3446}
-  .bbar span{margin-left:8px;flex:1;background:var(--card-2);border-radius:6px;font-size:11px;color:var(--muted);padding:4px 10px}
-  .shop{padding:16px;display:grid;gap:12px}
-  .shop-hero{gap:12px;border-radius:12px;padding:18px;background:linear-gradient(120deg,#2a1a10,#5b3418);display:flex;justify-content:space-between;align-items:center}
-  .shop-hero .l i{display:block;height:10px;border-radius:6px;background:#ffffff55;margin-bottom:8px}
-  .shop-hero .l{flex:1;min-width:0}
-  .shop-hero .l i:first-child{width:min(170px,90%);height:14px;background:#ffffffcc}
-  .shop-hero .l .b{display:inline-block;margin-top:6px;background:var(--accent);color:#1a0d02;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px}
-  .bottle{width:64px;height:84px;border-radius:14px;background:linear-gradient(160deg,#ffe2b8,#c9883f);position:relative;box-shadow:0 0 30px #ffbf7a55;animation:bob 4s ease-in-out infinite}
-  .bottle::before{content:"";position:absolute;top:-14px;left:22px;width:20px;height:16px;border-radius:4px;background:#e9c58f}
-  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .prod{border:1px solid #1d2533;border-radius:10px;padding:8px}
-  .prod .img{height:58px;border-radius:7px;background:linear-gradient(135deg,#3a2414,#8a5a2b);margin-bottom:8px}
-  .prod:nth-child(2) .img{background:linear-gradient(135deg,#1a2a22,#2f7a5a)}
-  .prod:nth-child(3) .img{background:linear-gradient(135deg,#2a1d2e,#7a4a6a)}
-  .prod i{display:block;height:7px;border-radius:5px;background:#263042;margin-bottom:5px}
-  .prod i.p{width:50%;background:var(--accent-2)}
-
+  .precos{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+  .ops{display:grid;gap:12px;border:0;min-width:0}
+  .op{position:relative;display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .3s,background .3s}
+  .op input{position:absolute;opacity:0;width:1px;height:1px}
+  .op .rd{flex:none;width:26px;height:26px;margin-top:3px;border-radius:50%;border:2px solid #3a4658;transition:border .25s}
+  .op h3{font:700 clamp(21px,2.2vw,27px)/1.15 var(--display);letter-spacing:-.025em}
+  .op p{color:#a3acbc;font-size:16px;margin-top:7px;max-width:46ch}
+  .op:has(input:checked){border-color:var(--accent);background:linear-gradient(135deg,#ff8a3d1c,transparent 65%),var(--card)}
+  .op input:checked+.rd{border:8px solid var(--accent)}
+  .op:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+  @media (hover:hover){.op:not(:has(input:checked)):hover{border-color:#ff8a3d55}}
+  .oferta{padding:36px;border-radius:26px;background:linear-gradient(150deg,#ffa35f,var(--accent) 60%,#f47a2a);color:#1a0d02;display:flex;flex-direction:column;justify-content:center}
+  .promo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600;font-size:15px;margin-bottom:22px}
+  .promo b{background:#1a0d02;color:#ffb36b;border-radius:999px;padding:6px 14px;font:700 16px var(--display)}
+  .de{font-size:19px;font-weight:500}
+  .de s{text-decoration-thickness:2px}
+  .por{font:700 clamp(52px,6.6vw,86px)/1 var(--display);letter-spacing:-.055em;white-space:nowrap;margin:2px 0 6px}
+  .por small{font-size:.42em;letter-spacing:-.02em;margin-right:.18em;vertical-align:.75em}
+  .oferta .uma{font-size:17px;font-weight:500}
+  .mens{margin:24px 0;padding-top:20px;border-top:2px solid #1a0d0233}
+  .mens b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.035em}
+  .mens b span{font-size:.62em;letter-spacing:-.01em}
+  .mens p{font-size:15.5px;margin-top:6px}
+  .oferta .btn{background:#1a0d02;color:#fff;justify-content:center;text-align:center;min-height:54px}
+  .oferta .btn:focus-visible{outline:3px solid #1a0d02;outline-offset:3px}
+  #hero .cx-txt small a{color:inherit;text-decoration:none;font-size:14px;line-height:1.35;padding:10px 14px;border:1px solid #ff8a3d77;border-radius:12px;background:#ff8a3d1a}
+  #hero .cx-txt small a s{opacity:.75;font-weight:500}
+  #hero .cx-txt small a strong{color:var(--ink);font-size:16px}
 
   /* seções */
   section.sec{padding:120px 0}
@@ -397,15 +366,11 @@
     .menu-btn{display:flex}
     .nav{gap:10px}
     .nav-links,.chip{display:none}
-    .story{height:auto}
-    .story-pin{position:static;height:auto;display:block;padding:90px 0 40px}
-    .story-grid{grid-template-columns:1fr;gap:10px}
-    .stage{height:460px;order:-1}
-    .scene,.scene.on{transform:none}
-    .scene:not(.on){transform:scale(.95)}
+    .precos{grid-template-columns:1fr}
+    .oferta{padding:28px 24px}
     .projects,.contact-grid,.dores,.foot{grid-template-columns:1fr}
     .dor-fim{position:static}
-    #diagnostico{scroll-margin-top:36px}
+    #diagnostico,#precos{scroll-margin-top:36px}
     section.sec{padding:80px 0}
     .hero{min-height:auto;padding:130px 0 70px}
   }
@@ -415,7 +380,6 @@
     .wrap{padding:0 18px}
     .hero-ctas .btn{width:100%;justify-content:center}
     .products{margin-top:40px}
-    .stage{height:500px}
     .phone{width:240px}
     .float{display:none}
     .dor>button{padding:16px;gap:13px}.dor-t{padding:0 16px 20px}.dor-fim{padding:24px}
@@ -430,7 +394,6 @@
     h1{font-size:32px}
     .logo{font-size:17px}
     .phone{width:220px}
-    .stage{height:470px}
   }
   @media (min-width:1800px){
     .wrap{max-width:1320px}
@@ -463,7 +426,7 @@
     <a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a>
     <nav class="nav-links">
       <a href="#proposito">Propósito</a>
-      <a href="#solucoes">Soluções</a>
+      <a href="#precos">Preços</a>
       <a href="#diagnostico">Diagnóstico</a>
       <a href="#projetos">Projetos</a>
       <a href="#como">Como funciona</a>
@@ -474,7 +437,7 @@
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <a href="#proposito">Propósito</a>
-  <a href="#solucoes">Soluções</a>
+  <a href="#precos">Preços</a>
   <a href="#diagnostico">Diagnóstico</a>
   <a href="#projetos">Projetos</a>
   <a href="#como">Como funciona</a>
@@ -582,10 +545,10 @@
 
     <div class="cx-copy">
       <div class="cx-txt" data-a="-1" data-b=".11">
-        <small class="up" style="animation-delay:.1s">Sites e sistemas para o seu negócio</small>
+        <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Seu site <span class="js-promo">de <s>R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
         <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal ilimitado</span></h1>
-        <p class="up" style="animation-delay:1s">Delivery próprio com pedido no WhatsApp, loja online e agenda, tudo no seu próprio site.</p>
-        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#diagnostico">Descobrir onde perco venda</a><a href="#solucoes">Conhecer as soluções</a></div>
+        <p class="up" style="animation-delay:1s">Site Cinematográfico, Delivery Próprio ou Página de Vendas. Você escolhe, a gente cria e cuida.</p>
+        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#diagnostico">Descobrir onde perco venda</a><a href="#precos">Ver preços</a></div>
       </div>
       <div class="cx-txt" data-a=".12" data-b=".31"><small>01 / Disk bebidas e delivery</small><h2>Cerveja, gelo e carvão <em>no seu cardápio</em>.</h2><p>O cliente monta o pedido do churrasco sem aplicativo no meio e sem taxa por venda.</p></div>
       <div class="cx-txt" data-a=".31" data-b=".47"><small>02 / Direto no WhatsApp</small><h2>E o pedido chega <em>pronto</em> no seu WhatsApp.</h2><p>Itens, total, endereço e pagamento. É só confirmar e mandar entregar.</p></div>
@@ -796,40 +759,23 @@ read();p=target;draw();loop();
     </div>
   </section>
 
-  <!-- SOLUÇÕES -->
-  <section class="story" id="solucoes">
-    <div class="story-pin">
-      <div class="wrap story-grid">
-        <div>
-          <div class="kicker">Soluções</div>
-          <div class="list">
-            <div class="li on" data-i="0"><h3>Delivery próprio</h3><div class="more"><div><p>Cardápio online com carrinho e pedido que chega pronto no seu WhatsApp. Sem taxa por venda.</p><div class="price">a partir de <b>R$ 900</b> + R$ 149/mês</div></div></div></div>
-            <div class="li" data-i="1"><h3>Loja online</h3><div class="more"><div><p>Seu catálogo na internet com parcelamento, PIX e compra pelo WhatsApp. Pronto para Instagram e anúncios.</p><div class="price">a partir de <b>R$ 900</b> + R$ 149/mês</div></div></div></div>
-          </div>
+  <!-- PREÇOS -->
+  <section class="sec" id="precos">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="title">Escolha o seu. <span class="out">O preço é um só.</span></h2></div>
+      <div class="precos reveal">
+        <div class="ops" role="radiogroup" aria-label="O que você quer criar">
+          <label class="op"><input type="radio" name="prod" value="Site Cinematográfico" checked><span class="rd" aria-hidden="true"></span><span><h3>Site Cinematográfico</h3><p>A história da sua marca acontece enquanto a pessoa rola a tela. Para quem quer impressionar já na chegada.</p></span></label>
+          <label class="op"><input type="radio" name="prod" value="Delivery Próprio"><span class="rd" aria-hidden="true"></span><span><h3>Delivery Próprio</h3><p>Cardápio com carrinho e pedido pronto no seu WhatsApp. Sem taxa por venda.</p></span></label>
+          <label class="op"><input type="radio" name="prod" value="Página de Vendas"><span class="rd" aria-hidden="true"></span><span><h3>Página de Vendas</h3><p>Uma página direta ao ponto para vender um produto ou serviço. Boa para usar em anúncios e no link do Instagram.</p></span></label>
         </div>
-        <div class="stage">
-          <div class="halo" id="halo"></div>
-          <div class="scene on" data-i="0">
-            <div class="phone"><div class="scr">
-              <div class="scr-top"><small>Delivery · aberto até 00h</small><div>Sua Loja</div></div>
-              <div class="tabs"><span class="on">Mais pedidos</span><span>Cervejas</span><span>Gelo</span></div>
-              <div class="it"><span class="th"></span><div><p>Combo churrasco</p><small>R$ 89,90</small></div><span class="add">+</span></div>
-              <div class="it"><span class="th b"></span><div><p>Kit 12 long necks</p><small>R$ 64,90</small></div><span class="add">+</span></div>
-              <div class="it"><span class="th c"></span><div><p>Gelo 5 kg</p><small>R$ 12,00</small></div><span class="add">+</span></div>
-              <div class="cart"><span>Finalizar no WhatsApp</span><span id="cartV">R$ 0,00</span></div>
-            </div></div>
-            <div class="float" style="top:70px;right:2%"><span class="ic" style="background:#25d366"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><div><b>Pedido recebido</b><small>3 itens · troco p/ R$ 200</small></div></div>
-          </div>
-          <div class="scene" data-i="1">
-            <div class="browser">
-              <div class="bbar"><i></i><i></i><i></i><span>sualoja.com.br</span></div>
-              <div class="shop">
-                <div class="shop-hero"><div class="l"><i></i><i style="width:120px"></i><span class="b">Comprar no WhatsApp</span></div><span class="bottle"></span></div>
-                <div class="prods"><div class="prod"><div class="img"></div><i></i><i class="p"></i></div><div class="prod"><div class="img"></div><i></i><i class="p"></i></div><div class="prod"><div class="img"></div><i></i><i class="p"></i></div></div>
-              </div>
-            </div>
-            <div class="float" style="bottom:70px;left:4%"><span class="ic" style="background:#3fd29a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06281b" stroke-width="2.6" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><div><b>PIX aprovado</b><small>R$ 236,55 · 5% off</small></div></div>
-          </div>
+        <div class="oferta">
+          <div class="promo js-promo"><b>40% de desconto</b><span id="promoAte">Por tempo limitado</span></div>
+          <div class="de js-promo">De <s>R$ 1.297,00</s> por</div>
+          <div class="por" id="por"><small>R$</small>778,20</div>
+          <div class="uma">para criar o seu site, uma vez só</div>
+          <div class="mens"><b>+ R$ 99,90 <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
+          <a class="btn" id="quero" href="#contato">Quero o meu</a>
         </div>
       </div>
     </div>
@@ -924,7 +870,7 @@ read();p=target;draw();loop();
   <div class="wrap">
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Gestão completa para empresas: sites, sistemas e atendimento pelo WhatsApp.</p></div>
-      <div><h5>Soluções</h5><ul><li><a href="#solucoes">Delivery próprio</a></li><li><a href="#solucoes">Loja online</a></li></ul></div>
+      <div><h5>O que criamos</h5><ul><li><a href="#precos">Site Cinematográfico</a></li><li><a href="#precos">Delivery Próprio</a></li><li><a href="#precos">Página de Vendas</a></li></ul></div>
       <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil</div>
@@ -944,6 +890,9 @@ read();p=target;draw();loop();
   // >>> CONFIGURAÇÃO: nome da empresa e WhatsApp (DDI + DDD + número, só números)
   const BRAND = 'TriHub';
   const WHATSAPP = '5545998059555';
+  // >>> PREÇOS E CAMPANHA: PROMO_ATE no formato 'AAAA-MM-DD'. Vazio = sem data para acabar.
+  //     Passada a data, o site volta sozinho para o preço cheio.
+  const PRECO = 1297, DESCONTO = 40, MENSAL = 99.90, PROMO_ATE = '';
   const MSG = 'Olá! Vi o site e quero saber mais.';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1044,32 +993,22 @@ read();p=target;draw();loop();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
   $$('.reveal').forEach(el => io.observe(el));
 
-  // soluções
-  const story = $('#solucoes'), scenes = $$('.scene'), items = $$('.li');
-  const halos = ['radial-gradient(circle,#ff8a3d26,transparent 65%)','radial-gradient(circle,#ffc46b22,transparent 65%)'];
-  let active = -1, cartTimer;
-  function setScene(i){
-    if (i === active) return; active = i;
-    scenes.forEach((s, k) => s.classList.toggle('on', k === i));
-    items.forEach((s, k) => s.classList.toggle('on', k === i));
-    $('#halo').style.background = halos[i];
-    clearInterval(cartTimer);
-    if (i === 0) runCart();
-  }
-  function runCart(){
-    const adds = $$('.scene[data-i="0"] .add'), vals = [89.9, 64.9, 12]; let k = 0, total = 0;
-    $('#cartV').textContent = brl(0, 2);
-    cartTimer = setInterval(() => { adds.forEach(a => a.classList.remove('pop')); if (k === 3) { k = 0; total = 0; $('#cartV').textContent = brl(0, 2); return; } adds[k].classList.add('pop'); total += vals[k++]; $('#cartV').textContent = brl(total, 2); }, 900);
-  }
-  setScene(0);
-  const desktop = () => innerWidth > 960;
-  function goScene(i){
-    if (desktop()) { const total = story.offsetHeight - innerHeight; scrollTo({top: story.offsetTop + total * (i + .5) / 2, behavior:'smooth'}); }
-    else { setScene(i); story.scrollIntoView({behavior:'smooth'}); }
-  }
-  items.forEach(li => li.addEventListener('click', () => goScene(+li.dataset.i)));
-  $$('.products a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goScene(+a.dataset.go); }));
-  if (!desktop()) { let k = 0; setInterval(() => { k = (k + 1) % 2; setScene(k); }, 5000); }
+  // preços: troca o botão conforme a escolha e encerra a campanha na data
+  (() => {
+    const fim = PROMO_ATE && new Date(PROMO_ATE + 'T23:59:59-03:00'), vale = !fim || new Date() <= fim;
+    const total = vale ? PRECO * (1 - DESCONTO / 100) : PRECO;
+    const num = v => v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+    $('#por').innerHTML = '<small>R$</small>' + num(total);
+    $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(total));
+    if (!vale) $$('.js-promo').forEach(e => e.remove());
+    else if (fim) $('#promoAte').textContent = 'Só até ' + fim.toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'});
+    const troca = () => {
+      const n = $('.op input:checked').value, a = $('#quero');
+      a.textContent = 'Quero ' + (n === 'Página de Vendas' ? 'minha ' : 'meu ') + n;
+      if (WHATSAPP) { a.href = waUrl(`Olá! Vi no site da TriHub e quero criar: ${n} (R$ ${num(total)} + R$ ${num(MENSAL)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
+    };
+    $$('.op input').forEach(i => i.addEventListener('change', troca)); troca();
+  })();
 
   // onde perde venda: marca os problemas e leva a lista para o WhatsApp
   const rv = $('#rv'), dores = [...$$('.dor')];
@@ -1101,12 +1040,6 @@ read();p=target;draw();loop();
     hdr.classList.toggle('scrolled', y > 10);
     wa.classList.toggle('show', y > 500);
     if (!reduce) { o1.style.transform = `translateY(${y * .2}px)`; o2.style.transform = `translateY(${-y * .1}px)`; }
-    if (desktop()) {
-      const r = story.getBoundingClientRect(), total = story.offsetHeight - innerHeight;
-      const p = Math.min(Math.max(-r.top / total, 0), .9999);
-      setScene(Math.min(1, Math.floor(p * 2)));
-      items.forEach((s, k) => s.style.setProperty('--p', Math.min(Math.max(p * 2 - k, 0), 1)));
-    }
     const tr = tlBox.getBoundingClientRect(), tp = Math.min(Math.max((innerHeight * .6 - tr.top) / tr.height, 0), 1);
     tlFill.style.height = (tr.height - 20) * tp + 'px';
     tls.forEach(t => t.classList.toggle('lit', t.getBoundingClientRect().top < innerHeight * .6));
