@@ -315,7 +315,7 @@
   @media (max-width:400px){.cmp-row{grid-template-columns:86px 1fr auto;gap:8px}.cmp-row b{min-width:0}}
 
   /* projetos */
-  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),border-color .3s,opacity 1s var(--ease);transform-style:preserve-3d}
   .proj:hover{border-color:#ff8a3d55}
   .proj .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),#ffffff12,transparent 40%);opacity:0;transition:opacity .3s;z-index:2}
@@ -323,12 +323,13 @@
   .pv-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0c1018;border-bottom:1px solid var(--line)}
   .pv-bar i{width:8px;height:8px;border-radius:50%;background:#2a3446}
   .pv-bar span{margin-left:6px;flex:1;background:var(--card-2);border-radius:6px;font-size:11px;color:var(--muted);padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .preview{position:relative;height:220px;overflow:hidden;background:#0c1018}
+  .preview{position:relative;height:clamp(220px,24vw,320px);overflow:hidden;background:#0c1018}
   .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px}
   .fallback h4{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
   .cov-a{background:radial-gradient(circle at 80% 10%,#ffb34766,transparent 50%),linear-gradient(135deg,#141414,#2e1c0c)}
   .cov-b{background:radial-gradient(circle at 85% 20%,#f4d8a855,transparent 45%),linear-gradient(135deg,#2b1f14,#5d3e22)}
   .cov-c{background:radial-gradient(circle at 80% 15%,#3fd29a55,transparent 45%),linear-gradient(135deg,#0c1626,#17304d)}
+  .cov-d{background:radial-gradient(circle at 50% 20%,#ff5a3c66,transparent 50%),linear-gradient(135deg,#2a0d0a,#5a1a12)}
   .preview picture,.preview img{position:absolute;inset:0;width:100%;height:100%}
   .preview img{object-fit:cover;object-position:top center;opacity:0;transform:scale(1.02);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .preview img.ok{opacity:1;transform:scale(1)}
@@ -950,7 +951,13 @@ read();p=target;draw();loop();
           <div class="preview"><div class="fallback cov-b"><h4>Elora Parfums</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
           <div class="pbody"><span class="tag">Loja online</span><h3>Elora Parfums</h3><p>Perfumes árabes com envio para todo o Brasil, parcelamento e desconto no PIX.</p></div>
         </button>
-        <button class="proj reveal" style="--d:.24s" data-url="ranking-demo.html" data-shot="ranking" data-title="Ranking de Vendas · demonstração">
+        <button class="proj reveal" style="--d:.24s" data-url="https://ricardogarage.vercel.app/" data-shot="ricardo" data-title="Ricardo Garage">
+          <span class="shine"></span>
+          <div class="pv-bar"><i></i><i></i><i></i><span>ricardogarage.vercel.app</span></div>
+          <div class="preview"><div class="fallback cov-d"><h4>Ricardo Garage</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
+          <div class="pbody"><span class="tag">Carros e motos</span><h3>Ricardo Garage</h3><p>Estoque com fotos, link próprio para cada veículo e painel para o dono publicar e destacar ofertas.</p></div>
+        </button>
+        <button class="proj reveal" style="--d:.36s" data-url="ranking-demo.html" data-shot="ranking" data-title="Ranking de Vendas · demonstração">
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>ranking de vendas · demonstração</span></div>
           <div class="preview"><div class="fallback cov-c"><h4>Ranking de Vendas</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
