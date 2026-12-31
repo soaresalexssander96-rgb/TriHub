@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Preços do site: todos veem, só a conta da agência altera.
+    match /site/oferta {
+      allow get: if true;
+      allow create, update: if request.auth != null && request.auth.uid == 'VhNC20mdetQazMWkqsfETsJRjp72'
+        && request.resource.data.keys().hasOnly(['preco', 'mensal', 'desconto', 'ate', 'nome', 'ativa'])
+        && request.resource.data.preco > 0 && request.resource.data.mensal >= 0
+        && request.resource.data.desconto >= 0 && request.resource.data.desconto <= 90;
+    }
+    // Todo o resto fica fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

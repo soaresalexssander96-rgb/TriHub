@@ -195,6 +195,7 @@
   @keyframes marq{to{transform:translateX(-50%)}}
 
   /* preços */
+  .js-promo[hidden]{display:none!important}
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
   .precos{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
   .ops{display:grid;gap:12px;border:0;min-width:0}
@@ -545,7 +546,7 @@
 
     <div class="cx-copy">
       <div class="cx-txt" data-a="-1" data-b=".11">
-        <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Seu site <span class="js-promo">de <s>R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
+        <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Seu site <span class="js-promo">de <s class="js-cheio">R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
         <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal</span></h1>
         <p class="up" style="animation-delay:1s">Site Cinematográfico, Delivery Próprio, Loja Online ou Página de Vendas. Você escolhe, a gente cria e cuida.</p>
         <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#diagnostico">Descobrir onde perco venda</a><a href="#precos">Ver preços</a></div>
@@ -771,11 +772,11 @@ read();p=target;draw();loop();
           <label class="op"><input type="radio" name="prod" value="Página de Vendas"><span class="rd" aria-hidden="true"></span><span><h3>Página de Vendas</h3><p>Uma página direta ao ponto para vender um produto ou serviço. Boa para usar em anúncios e no link do Instagram.</p></span></label>
         </div>
         <div class="oferta">
-          <div class="promo js-promo"><b>40% de desconto</b><span id="promoAte">Só até 31 de janeiro</span></div>
-          <div class="de js-promo">De <s>R$ 1.297,00</s> por</div>
+          <div class="promo js-promo"><b id="promoSelo">40% de desconto</b><span id="promoAte">Só até 31 de janeiro</span></div>
+          <div class="de js-promo">De <s class="js-cheio">R$ 1.297,00</s> por</div>
           <div class="por" id="por"><small>R$</small>778,20</div>
           <div class="uma">para criar o seu site, uma vez só</div>
-          <div class="mens"><b>+ R$ 99,90 <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
+          <div class="mens"><b><span id="mens" style="font-size:1em">+ R$ 99,90</span> <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
           <a class="btn" id="quero" href="#contato">Quero o meu</a>
         </div>
       </div>
@@ -872,7 +873,7 @@ read();p=target;draw();loop();
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Gestão completa para empresas: sites, sistemas e atendimento pelo WhatsApp.</p></div>
       <div><h5>O que criamos</h5><ul><li><a href="#precos">Site Cinematográfico</a></li><li><a href="#precos">Delivery Próprio</a></li><li><a href="#precos">Loja Online</a></li><li><a href="#precos">Página de Vendas</a></li></ul></div>
-      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Ver projetos</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Ver projetos</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · gestão completa para empresas · atendimento online para todo o Brasil</div>
   </div>
@@ -891,9 +892,8 @@ read();p=target;draw();loop();
   // >>> CONFIGURAÇÃO: nome da empresa e WhatsApp (DDI + DDD + número, só números)
   const BRAND = 'TriHub';
   const WHATSAPP = '5545998059555';
-  // >>> PREÇOS E CAMPANHA: PROMO_ATE no formato 'AAAA-MM-DD'. Vazio = sem data para acabar.
-  //     Passada a data, o site volta sozinho para o preço cheio.
-  const PRECO = 1297, DESCONTO = 40, MENSAL = 99.90, PROMO_ATE = '2027-01-31';
+  // >>> PREÇOS: o dono edita em admin.html. Estes valores só valem se o banco não responder.
+  const OFERTA = {preco:1297, desconto:40, mensal:99.90, ate:'2027-01-31', nome:'', ativa:true};
   const MSG = 'Olá! Vi o site e quero saber mais.';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -994,22 +994,33 @@ read();p=target;draw();loop();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
   $$('.reveal').forEach(el => io.observe(el));
 
-  // preços: troca o botão conforme a escolha e encerra a campanha na data
-  (() => {
-    const fim = PROMO_ATE && new Date(PROMO_ATE + 'T23:59:59-03:00'), vale = !fim || new Date() <= fim;
-    const total = vale ? PRECO * (1 - DESCONTO / 100) : PRECO;
+  // preços: usa o que foi salvo na área do dono (admin.html); sem resposta, vale OFERTA
+  const oferta = o => {
+    const fim = o.ate && new Date(o.ate + 'T23:59:59-03:00'), vale = o.ativa && o.desconto > 0 && (!fim || new Date() <= fim);
+    const total = Math.round(o.preco * (vale ? 100 - o.desconto : 100)) / 100;
     const num = v => v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
     $('#por').innerHTML = '<small>R$</small>' + num(total);
     $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(total));
-    if (!vale) $$('.js-promo').forEach(e => e.remove());
-    else if (fim) $('#promoAte').textContent = 'Só até ' + fim.toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'});
+    $$('.js-cheio').forEach(e => e.textContent = 'R$ ' + num(o.preco));
+    $('#mens').textContent = '+ R$ ' + num(o.mensal);
+    $$('.js-promo').forEach(e => e.hidden = !vale);
+    $('#promoSelo').textContent = o.desconto.toLocaleString('pt-BR') + '% de desconto';
+    $('#promoAte').textContent = [o.nome, fim ? 'Só até ' + fim.toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'}) : 'Por tempo limitado'].filter(Boolean).join('. ');
     const troca = () => {
       const n = $('.op input:checked').value, a = $('#quero');
       a.textContent = 'Quero ' + (/^(Página|Loja)/.test(n) ? 'minha ' : 'meu ') + n;
-      if (WHATSAPP) { a.href = waUrl(`Olá! Vi no site da TriHub e quero criar: ${n} (R$ ${num(total)} + R$ ${num(MENSAL)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
+      if (WHATSAPP) { a.href = waUrl(`Olá! Vi no site da TriHub e quero criar: ${n} (R$ ${num(total)} + R$ ${num(o.mensal)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
     };
-    $$('.op input').forEach(i => i.addEventListener('change', troca)); troca();
-  })();
+    $$('.op input').forEach(i => i.onchange = troca); troca();
+  };
+  oferta(OFERTA);
+  fetch('https://firestore.googleapis.com/v1/projects/trihub-7fae8/databases/(default)/documents/site/oferta?key=AIzaSyCEsWhNYoUrrkneSRefAVlv0-NOwHViNEM', {cache:'no-store'})
+    .then(r => r.ok ? r.json() : null).then(j => {
+      if (!j) return;
+      const f = j.fields || {}, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue);
+      const o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue};
+      if (o.preco > 0 && o.mensal >= 0 && o.desconto >= 0 && o.desconto < 100) oferta(o);
+    }).catch(() => {});
 
   // onde perde venda: marca os problemas e leva a lista para o WhatsApp
   const rv = $('#rv'), dores = [...$$('.dor')];
