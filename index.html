@@ -244,6 +244,39 @@
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
   .reveal.in{opacity:1;transform:none}
 
+  /* comparador de custos */
+  .eco{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  .ps{display:grid;gap:26px}
+  .pg{border:0;min-width:0}
+  .pg[hidden]{display:none}
+  .pg legend{font:600 20px/1.3 var(--display);letter-spacing:-.02em;margin-bottom:12px;padding:0}
+  .pg .cs{display:flex;flex-wrap:wrap;gap:10px}
+  .cp{position:relative;cursor:pointer}
+  .cp input{position:absolute;opacity:0;width:1px;height:1px}
+  .cp span{display:flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:16px;transition:background .2s,border-color .2s,color .2s}
+  @media (hover:hover){.cp:hover span{border-color:#ff8a3d77}}
+  .cp input:checked+span{background:var(--accent);border-color:var(--accent);color:#1a0d02;font-weight:600}
+  .cp input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:no-preference){.pg.nova{animation:upIn2 .45s var(--ease)}}
+  @keyframes upIn2{from{opacity:0;transform:translateY(14px)}}
+  .ecoR{position:sticky;top:100px;padding:30px;border-radius:24px;border:1px solid var(--line);background:#0c1018;scroll-margin-top:96px}
+  .ecoR.ok{border-color:#3fd29a66;background:radial-gradient(circle at 85% 0,#3fd29a1f,transparent 60%),#0c1018}
+  .ecoR h3{font:600 20px/1.3 var(--display);letter-spacing:-.02em}
+  .ecoR p{color:#b4bccb;font-size:16px;margin-top:10px}
+  .ln{margin-top:20px}
+  .ln div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:15.5px;color:#b4bccb;margin-bottom:7px}
+  .ln b{font:700 21px var(--display);color:var(--text);white-space:nowrap}
+  .ln i{display:block;height:14px;border-radius:7px;background:#e5695f;width:var(--w,0%);min-width:6px;transition:width .7s var(--ease)}
+  .ln.tri i{background:var(--accent-2)}
+  .ganho{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+  .ganho b{display:block;font:700 clamp(38px,4.6vw,56px)/1 var(--display);letter-spacing:-.045em;color:var(--accent-2);white-space:nowrap}
+  .ganho span{display:block;margin-top:6px;font-weight:600;font-size:17px}
+  .ecoR .btn{width:100%;justify-content:center;text-align:center;margin-top:22px}
+  .ecoR .lk{display:inline-block;margin-top:16px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-size:15.5px}
+  .ecoR details{margin-top:18px;color:#97a1b2;font-size:14px;line-height:1.55}
+  .ecoR summary{cursor:pointer;min-height:32px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+  .ecoR details a{text-decoration:underline;text-underline-offset:3px}
+
   /* onde perde venda */
   .dores{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
   .dor-l{display:grid;gap:12px;list-style:none}
@@ -262,16 +295,6 @@
   .dor-t{padding:0 20px 22px 64px;display:grid;gap:14px;font-size:16px}
   .dor-t p{color:#b4bccb;max-width:58ch}
   .dor-t .sol{color:var(--text);padding-left:16px;border-left:3px solid var(--accent-2)}
-  .conta{padding:18px;border-radius:14px;background:#0c1018;border:1px solid var(--line)}
-  .conta label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--muted);font-size:14.5px;margin-bottom:8px}
-  .conta output{font:700 18px var(--display);color:var(--text);white-space:nowrap}
-  .conta b{display:block;font:700 clamp(28px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.03em;color:#ff8a8a;margin-top:10px}
-  .conta small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#1f2836 var(--fill,50%)) center/100% 6px no-repeat;outline:none;touch-action:pan-y;cursor:pointer}
-  input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  input[type=range]::-moz-range-track{background:transparent}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer;box-shadow:0 0 16px var(--glow)}
-  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--accent);cursor:pointer}
   .dor-fim{position:sticky;top:110px;padding:30px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 80% 0,#ff8a3d26,transparent 60%),#0c1018}
   .dor-n{font:700 84px/.9 var(--display);letter-spacing:-.05em;color:var(--accent);margin-bottom:14px}
   .dor-fim:not(.tem) .dor-n{display:none}
@@ -357,9 +380,9 @@
     .nav-links,.chip{display:none}
     .precos{grid-template-columns:1fr}
     .oferta{padding:28px 24px}
-    .projects,.dores,.foot{grid-template-columns:1fr}
-    .dor-fim{position:static}
-    #diagnostico,#precos,#proposito{scroll-margin-top:42px}
+    .projects,.dores,.eco,.foot{grid-template-columns:1fr}
+    .dor-fim,.ecoR{position:static}
+    #diagnostico,#precos,#proposito,#economia{scroll-margin-top:42px}
     section.sec{padding:62px 0}
     .hero{min-height:auto;padding:130px 0 70px}
   }
@@ -416,6 +439,7 @@
       <a href="#proposito">Propósito</a>
       <a href="#precos">Preços</a>
       <a href="#projetos">Clientes</a>
+      <a href="#economia">Comparar custos</a>
       <a href="#diagnostico">Diagnóstico</a>
       <a href="#como">Como funciona</a>
     </nav>
@@ -427,6 +451,7 @@
   <a href="#proposito">Propósito</a>
   <a href="#precos">Preços</a>
   <a href="#projetos">Clientes</a>
+  <a href="#economia">Comparar custos</a>
   <a href="#diagnostico">Diagnóstico</a>
   <a href="#como">Como funciona</a>
   <a href="#contato" class="btn btn-primary js-whats">Fale com a gente</a>
@@ -536,7 +561,7 @@
         <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Seu site <span class="js-promo">de <s class="js-cheio">R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
         <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal</span></h1>
         <p class="up" style="animation-delay:1s">Site Cinematográfico, Delivery Próprio, Loja Online ou Página de Vendas. Você escolhe, a gente cria e cuida.</p>
-        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#diagnostico">Descobrir onde perco venda</a><a href="#precos">Ver preços</a></div>
+        <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#economia">Comparar meus custos</a><a href="#precos">Ver preços</a></div>
       </div>
       <div class="cx-txt" data-a=".12" data-b=".31"><small>01 / Disk bebidas e delivery</small><h2>Cerveja, gelo e carvão <em>no seu cardápio</em>.</h2><p>O cliente monta o pedido do churrasco sem aplicativo no meio e sem taxa por venda.</p></div>
       <div class="cx-txt" data-a=".31" data-b=".47"><small>02 / Direto no WhatsApp</small><h2>E o pedido chega <em>pronto</em> no seu WhatsApp.</h2><p>Itens, total, endereço e pagamento. É só confirmar e mandar entregar.</p></div>
@@ -804,6 +829,22 @@ read();p=target;draw();loop();
     </div>
   </section>
 
+  <!-- COMPARADOR DE CUSTOS -->
+  <section class="sec" id="economia">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="title">Quanto você paga hoje? <span class="out">Veja quanto pagaria aqui.</span></h2><p class="sub">Escolha quatro respostas e a conta aparece.</p></div>
+      <div class="eco reveal">
+        <form class="ps" id="eco" onsubmit="return false">
+          <fieldset class="pg" data-k="nicho"><legend>Qual é o seu negócio?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="plat" hidden><legend>Onde você vende hoje?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="ped" hidden><legend>Quantos pedidos saem por mês?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="tic" hidden><legend>Qual é o valor médio de cada pedido?</legend><div class="cs"></div></fieldset>
+        </form>
+        <div class="ecoR" id="ecoR" aria-live="polite"><h3>Sua conta aparece aqui</h3><p>Comece escolhendo o seu tipo de negócio.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ONDE PERDE VENDA -->
   <section class="sec" id="diagnostico">
     <div class="wrap">
@@ -817,8 +858,7 @@ read();p=target;draw();loop();
           <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor2"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Fora do horário, ninguém atende</span></button>
             <div class="dor-m" id="dor2"><div><div class="dor-t"><p>Tem gente que só consegue escolher à noite ou no domingo. Se não encontra você, compra de quem estiver aberto.</p><p class="sol">A loja mostra tudo e recebe o pedido a qualquer hora. Quando você abre, ele já está esperando.</p></div></div></div></li>
           <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor3"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Pago taxa em cada venda do aplicativo</span></button>
-            <div class="dor-m" id="dor3"><div><div class="dor-t"><p>Quanto mais você vende, mais o aplicativo leva. E o cliente fica sendo dele, não seu.</p>
-                <div class="conta"><label for="rv"><span>Quanto você vende por mês no aplicativo</span><output id="rvO" for="rv"></output></label><input type="range" id="rv" min="2000" max="100000" step="1000" value="20000"><b id="lost"></b><small>por mês ficam com o aplicativo, num exemplo de 20% entre comissão e taxas. A sua porcentagem depende do seu plano.</small></div><p class="sol">No seu próprio delivery não tem taxa por venda. O valor é fixo por mês, e o cliente fala direto com você.</p></div></div></div></li>
+            <div class="dor-m" id="dor3"><div><div class="dor-t"><p>Quanto mais você vende, mais o aplicativo leva. E o cliente fica sendo dele, não seu.</p><p><a href="#economia" style="color:var(--accent);text-decoration:underline;text-underline-offset:4px">Fazer a conta do meu negócio</a></p><p class="sol">No seu próprio delivery não tem taxa por venda. O valor é fixo por mês, e o cliente fala direto com você.</p></div></div></div></li>
           <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor4"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Procuram no Google e não me acham</span></button>
             <div class="dor-m" id="dor4"><div><div class="dor-t"><p>Quem procura e não encontra você encontra outra empresa. Só o Instagram nem sempre aparece nessa busca.</p><p class="sol">Um site seu, com endereço, horário e produtos, dá ao Google o que mostrar quando procurarem por você.</p></div></div></div></li>
         </ul>
@@ -852,7 +892,7 @@ read();p=target;draw();loop();
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Sites, delivery próprio e lojas online, com suporte todo mês.</p></div>
       <div><h5>O que criamos</h5><ul><li><a href="#precos">Site Cinematográfico</a></li><li><a href="#precos">Delivery Próprio</a></li><li><a href="#precos">Loja Online</a></li><li><a href="#precos">Página de Vendas</a></li></ul></div>
-      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Nossos clientes</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Comparar custos</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Nossos clientes</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · atendimento online para todo o Brasil</div>
   </div>
@@ -990,7 +1030,80 @@ read();p=target;draw();loop();
       if (WHATSAPP) { a.href = waUrl(`Olá! Vi no site da TriHub e quero criar: ${n} (R$ ${num(total)} + R$ ${num(o.mensal)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
     };
     $$('.op input').forEach(i => i.onchange = troca); troca();
+    TRI = {mensal:o.mensal, total}; comparar();
   };
+
+  // comparador: taxas públicas das plataformas. Ao mudar um preço, troque aqui e a data em CONSULTA.
+  const CONSULTA = '1º de janeiro de 2027';
+  const COMIDA = ['ifoodE','ifoodI','99E','99P','anota','saipos','nada'], LOJA = ['shopee','ml','nada'];
+  const NICHOS = {
+    'Hamburgueria':{p:COMIDA}, 'Pizzaria':{p:COMIDA}, 'Açaí e doces':{p:COMIDA}, 'Restaurante e marmita':{p:COMIDA}, 'Bebidas e conveniência':{p:COMIDA},
+    'Perfumes e beleza':{p:LOJA, ml:.13}, 'Roupas e calçados':{p:LOJA, ml:.14}, 'Outro ramo':{}
+  };
+  // c = comissão do mês; m = mensalidade; e = parte da comissão que paga a entrega; v = vitrine que traz cliente novo
+  const PLATS = {
+    ifoodE:{n:'iFood, eu entrego', s:'iFood', v:1, c:x => x.fat * .12, m:x => x.fat > 1800 ? 110 : 0},
+    ifoodI:{n:'iFood, eles entregam', s:'iFood', v:1, c:x => x.fat * .23, m:x => x.fat > 1800 ? 150 : 0, e:x => x.fat * .11, o:'No site a entrega é por sua conta, então somei 11% das vendas para isso no lado da TriHub.'},
+    '99E':{n:'99Food, eu entrego', s:'99Food', f:1, v:1, c:x => x.fat * .109, m:x => x.fat > 4000 ? 150 : 0},
+    '99P':{n:'99Food, eles entregam', s:'99Food', f:1, v:1, c:x => x.fat * .089, m:x => x.fat > 4000 ? 150 : 0, o:'O custo da entrega ficou fora dos dois lados: a 99Food cobra por quilômetro.'},
+    anota:{n:'Anota AI', s:'Anota AI', c:() => 0, m:x => x.ped <= 150 ? 99.99 : x.ped <= 250 ? 199.99 : 299.99, o:'O Anota AI tem robô de atendimento e caixa, que o site não tem.'},
+    saipos:{n:'Saipos', s:'Saipos', c:() => 0, m:() => 240.79, o:'A Saipos também é caixa e gestão de salão, que o site não substitui. Usei o plano de entrada.'},
+    shopee:{n:'Shopee', s:'Shopee', f:1, v:1, c:x => x.ped * (x.tic < 80 ? x.tic * .2 + 4.5 : x.tic * .14 + (x.tic < 100 ? 16 : x.tic < 200 ? 20 : 26)), m:() => 0, o:'Conta com um item por pedido, vendedor com CNPJ.'},
+    ml:{n:'Mercado Livre', s:'Mercado Livre', v:1, c:x => x.fat * NICHOS[x.nicho].ml, m:() => 0, o:'Conta com o anúncio Clássico, sem o frete.'},
+    nada:{n:'Só WhatsApp e Instagram'}
+  };
+  const PEDIDOS = [['Até 100',50],['100 a 200',150],['200 a 500',350],['Acima de 500',500]];
+  const TICKETS = {comida:[30,50,70,100], loja:[60,90,150,250]};
+  let TRI = {mensal:OFERTA.mensal, total:0};
+  const ecoF = $('#eco'), ecoR = $('#ecoR'), R$ = v => brl(v, 2);
+  const grupo = k => ecoF.querySelector(`[data-k=${k}]`), escolha = k => grupo(k).querySelector('input:checked')?.value;
+  const opcoes = (k, l) => { grupo(k).querySelector('.cs').innerHTML = l.map(([v, t]) => `<label class="cp"><input type="radio" name="eco-${k}" value="${v}"><span>${t}</span></label>`).join(''); };
+  const mostraG = (k, on) => { const g = grupo(k); if (on && g.hidden) { g.hidden = false; g.classList.add('nova'); } else if (!on) { g.hidden = true; g.querySelectorAll('input').forEach(i => i.checked = false); } };
+  opcoes('nicho', Object.keys(NICHOS).map(n => [n, n])); opcoes('ped', PEDIDOS.map(([t, n]) => [n, t]));
+  const botao = (txt, msg) => { const a = document.createElement('a'); a.className = 'btn go'; a.textContent = txt; a.href = WHATSAPP ? waUrl(msg) : '#contato'; a.target = '_blank'; a.rel = 'noopener'; ecoR.appendChild(a); };
+  function comparar(){
+    const nicho = escolha('nicho'), pl = escolha('plat'), ped = +escolha('ped'), tic = +escolha('tic');
+    ecoR.classList.remove('ok');
+    const falta = (t, p) => { ecoR.innerHTML = `<h3>${t}</h3><p>${p}</p>`; };
+    if (!nicho) return falta('Sua conta aparece aqui', 'Comece escolhendo o seu tipo de negócio.');
+    if (!NICHOS[nicho].p) { falta('Cada ramo tem uma conta', 'Conte como você vende hoje e a gente faz a sua junto, pelo WhatsApp.'); return botao('Fazer minha conta no WhatsApp', 'Olá! Vim pelo site da TriHub e quero comparar meus custos. Meu negócio é: '); }
+    if (!pl) return falta(nicho, 'Agora escolha onde você vende hoje.');
+    if (pl === 'nada') {
+      falta('Hoje você não paga plataforma', `Então seu custo é outro: o tempo respondendo mensagem e a venda que escapa. O site custa ${R$(TRI.mensal)} por mês, sem comissão.`);
+      ecoR.insertAdjacentHTML('beforeend', '<a class="lk" href="#diagnostico">Ver onde a venda escapa</a>');
+      return botao('Falar com a TriHub', `Olá! Vim pelo site da TriHub. Tenho ${nicho} e vendo só por WhatsApp e Instagram. Quero um site próprio.`);
+    }
+    if (!ped) return falta(PLATS[pl].n, 'Falta dizer quantos pedidos saem por mês.');
+    if (!tic) return falta('Quase lá', 'Falta o valor médio de cada pedido.');
+    const P = PLATS[pl], d = {nicho, ped, tic, fat:ped * tic}, com = P.c(d), ent = P.e ? P.e(d) : 0, hoje = com + P.m(d), tri = TRI.mensal + ent;
+    const eco = hoje - tri, ano = eco * 12 - TRI.total, top = Math.max(hoje, tri), porPed = (com - ent) / ped;
+    const linhas = `<h3>Seu custo por mês</h3>
+      <div class="ln"><div><span>Hoje, com ${P.s}</span><b>${R$(hoje)}</b></div><i style="--w:${hoje / top * 100}%"></i></div>
+      <div class="ln tri"><div><span>Com a TriHub${ent ? ' + entrega' : ''}</span><b>${R$(tri)}</b></div><i style="--w:${tri / top * 100}%"></i></div>`;
+    let fim;
+    if (eco < 20) fim = `<div class="ganho"><span>Aqui o custo é quase o mesmo.</span></div><p>${P.v ? 'Com esse volume, a mensalidade pesa igual à comissão. O site compensa conforme os pedidos crescem, porque o valor é fixo.' : 'O que muda é ter um site seu, com a sua marca e o seu endereço.'}</p>`;
+    else {
+      ecoR.classList.add('ok');
+      fim = `<div class="ganho"><b>${R$(eco)}</b><span>a menos por mês${P.v ? ', se os pedidos vierem pelo seu site' : ''}</span></div>`;
+      if (ano > 0) fim += `<p>No primeiro ano são <strong style="color:var(--text)">${R$(ano)}</strong>, já descontando os ${R$(TRI.total)} da criação.</p>`;
+    }
+    if (P.v) fim += `<p>Não precisa sair ${P.f ? 'da' : 'do'} ${P.s}: ${P.f ? 'ela' : 'ele'} traz cliente novo. A mensalidade do site se paga com <strong style="color:var(--text)">${Math.ceil(TRI.mensal / porPed)} pedidos por mês</strong> feitos direto com você.</p>`;
+    ecoR.innerHTML = linhas + fim;
+    botao(eco < 20 ? 'Quero um site meu' : 'Quero pagar menos', `Olá! Fiz a conta no site da TriHub.\n• Negócio: ${nicho}\n• Hoje vendo por: ${P.n}\n• Pedidos por mês: ${PEDIDOS.find(q => q[1] === ped)[0].toLowerCase()}\n• Pedido médio: R$ ${tic}\n• Custo hoje: ${R$(hoje)} por mês\n• Com a TriHub: ${R$(tri)} por mês\nQuero entender como funciona.`);
+    ecoR.insertAdjacentHTML('beforeend', `<details><summary>Como fiz essa conta</summary><p style="font-size:14px;margin-top:6px">Usei ${ped} pedidos de ${brl(tic)} por mês. ${P.o || ''} A taxa do pagamento online ficou fora dos dois lados, porque a maquininha também cobra. São valores públicos consultados em ${CONSULTA}. O seu contrato pode ser diferente, e cada marca pertence à sua empresa.</p></details>`);
+  }
+  ecoF.addEventListener('change', e => {
+    const k = e.target.closest('.pg').dataset.k, N = NICHOS[escolha('nicho')];
+    if (k === 'nicho') {
+      const antes = escolha('plat'); mostraG('plat', false);
+      if (N.p) { opcoes('plat', N.p.map(p => [p, PLATS[p].n])); opcoes('tic', TICKETS[N.p === LOJA ? 'loja' : 'comida'].map(v => [v, brl(v)])); mostraG('plat', true); const a = antes && N.p.includes(antes) && grupo('plat').querySelector(`[value="${antes}"]`); if (a) a.checked = true; }
+    }
+    const pl = escolha('plat'); mostraG('ped', !!pl && pl !== 'nada'); mostraG('tic', !!escolha('ped'));
+    comparar();
+    const fim = escolha('tic') || pl === 'nada' || !N.p;
+    if (fim && innerWidth <= 960) ecoR.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  });
+
   oferta(OFERTA);
   fetch('https://firestore.googleapis.com/v1/projects/trihub-7fae8/databases/(default)/documents/site/oferta?key=AIzaSyCEsWhNYoUrrkneSRefAVlv0-NOwHViNEM', {cache:'no-store'})
     .then(r => r.ok ? r.json() : null).then(j => {
@@ -1001,11 +1114,7 @@ read();p=target;draw();loop();
     }).catch(() => {});
 
   // onde perde venda: marca os problemas e leva a lista para o WhatsApp
-  const rv = $('#rv'), dores = [...$$('.dor')];
-  function conta(){
-    const v = +rv.value; rv.style.setProperty('--fill', (v - rv.min) / (rv.max - rv.min) * 100 + '%');
-    $('#rvO').textContent = brl(v); $('#lost').textContent = brl(v * .2);
-  }
+  const dores = [...$$('.dor')];
   function resumo(){
     const m = dores.filter(d => d.classList.contains('on')).map(d => d.querySelector('.q').textContent), n = m.length;
     $('#dorN').textContent = n; $('#dorFim').classList.toggle('tem', n > 0);
@@ -1015,7 +1124,7 @@ read();p=target;draw();loop();
     if (WHATSAPP) { const a = $('#dorW'); a.href = waUrl(n ? 'Olá! Vim pelo site da TriHub. Isto acontece no meu negócio:\n' + m.map(t => '• ' + t).join('\n') + '\nQuero resolver.' : MSG); a.target = '_blank'; a.rel = 'noopener'; }
   }
   dores.forEach(d => { const b = d.querySelector('button'); b.addEventListener('click', () => { b.setAttribute('aria-expanded', d.classList.toggle('on')); resumo(); }); });
-  rv.addEventListener('input', conta); conta(); resumo();
+  resumo();
 
   // linha do tempo que acende ao rolar
   const tlBox = $('#timeline'), tlFill = $('#tlFill'), tls = $$('.tl');
@@ -1028,7 +1137,8 @@ read();p=target;draw();loop();
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     hdr.classList.toggle('scrolled', y > 10);
-    wa.classList.toggle('show', y > 500);
+    const ec = $('#economia').getBoundingClientRect(), nele = innerWidth <= 960 && ec.top < innerHeight * .6 && ec.bottom > innerHeight * .6;
+    wa.classList.toggle('show', y > 500 && !nele);
     if (!reduce) { o1.style.transform = `translateY(${y * .2}px)`; o2.style.transform = `translateY(${-y * .1}px)`; }
     const tr = tlBox.getBoundingClientRect(), tp = Math.min(Math.max((innerHeight * .6 - tr.top) / tr.height, 0), 1);
     tlFill.style.height = (tr.height - 20) * tp + 'px';
