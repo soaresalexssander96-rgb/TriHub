@@ -839,7 +839,6 @@ read();p=target;draw();loop();
   const brl = (v, d = 0) => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:d, minimumFractionDigits:d});
 
   $$('.js-brand').forEach(el => el.textContent = BRAND);
-  document.title = BRAND + ' · Gestão Comercial e Marketing para Empresas';
   $('#ano').textContent = new Date().getFullYear();
   const waUrl = t => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
   if (WHATSAPP) $$('.js-whats').forEach(a => { a.href = waUrl(MSG); a.target = '_blank'; a.rel = 'noopener'; });
