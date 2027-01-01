@@ -19,6 +19,7 @@ header img{width:34px}
 header a,header button{margin-left:auto;font:500 15px Inter,sans-serif;color:var(--muted);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 header button{margin-left:18px}
 h1{font:700 clamp(30px,6vw,44px)/1.1 var(--d);letter-spacing:-.035em;margin:22px 0 26px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.abas button{min-height:50px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}.abas button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a0d02}.abas i{display:inline-block;width:9px;height:9px;margin-left:9px;border-radius:50%;background:currentColor}@media(max-width:480px){.abas{display:grid}}
 .grade{display:grid;grid-template-columns:1fr 380px;gap:34px;align-items:start}
 form{display:grid;gap:20px}
 label.c{display:grid;gap:7px;font-weight:600}
@@ -63,10 +64,11 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   </section>
   <section id="painel" hidden>
     <h1>Preços e promoção</h1>
+    <div class="abas" id="abas" role="group" aria-label="Produto"></div>
     <div class="grade">
       <form id="oferta" novalidate>
         <div class="dois">
-          <label class="c">Preço cheio (R$)<input id="preco" inputmode="decimal" autocomplete="off"></label>
+          <label class="c"><span id="lP">Preço cheio (R$)</span><input id="preco" inputmode="decimal" autocomplete="off"></label>
           <label class="c">Mensalidade (R$)<input id="mensal" inputmode="decimal" autocomplete="off"></label>
         </div>
         <div class="dois">
@@ -80,13 +82,13 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
             <label class="c">Último dia<input id="ate" type="date"></label>
           </div>
           <label class="c">Nome da campanha (se quiser)<input id="nome" maxlength="30" placeholder="Ex.: Volta às aulas" autocomplete="off"></label>
-          <p class="nota">Depois do último dia, o site volta sozinho para o preço cheio.</p>
+          <p class="nota">Depois do último dia, o site volta sozinho para o preço cheio. Use como preço cheio um valor que você cobra de verdade fora da promoção.</p>
         </div>
         <button class="btn" id="salvar">Salvar e publicar</button>
         <p class="msg" id="m2" role="status"></p>
       </form>
-      <div class="previa"><p>Como fica no site</p>
-        <div class="of"><div class="s" id="pS"><b id="pD"></b><span id="pA"></span></div><div id="pC">De <s></s> por</div><div class="v" id="pV"></div><div class="f"><span id="pP"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span id="pX"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div><div class="m" id="pM"></div></div>
+      <div class="previa"><p>Como fica no site: <b id="pT"></b></p>
+        <div class="of"><div class="s" id="pS"><b id="pD"></b><span id="pA"></span></div><div id="pC"><span></span><s></s><em style="font-style:normal"></em></div><div class="v" id="pV"></div><div class="f"><span id="pP"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span id="pX"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div><div class="m" id="pM"></div></div>
       </div>
     </div>
   </section>
@@ -94,7 +96,15 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <script>
 // Firebase da TriHub (o mesmo projeto e chave ficam em index.html)
 const PROJETO = 'trihub-7fae8', CHAVE = 'AIzaSyCEsWhNYoUrrkneSRefAVlv0-NOwHViNEM', DOC = `https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/(default)/documents/site/oferta`;
-const PADRAO = {preco:1297, desconto:40, mensal:99.9, ate:'2027-01-31', nome:'', ativa:true, parcelas:1, pix:0};
+// Delivery e Loja usa os campos sem prefixo; os outros usam land e cine (landPreco, cinePreco...)
+const PADRAO = {
+  loja:{preco:1297, mensal:99.9, ativa:true, desconto:40, ate:'2027-01-31', nome:'', parcelas:3, pix:5},
+  land:{preco:897, mensal:99.9, ativa:false, desconto:0, ate:'', nome:'', parcelas:3, pix:5},
+  cine:{preco:3997, mensal:199.9, ativa:false, desconto:0, ate:'', nome:'', parcelas:1, pix:0}
+};
+const TITULO = {loja:'Delivery e Loja', land:'Landing Page', cine:'Site Cinematográfico'}, CAMPOS = Object.keys(PADRAO.loja);
+const campo = (k, c) => k === 'loja' ? c : k + c[0].toUpperCase() + c.slice(1);
+let T = {}, salvo = {}, aba = 'loja', temExtra = false;   // T = o que está na tela; salvo = o que está publicado
 const $ = i => document.getElementById(i);
 $('parcelas').innerHTML = '<option value="1">Não mostrar</option>' + Array.from({length:17}, (_, i) => `<option value="${i + 2}">${i + 2}x</option>`).join('');
 let mem = null;
@@ -127,13 +137,15 @@ function erro(o){
   if (o.ativa && !o.ate) return ['ate', 'Escolha o último dia da promoção.'];
   if (o.ativa && new Date(o.ate + 'T23:59:59-03:00') < new Date()) return ['ate', 'Esse dia já passou. Escolha outro ou desligue a promoção.'];
 }
+function abas(){ $('abas').innerHTML = Object.keys(TITULO).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === aba}">${TITULO[k]}${muda(k) ? '<i title="Mudança não publicada"></i>' : ''}</button>`).join(''); }
+const muda = k => salvo[k] && CAMPOS.some(c => !Object.is(T[k][c], salvo[k][c]));
 function previa(){
-  const o = atual(), v = o.ativa && o.desconto > 0 && o.desconto <= 90;
+  const o = T[aba] = atual(), v = o.ativa && o.desconto > 0 && o.desconto <= 90; abas();
   $('promo').hidden = !o.ativa; $('promo').style.display = o.ativa ? 'grid' : 'none';
-  $('pS').hidden = $('pC').hidden = !v;
+  $('pS').hidden = !v; $('pC').hidden = !v && aba !== 'cine'; $('pT').textContent = TITULO[aba]; $('lP').textContent = aba === 'cine' ? 'A partir de (R$)' : 'Preço cheio (R$)';
   $('pD').textContent = (o.desconto || 0).toLocaleString('pt-BR') + '% de desconto';
   $('pA').textContent = [o.nome, o.ate && 'Só até ' + new Date(o.ate + 'T12:00:00-03:00').toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'})].filter(Boolean).join('. ');
-  $('pC').querySelector('s').textContent = 'R$ ' + num(o.preco || 0);
+  $('pC').querySelector('span').textContent = aba === 'cine' ? 'A partir de ' : 'De '; $('pC').querySelector('s').textContent = v ? 'R$ ' + num(o.preco || 0) : ''; $('pC').querySelector('em').textContent = v ? ' por' : '';
   const total = Math.round((o.preco || 0) * (v ? 100 - o.desconto : 100)) / 100;
   $('pV').textContent = 'R$ ' + num(total);
   const mostra = (id, t) => { $(id).querySelector('b').textContent = t; $(id).hidden = !t; };
@@ -143,15 +155,23 @@ function previa(){
 }
 async function abre(){
   $('login').hidden = true; $('painel').hidden = $('sair').hidden = false; $('salvar').disabled = true; diz('m2', 'Carregando…');
-  let o = PADRAO;
+  T = structuredClone(PADRAO); temExtra = false;
   try {
     const r = await fetch(DOC + '?key=' + CHAVE, {cache:'no-store'});
-    if (r.ok){ const f = (await r.json()).fields, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue ?? 0); o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue, parcelas:n('parcelas') || 1, pix:n('pix')}; }
+    if (r.ok){
+      const f = (await r.json()).fields || {};
+      for (const k in T) for (const c of CAMPOS) { const v = f[campo(k, c)]; if (!v) continue; if (k !== 'loja') temExtra = true; T[k][c] = v.stringValue ?? v.booleanValue ?? Number(v.doubleValue ?? v.integerValue); }
+    }
     else if (r.status !== 404) throw 0;
     diz('m2', ''); $('salvar').disabled = false;
   } catch { diz('m2', 'Não deu para carregar os valores salvos. Atualize a página antes de mudar algo.', 'er'); }
-  $('preco').value = num(o.preco); $('mensal').value = num(o.mensal); $('desconto').value = String(o.desconto).replace('.', ','); $('ate').value = o.ate; $('nome').value = o.nome; $('ativa').checked = o.ativa; $('parcelas').value = o.parcelas; $('pix').value = String(o.pix).replace('.', ','); previa();
+  salvo = structuredClone(T); poe();
 }
+function poe(){
+  const o = T[aba], txt = v => Number.isNaN(v) ? '' : String(v).replace('.', ',');
+  $('preco').value = Number.isNaN(o.preco) ? '' : num(o.preco); $('mensal').value = Number.isNaN(o.mensal) ? '' : num(o.mensal); $('desconto').value = txt(o.desconto); $('ate').value = o.ate; $('nome').value = o.nome; $('ativa').checked = o.ativa; $('parcelas').value = o.parcelas; $('pix').value = txt(o.pix); previa();
+}
+$('abas').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; T[aba] = atual(); aba = b.dataset.k; diz('m2', ''); poe(); $('abas').querySelector(`[data-k=${aba}]`).focus(); };
 function fecha(t){ sessao.set(null); $('painel').hidden = $('sair').hidden = true; $('login').hidden = false; diz('m1', t || '', t ? 'er' : ''); }
 
 $('entrar').onsubmit = async e => {
@@ -168,13 +188,16 @@ $('esqueci').onclick = async () => {
 $('sair').onclick = () => fecha();
 $('oferta').oninput = () => { previa(); diz('m2', ''); };
 $('oferta').onsubmit = async e => {
-  e.preventDefault(); const o = atual(), x = erro(o); if (x){ diz('m2', x[1], 'er'); return $(x[0]).focus(); }
+  e.preventDefault(); T[aba] = atual();
+  for (const k of [aba, ...Object.keys(T).filter(k => k !== aba)]) { const x = (k === 'loja' || k === aba || muda(k)) && erro(T[k]); if (x){ aba = k; poe(); diz('m2', TITULO[k] + ': ' + x[1], 'er'); return $(x[0]).focus(); } }
   const b = $('salvar'); b.disabled = true; diz('m2', 'Salvando…');
   try {
-    const f = {preco:{doubleValue:o.preco}, mensal:{doubleValue:o.mensal}, desconto:{doubleValue:o.desconto}, ate:{stringValue:o.ate}, nome:{stringValue:o.nome}, ativa:{booleanValue:o.ativa}, parcelas:{integerValue:String(o.parcelas)}, pix:{doubleValue:o.pix}};
+    const f = {}, extra = temExtra || muda('land') || muda('cine'), tipo = (c, v) => typeof v === 'boolean' ? {booleanValue:v} : typeof v === 'string' ? {stringValue:v} : c === 'parcelas' ? {integerValue:String(v)} : {doubleValue:v};
+    for (const k in T) if (k === 'loja' || extra) for (const c of CAMPOS) f[campo(k, c)] = tipo(c, T[k][c]);
     const r = await fetch(DOC + '?key=' + CHAVE, {method:'PATCH', headers:{Authorization:'Bearer ' + await token(), 'Content-Type':'application/json'}, body:JSON.stringify({fields:f})});
-    if (r.status === 401) throw Error('sessao'); if (r.status === 403) throw Error('Esta conta não pode mudar os preços da TriHub.'); if (!r.ok) throw Error('servidor');
-    diz('m2', 'Publicado. Quem abrir o site agora já vê o novo preço.', 'ok');
+    if (r.status === 401) throw Error('sessao'); if (r.status === 403) throw Error(extra && !temExtra ? 'Esta mudança ainda não foi liberada no banco: falta publicar as regras novas.' : 'Esta conta não pode mudar os preços da TriHub.'); if (!r.ok) throw Error('servidor');
+    temExtra = extra; salvo = structuredClone(T); abas();
+    diz('m2', 'Publicado. Quem abrir o site agora já vê os novos preços.', 'ok');
   } catch (y){ if (y.message === 'sessao') fecha('Sua sessão acabou. Entre de novo.'); else diz('m2', /^Esta/.test(y.message) ? y.message : 'Não salvou. Confira a internet e tente de novo.', 'er'); }
   b.disabled = false;
 };

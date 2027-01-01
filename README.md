@@ -1,6 +1,6 @@
 # TriHub
 
-Site institucional da TriHub: sites cinematográficos, delivery próprio e páginas de vendas.
+Site institucional da TriHub: Delivery e Loja, Landing Page e Site Cinematográfico.
 
 - `index.html`: página principal
 

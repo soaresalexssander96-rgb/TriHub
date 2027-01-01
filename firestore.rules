@@ -1,15 +1,25 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Confere a oferta de um produto. O que faltar usa um valor válido.
+    function ofertaOk(d, preco, mensal, desconto, parcelas, pix) {
+      return d.get(preco, 1) > 0 && d.get(mensal, 0) >= 0
+        && d.get(desconto, 0) >= 0 && d.get(desconto, 0) <= 90
+        && d.get(parcelas, 1) >= 1 && d.get(parcelas, 1) <= 18
+        && d.get(pix, 0) >= 0 && d.get(pix, 0) <= 50;
+    }
     // Preços do site: todos veem, só a conta da agência altera.
     match /site/oferta {
       allow get: if true;
       allow create, update: if request.auth != null && request.auth.uid == 'VhNC20mdetQazMWkqsfETsJRjp72'
-        && request.resource.data.keys().hasOnly(['preco', 'mensal', 'desconto', 'ate', 'nome', 'ativa', 'parcelas', 'pix'])
-        && request.resource.data.preco > 0 && request.resource.data.mensal >= 0
-        && request.resource.data.desconto >= 0 && request.resource.data.desconto <= 90
-        && request.resource.data.get('parcelas', 1) >= 1 && request.resource.data.get('parcelas', 1) <= 18
-        && request.resource.data.get('pix', 0) >= 0 && request.resource.data.get('pix', 0) <= 50;
+        && request.resource.data.keys().hasAll(['preco', 'mensal', 'desconto'])
+        && request.resource.data.keys().hasOnly([
+          'preco', 'mensal', 'desconto', 'ate', 'nome', 'ativa', 'parcelas', 'pix',
+          'landPreco', 'landMensal', 'landDesconto', 'landAte', 'landNome', 'landAtiva', 'landParcelas', 'landPix',
+          'cinePreco', 'cineMensal', 'cineDesconto', 'cineAte', 'cineNome', 'cineAtiva', 'cineParcelas', 'cinePix'])
+        && ofertaOk(request.resource.data, 'preco', 'mensal', 'desconto', 'parcelas', 'pix')
+        && ofertaOk(request.resource.data, 'landPreco', 'landMensal', 'landDesconto', 'landParcelas', 'landPix')
+        && ofertaOk(request.resource.data, 'cinePreco', 'cineMensal', 'cineDesconto', 'cineParcelas', 'cinePix');
     }
     // Todo o resto fica fechado.
     match /{document=**} {

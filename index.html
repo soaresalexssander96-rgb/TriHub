@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#07090d">
 <title>TriHub | Criação de sites, delivery próprio e loja online</title>
 <link rel="canonical" href="https://www.trihub-gpr.com.br/">
-<meta name="description" content="Criamos sites cinematográficos, delivery próprio, lojas online e páginas de vendas, com suporte todo mês. Atendimento online para todo o Brasil.">
+<meta name="description" content="Criamos delivery próprio, lojas online, landing pages e sites cinematográficos, com suporte todo mês. Atendimento online para todo o Brasil.">
 <meta property="og:title" content="TriHub | Criação de sites, delivery próprio e loja online">
 <meta property="og:url" content="https://www.trihub-gpr.com.br/">
 <meta property="og:site_name" content="TriHub">
@@ -19,10 +19,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TriHub: seu negócio vendendo pela internet">
-<meta property="og:description" content="Criamos sites cinematográficos, delivery próprio, lojas online e páginas de vendas, com suporte todo mês. Atendimento online para todo o Brasil.">
+<meta property="og:description" content="Criamos delivery próprio, lojas online, landing pages e sites cinematográficos, com suporte todo mês. Atendimento online para todo o Brasil.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TriHub", "url": "https://www.trihub-gpr.com.br/", "logo": "https://www.trihub-gpr.com.br/apple-touch-icon.png", "image": "https://www.trihub-gpr.com.br/img/compartilhar.jpg", "description": "Criamos sites cinematográficos, delivery próprio, lojas online e páginas de vendas, com suporte todo mês. Atendimento online para todo o Brasil.", "areaServed": "BR", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-45-99805-9555", "contactType": "sales", "availableLanguage": "Portuguese"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TriHub", "url": "https://www.trihub-gpr.com.br/", "logo": "https://www.trihub-gpr.com.br/apple-touch-icon.png", "image": "https://www.trihub-gpr.com.br/img/compartilhar.jpg", "description": "Criamos delivery próprio, lojas online, landing pages e sites cinematográficos, com suporte todo mês. Atendimento online para todo o Brasil.", "areaServed": "BR", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-45-99805-9555", "contactType": "sales", "availableLanguage": "Portuguese"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -205,34 +205,26 @@
   @keyframes marq{to{transform:translateX(-50%)}}
 
   /* preços */
-  .js-promo[hidden]{display:none!important}
+  .js-promo[hidden],.pr[hidden]{display:none!important}
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
-  .precos{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
-  .ops{display:grid;gap:12px;border:0;min-width:0}
-  .op{position:relative;display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .3s,background .3s}
-  .op input{position:absolute;opacity:0;width:1px;height:1px}
-  .op .rd{flex:none;width:26px;height:26px;margin-top:3px;border-radius:50%;border:2px solid #3a4658;transition:border .25s}
-  .op h3{font:700 clamp(21px,2.2vw,27px)/1.15 var(--display);letter-spacing:-.025em}
-  .op p{color:#a3acbc;font-size:16px;margin-top:7px;max-width:46ch}
-  .op:has(input:checked){border-color:var(--accent);background:linear-gradient(135deg,#ff8a3d1c,transparent 65%),var(--card)}
-  .op input:checked+.rd{border:8px solid var(--accent)}
-  .op:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
-  @media (hover:hover){.op:not(:has(input:checked)):hover{border-color:#ff8a3d55}}
-  .oferta{padding:36px;border-radius:26px;background:linear-gradient(150deg,#ffa35f,var(--accent) 60%,#f47a2a);color:#1a0d02;display:flex;flex-direction:column;justify-content:center}
-  .promo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600;font-size:15px;margin-bottom:22px}
-  .promo b{background:#1a0d02;color:#ffb36b;border-radius:999px;padding:6px 14px;font:700 16px var(--display)}
-  .de{font-size:19px;font-weight:500}
-  .de s{text-decoration-thickness:2px}
-  .por{font:700 clamp(52px,6.6vw,86px)/1 var(--display);letter-spacing:-.055em;white-space:nowrap;margin:2px 0 6px}
-  .por small{font-size:.42em;letter-spacing:-.02em;margin-right:.18em;vertical-align:.75em}
-  .formas{display:grid;justify-items:start;gap:10px;font-size:18px;line-height:1.3;margin:6px 0 14px}.formas span{display:flex;align-items:center;gap:10px}.formas b{font-weight:600}@media(max-width:480px){.formas{font-size:16.5px}}.formas svg{flex:none;width:24px;height:24px}#pix{background:#0a6b47;color:#fff;border-radius:12px;padding:10px 14px}.formas:not(:has(span:not([hidden]))){display:none}.formas span[hidden]{display:none}
-  .oferta .uma{font-size:17px;font-weight:500}
-  .mens{margin:24px 0;padding-top:20px;border-top:2px solid #1a0d0233}
-  .mens b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.035em}
-  .mens b span{font-size:.62em;letter-spacing:-.01em}
-  .mens p{font-size:15.5px;margin-top:6px}
-  .oferta .btn{background:#1a0d02;color:#fff;justify-content:center;text-align:center;min-height:54px}
-  .oferta .btn:focus-visible{outline:3px solid #1a0d02;outline-offset:3px}
+  .precos{display:grid;grid-template-columns:1fr 1fr 1.16fr;gap:20px;align-items:stretch}
+  .pd{display:flex;flex-direction:column;padding:30px 28px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+  .pd h3{font:700 clamp(25px,2.3vw,31px)/1.1 var(--display);letter-spacing:-.03em}
+  .pd .lema{margin-top:8px;color:#b4bccb;font-size:17px;line-height:1.45}
+  .pd ul{list-style:none;padding:0;display:grid;gap:10px;margin:22px 0 26px;font-size:16px;line-height:1.4}
+  .pd li{position:relative;padding-left:28px}.pd li::before{content:"";position:absolute;left:3px;top:.28em;width:12px;height:6px;border:solid var(--accent);border-width:0 0 2.5px 2.5px;rotate:-45deg}
+  .vl{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+  .promo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:600;font-size:15px;margin-bottom:12px}
+  .promo b{background:var(--accent);color:#1a0d02;border-radius:999px;padding:4px 12px}
+  .de,.uma{font-size:16px;color:#b4bccb}
+  .por{font:700 clamp(40px,4vw,54px)/1.05 var(--display);letter-spacing:-.05em;white-space:nowrap;margin:2px 0 4px}
+  .por small{font-size:.45em;letter-spacing:-.02em;margin-right:.2em;vertical-align:.7em}
+  .formas{display:grid;justify-items:start;gap:8px;margin-top:14px;font-size:16px;line-height:1.3}.formas span{display:flex;align-items:center;gap:9px}.formas b{font-weight:600}.formas svg{flex:none;width:21px;height:21px}.formas .px{background:#0a6b47;color:#fff;border-radius:10px;padding:8px 11px}.formas [hidden]{display:none}
+  .mens{margin:18px 0 22px;font:700 21px/1.2 var(--display);letter-spacing:-.02em}.mens small{display:block;margin-top:5px;font:400 15px/1.45 var(--sans,Inter,sans-serif);letter-spacing:0;color:#b4bccb}
+  .pd .btn{width:100%;justify-content:center;text-align:center;min-height:54px}
+  .pd.top{border:0;background:linear-gradient(155deg,#ffa35f,var(--accent) 60%,#f47a2a);color:#1a0d02;padding:38px 34px}
+  .pd.top .lema,.pd.top .de,.pd.top .uma,.pd.top .mens small{color:#1a0d02;font-weight:500}.pd.top li{font-weight:500}.pd.top li::before{border-color:#1a0d02}.pd.top .vl{border-color:#1a0d0240}.pd.top .promo b{background:#1a0d02;color:#ffb36b}.pd.top h3{font-size:clamp(29px,2.9vw,39px)}
+  .pd.top .btn{background:#1a0d02;color:#fff}.pd.top .btn:focus-visible{outline:3px solid #1a0d02;outline-offset:3px}
   #hero .cx-txt small a{color:inherit;text-decoration:none;font-size:14px;line-height:1.35;padding:10px 14px;border:1px solid #ff8a3d77;border-radius:12px;background:#ff8a3d1a}
   #hero .cx-txt small a s{opacity:.75;font-weight:500}
   #hero .cx-txt small a strong{color:var(--ink);font-size:16px}
@@ -360,8 +352,7 @@
     .menu-btn{display:flex}
     .nav{gap:10px}
     .nav-links,.chip{display:none}
-    .precos{grid-template-columns:1fr}
-    .oferta{padding:28px 24px}
+    .precos{grid-template-columns:1fr}.pd,.pd.top{padding:28px 24px}
     .projects,.eco,.foot{grid-template-columns:1fr}
     .ecoR{position:static}
     #precos,#proposito,#economia{scroll-margin-top:42px}
@@ -545,9 +536,9 @@
 
     <div class="cx-copy">
       <div class="cx-txt" data-a="-1" data-b=".11">
-        <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Seu site <span class="js-promo">de <s class="js-cheio">R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
+        <small class="up" style="animation-delay:.1s"><a href="#precos"><span>Delivery ou loja <span class="js-promo">de <s class="js-cheio">R$ 1.297,00</s> </span>por <strong class="js-valor">R$ 778,20</strong></span></a></small>
         <h1 id="heroTitle">Seu negócio vendendo mais, com <span class="hl">suporte mensal</span></h1>
-        <p class="up" style="animation-delay:1s">Site Cinematográfico, Delivery Próprio, Loja Online ou Página de Vendas. Você escolhe, a gente cria e cuida.</p>
+        <p class="up" style="animation-delay:1s">Delivery e Loja, Landing Page ou Site Cinematográfico. Você escolhe, a gente cria e cuida.</p>
         <div class="cx-ctas up" style="animation-delay:1.15s"><a href="#economia">Comparar meus custos</a><a href="#precos">Ver preços</a></div>
       </div>
       <div class="cx-txt" data-a=".12" data-b=".31"><small>01 / Disk bebidas e delivery</small><h2>Cerveja, gelo e carvão <em>no seu cardápio</em>.</h2><p>O cliente monta o pedido do churrasco sem aplicativo no meio e sem taxa por venda.</p></div>
@@ -738,23 +729,20 @@ read();p=target;draw();loop();
   <!-- PREÇOS -->
   <section class="sec" id="precos">
     <div class="wrap">
-      <div class="head reveal"><h2 class="title">Escolha o seu. <span class="out">O preço é um só.</span></h2></div>
+      <div class="head reveal"><h2 class="title">Três caminhos. <span class="out">Escolha o seu.</span></h2></div>
       <div class="precos reveal">
-        <div class="ops" role="radiogroup" aria-label="O que você quer criar">
-          <label class="op"><input type="radio" name="prod" value="Site Cinematográfico" checked><span class="rd" aria-hidden="true"></span><span><h3>Site Cinematográfico</h3><p>A história da sua marca acontece enquanto a pessoa rola a tela. Para quem quer impressionar já na chegada.</p></span></label>
-          <label class="op"><input type="radio" name="prod" value="Delivery Próprio"><span class="rd" aria-hidden="true"></span><span><h3>Delivery Próprio</h3><p>Cardápio com carrinho e pedido pronto no seu WhatsApp. Sem taxa por venda.</p></span></label>
-          <label class="op"><input type="radio" name="prod" value="Loja Online"><span class="rd" aria-hidden="true"></span><span><h3>Loja Online</h3><p>Seus produtos com foto, preço e compra a qualquer hora, com PIX e parcelamento.</p></span></label>
-          <label class="op"><input type="radio" name="prod" value="Página de Vendas"><span class="rd" aria-hidden="true"></span><span><h3>Página de Vendas</h3><p>Uma página direta ao ponto para vender um produto ou serviço. Boa para usar em anúncios e no link do Instagram.</p></span></label>
-        </div>
-        <div class="oferta">
-          <div class="promo js-promo"><b id="promoSelo">40% de desconto</b><span id="promoAte">Só até 31 de janeiro</span></div>
-          <div class="de js-promo">De <s class="js-cheio">R$ 1.297,00</s> por</div>
-          <div class="por" id="por"><small>R$</small>778,20</div>
-          <div class="formas"><span id="parc" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span id="pix" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div>
-          <div class="uma">Implantação do seu site, uma vez só</div>
-          <div class="mens"><b><span id="mens" style="font-size:1em">+ R$ 99,90</span> <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
-          <a class="btn" id="quero" href="#contato">Quero o meu</a>
-        </div>
+        <article class="pd" data-pd="loja"><h3>Delivery e Loja</h3><p class="lema">Venda direto, sem comissão.</p>
+          <ul><li>Cardápio ou vitrine com carrinho</li><li>Pedido pronto no seu WhatsApp</li><li>Painel para você mudar produtos e preços</li><li>Sem taxa por venda</li></ul>
+          <div class="vl"><div class="promo pr" hidden><b></b><span></span></div><div class="de pr" hidden>De <s></s> por</div><div class="por"></div><div class="uma">Implantação, uma vez só</div><div class="formas"><span class="pc" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span class="px" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div>
+          <div class="mens"></div><a class="btn btn-primary" href="#contato">Quero vender direto</a></div></article>
+        <article class="pd" data-pd="land"><h3>Landing Page</h3><p class="lema">Transforme anúncio em contato.</p>
+          <ul><li>Uma página para uma oferta</li><li>Texto escrito para vender</li><li>Feita para anúncio e link do Instagram</li><li>Botão direto para o seu WhatsApp</li></ul>
+          <div class="vl"><div class="promo pr" hidden><b></b><span></span></div><div class="de pr" hidden>De <s></s> por</div><div class="por"></div><div class="uma">Implantação, uma vez só</div><div class="formas"><span class="pc" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span class="px" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div>
+          <div class="mens"></div><a class="btn btn-primary" href="#contato">Quero minha página</a></div></article>
+        <article class="pd top" data-pd="cine"><h3>Site Cinematográfico</h3><p class="lema">A história da sua marca contada como filme, enquanto a pessoa rola a tela.</p>
+          <ul><li>Roteiro criado a partir da sua história</li><li>Cenas feitas só para a sua marca</li><li>Visual exclusivo, do começo ao fim</li><li>Pode ter delivery ou loja dentro</li></ul>
+          <div class="vl"><div class="promo pr" hidden><b></b><span></span></div><div class="de">A partir de <span class="pr" hidden><s></s> por</span></div><div class="por"></div><div class="uma">Implantação, uma vez só. O valor fecha depois da nossa conversa.</div><div class="formas"><span class="pc" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span class="px" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div>
+          <div class="mens"></div><a class="btn" href="#contato">Quero um projeto exclusivo</a></div></article>
       </div>
     </div>
   </section>
@@ -780,13 +768,13 @@ read();p=target;draw();loop();
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>ricardogarage.vercel.app</span></div>
           <div class="preview"><div class="fallback cov-d"><h4>Ricardo Garage</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
-          <div class="pbody"><span class="tag">Carros e motos</span><h3>Ricardo Garage</h3><p>Estoque com fotos, link próprio para cada veículo e painel para o dono publicar e destacar ofertas.</p></div>
+          <div class="pbody"><span class="tag">Loja e catálogo</span><h3>Ricardo Garage</h3><p>Estoque com fotos, link próprio para cada veículo e painel para o dono publicar e destacar ofertas.</p></div>
         </button>
         <button class="proj reveal" style="--d:.36s" data-url="https://brazollasgrill-delivery.vercel.app/" data-shot="brazollas" data-title="Brazollas Grill">
           <span class="shine"></span>
           <div class="pv-bar"><i></i><i></i><i></i><span>brazollasgrill-delivery.vercel.app</span></div>
           <div class="preview"><div class="fallback cov-d"><h4>Brazollas Grill</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
-          <div class="pbody"><span class="tag">Hamburgueria</span><h3>Brazollas Grill</h3><p>O hambúrguer se monta na brasa conforme a tela rola. Cardápio, combos e pedido pelo WhatsApp.</p></div>
+          <div class="pbody"><span class="tag">Site Cinematográfico com delivery</span><h3>Brazollas Grill</h3><p>O hambúrguer se monta na brasa conforme a tela rola. Cardápio, combos e pedido pelo WhatsApp.</p></div>
         </button>
       </div>
     </div>
@@ -846,7 +834,7 @@ read();p=target;draw();loop();
   <div class="wrap">
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Sites, delivery próprio e lojas online, com suporte todo mês.</p></div>
-      <div><h5>O que criamos</h5><ul><li><a href="#precos">Site Cinematográfico</a></li><li><a href="#precos">Delivery Próprio</a></li><li><a href="#precos">Loja Online</a></li><li><a href="#precos">Página de Vendas</a></li></ul></div>
+      <div><h5>O que criamos</h5><ul><li><a href="#precos">Delivery e Loja</a></li><li><a href="#precos">Landing Page</a></li><li><a href="#precos">Site Cinematográfico</a></li></ul></div>
       <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Comparar custos</a></li><li><a href="#projetos">Nossos clientes</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · atendimento online para todo o Brasil</div>
@@ -867,7 +855,11 @@ read();p=target;draw();loop();
   const BRAND = 'TriHub';
   const WHATSAPP = '5545998059555';
   // >>> PREÇOS: o dono edita em admin.html. Estes valores só valem se o banco não responder.
-  const OFERTA = {preco:1297, desconto:40, mensal:99.90, ate:'2027-01-31', nome:'', ativa:true, parcelas:1, pix:0};
+  const OFERTA = {
+    loja:{preco:1297, mensal:99.90, ativa:true, desconto:40, ate:'2027-01-31', nome:'', parcelas:3, pix:5},
+    land:{preco:897, mensal:99.90, ativa:false, desconto:0, ate:'', nome:'', parcelas:3, pix:5},
+    cine:{preco:3997, mensal:199.90, ativa:false, desconto:0, ate:'', nome:'', parcelas:1, pix:0}
+  };
   const MSG = 'Olá! Vi o site e quero saber mais.';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -965,27 +957,28 @@ read();p=target;draw();loop();
   $$('.reveal').forEach(el => io.observe(el));
 
   // preços: usa o que foi salvo na área do dono (admin.html); sem resposta, vale OFERTA
-  const oferta = o => {
-    const fim = o.ate && new Date(o.ate + 'T23:59:59-03:00'), vale = o.ativa && o.desconto > 0 && (!fim || new Date() <= fim);
-    const total = Math.round(o.preco * (vale ? 100 - o.desconto : 100)) / 100;
-    const num = v => v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
-    $('#por').innerHTML = '<small>R$</small>' + num(total);
-    $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(total));
-    $$('.js-cheio').forEach(e => e.textContent = 'R$ ' + num(o.preco));
-    const mostra = (id, t) => { $(id + ' b').textContent = t; $(id).hidden = !t; };
-    mostra('#parc', o.parcelas > 1 ? `${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '');
-    mostra('#pix', o.pix > 0 ? `R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}%\u00a0a\u00a0menos)` : '');
-    $('#mens').textContent = '+ R$ ' + num(o.mensal);
-    $$('.js-promo').forEach(e => e.hidden = !vale);
-    $('#promoSelo').textContent = o.desconto.toLocaleString('pt-BR') + '% de desconto';
-    $('#promoAte').textContent = [o.nome, fim ? 'Só até ' + fim.toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'}) : 'Por tempo limitado'].filter(Boolean).join('. ');
-    const troca = () => {
-      const n = $('.op input:checked').value, a = $('#quero');
-      a.textContent = 'Quero ' + (/^(Página|Loja)/.test(n) ? 'minha ' : 'meu ') + n;
-      if (WHATSAPP) { a.href = waUrl(`Olá! Vi no site da TriHub e quero criar: ${n} (R$ ${num(total)} + R$ ${num(o.mensal)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
-    };
-    $$('.op input').forEach(i => i.onchange = troca); troca();
-    TRI = {mensal:o.mensal, total}; comparar();
+  const TITULO = {loja:'Delivery e Loja', land:'Landing Page', cine:'Site Cinematográfico'};
+  const oferta = O => {
+    const num = v => v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}), curto = v => v % 1 ? num(v) : v.toLocaleString('pt-BR');
+    const mostra = (e, t) => { e.querySelector('b').textContent = t; e.hidden = !t; };
+    $$('.pd').forEach(c => {
+      const k = c.dataset.pd, o = O[k], a = c.querySelector('.btn'), q = x => c.querySelector(x);
+      const fim = o.ate && new Date(o.ate + 'T23:59:59-03:00'), vale = o.ativa && o.desconto > 0 && (!fim || new Date() <= fim), total = Math.round(o.preco * (vale ? 100 - o.desconto : 100)) / 100;
+      PRODS[k] = {nome:TITULO[k], total, mensal:o.mensal, cheio:o.preco, vale};
+      c.querySelectorAll('.pr').forEach(e => e.hidden = !vale);
+      q('.promo b').textContent = o.desconto.toLocaleString('pt-BR') + '% de desconto';
+      q('.promo span').textContent = [o.nome, fim ? 'Só até ' + fim.toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'}) : 'Por tempo limitado'].filter(Boolean).join('. ');
+      q('.de s').textContent = 'R$ ' + num(o.preco);
+      q('.por').innerHTML = '<small>R$</small>' + curto(total);
+      q('.mens').innerHTML = `+ R$ ${num(o.mensal)} por mês<small>Manutenção: ajustes no site e suporte pelo WhatsApp.</small>`;
+      mostra(q('.pc'), o.parcelas > 1 ? `${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '');
+      mostra(q('.px'), o.pix > 0 ? `R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}%\u00a0a\u00a0menos)` : '');
+      if (WHATSAPP) { a.href = waUrl(k === 'cine' ? 'Olá! Vi no site da TriHub e quero um Site Cinematográfico. Quero contar a história da minha marca.' : `Olá! Vi no site da TriHub e quero: ${TITULO[k]} (R$ ${num(total)} de implantação + R$ ${num(o.mensal)} por mês).`); a.target = '_blank'; a.rel = 'noopener'; }
+    });
+    $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(PRODS.loja.total));
+    $$('.js-cheio').forEach(e => e.textContent = 'R$ ' + num(PRODS.loja.cheio));
+    $$('.js-promo').forEach(e => e.hidden = !PRODS.loja.vale);
+    comparar();
   };
 
   // comparador: taxas públicas das plataformas. Ao mudar um preço, troque aqui e a data em CONSULTA.
@@ -995,15 +988,16 @@ read();p=target;draw();loop();
   const MODOS = {
     comida:{plat:'Onde você vende hoje?', ped:['Quantos pedidos saem por mês?', [['Até 100',50],['100 a 200',150],['200 a 500',350],['Acima de 500',500]]], tic:['Qual é o valor médio de cada pedido?', [30,50,70,100]], se:'se os pedidos vierem pelo seu site', un:['pedido','pedidos','feitos']},
     reserva:{plat:'Por onde chegam as reservas?', ped:['Quantas reservas por mês?', [['Até 15',10],['15 a 40',30],['40 a 80',60],['Acima de 80',80]]], tic:['Quanto custa a estadia, em média?', [300,600,1000,1500]], se:'se as reservas vierem direto com você', un:['reserva','reservas','feitas']},
-    equipe:{plat:'O que você usa na agenda hoje?', ped:['Quantos profissionais atendem?', [['Só eu',1],['2',2],['3 a 5',4],['6 ou mais',6]]], se:'se a agenda passar para o seu site'},
+    equipe:{plat:'O que você usa na agenda hoje?', ped:['Quantos profissionais atendem?', [['Só eu',1],['2',2],['3 a 5',4],['6 ou mais',6]]], se:'se os clientes marcarem direto com você'},
     gasto:{plat:'Onde você anuncia hoje?', ped:['Quanto você paga por mês nisso?', [['Até R$ 300',200],['R$ 300 a 800',500],['R$ 800 a 2 mil',1200],['Acima de R$ 2 mil',2000]]], se:'se o seu site assumir esse lugar'}
   };
   MODOS.loja = {...MODOS.comida, tic:['Qual é o valor médio de cada pedido?', [60,90,150,250]]};
+  // d = produto usado na conta (sem d, vale Delivery e Loja)
   const NICHOS = {
     'Hamburgueria':{t:'comida', p:COMIDA}, 'Pizzaria':{t:'comida', p:COMIDA}, 'Restaurante e marmita':{t:'comida', p:COMIDA}, 'Açaí e doces':{t:'comida', p:COMIDA}, 'Bebidas e conveniência':{t:'comida', p:COMIDA},
-    'Pousada e hotel':{t:'reserva', p:['booking','airbnb','nada']}, 'Clínica e dentista':{t:'equipe', p:['doc','nada']}, 'Barbearia e salão':{t:'equipe', p:['booksy','appb','nada']},
+    'Pousada e hotel':{t:'reserva', d:'land', p:['booking','airbnb','nada']}, 'Clínica e dentista':{t:'equipe', d:'land', p:['doc','nada']}, 'Barbearia e salão':{t:'equipe', d:'land', p:['booksy','appb','nada']},
     'Perfumes e beleza':{t:'loja', p:LOJA, ml:.13}, 'Roupas e calçados':{t:'loja', p:LOJA, ml:.14},
-    'Carros e motos':{t:'gasto', p:['carros','nada']}, 'Imobiliária':{t:'gasto', p:['imoveis','nada']}, 'Outro ramo':{t:'gasto', p:['outro','nada']}
+    'Carros e motos':{t:'gasto', p:['carros','nada']}, 'Imobiliária':{t:'gasto', p:['imoveis','nada']}, 'Outro ramo':{t:'gasto', d:'land', p:['outro','nada']}
   };
   // c = comissão do mês; m = mensalidade; e = parte da comissão que paga a entrega; v = vitrine que traz cliente novo
   const PLATS = {
@@ -1025,7 +1019,7 @@ read();p=target;draw();loop();
     outro:{n:'Aplicativo, portal ou anúncio', s:'o que você usa', c:() => 0, m:x => x.ped},
     nada:{n:'Só WhatsApp e Instagram'}
   };
-  let TRI = {mensal:OFERTA.mensal, total:0};
+  let PRODS = {};   // preços dos três produtos, preenchidos por oferta()
   const ecoF = $('#eco'), ecoR = $('#ecoR'), R$ = v => brl(v, 2);
   const grupo = k => ecoF.querySelector(`[data-k=${k}]`), escolha = k => grupo(k).querySelector('input:checked')?.value;
   const opcoes = (k, l) => { grupo(k).querySelector('.cs').innerHTML = l.map(([v, t]) => `<label class="cp"><input type="radio" name="eco-${k}" value="${v}"><span>${t}</span></label>`).join(''); };
@@ -1038,10 +1032,10 @@ read();p=target;draw();loop();
     ecoR.classList.remove('ok');
     const falta = (t, p) => { ecoR.innerHTML = `<h3>${t}</h3><p>${p}</p>`; };
     if (!nicho) return falta('Sua conta aparece aqui', 'Comece escolhendo o seu tipo de negócio.');
-    const M = MODOS[NICHOS[nicho].t];
+    const M = MODOS[NICHOS[nicho].t], TRI = PRODS[NICHOS[nicho].d || 'loja'];
     if (!pl) return falta(nicho, 'Agora responda a segunda pergunta.');
     if (pl === 'nada') {
-      falta('Hoje você não paga plataforma', `Então seu custo é outro: o tempo respondendo mensagem e a venda que escapa. O site custa ${R$(TRI.total)} de implantação, uma vez só, e ${R$(TRI.mensal)} por mês, sem comissão.`);
+      falta('Hoje você não paga plataforma', `Então seu custo é outro: o tempo respondendo mensagem e a venda que escapa. Com ${TRI.nome}, você paga ${R$(TRI.total)} de implantação, uma vez só, e ${R$(TRI.mensal)} por mês, sem comissão.`);
       return botao('Falar com a TriHub', `Olá! Vim pelo site da TriHub. Meu negócio é ${nicho} e vendo só por WhatsApp e Instagram. Quero um site próprio.`);
     }
     if (!ped) return falta(PLATS[pl].n, 'Falta só mais uma resposta' + (M.tic ? ' ou duas.' : '.'));
@@ -1051,7 +1045,7 @@ read();p=target;draw();loop();
     const com_ = P.pl ? 'com os portais' : pl === 'outro' ? 'com o que você usa' : 'com ' + P.s;
     const linhas = `<h3>Seu custo por mês</h3>
       <div class="ln"><div><span>Hoje, ${com_}</span><b>${R$(hoje)}</b></div><i style="--w:${hoje / top * 100}%"></i></div>
-      <div class="ln tri"><div><span>Com a TriHub${ent ? ' + entrega' : ''}</span><b>${R$(tri)}</b></div><i style="--w:${tri / top * 100}%"></i><em>+ ${R$(TRI.total)} de implantação, uma vez só</em></div>`;
+      <div class="ln tri"><div><span>Com a TriHub${ent ? ' + entrega' : ''}</span><b>${R$(tri)}</b></div><i style="--w:${tri / top * 100}%"></i><em>+ ${R$(TRI.total)} de implantação, uma vez só. Produto: ${TRI.nome}</em></div>`;
     const tabela = `<div class="tab"><h4>TriHub no primeiro ano</h4><dl>
       <div><dt>Implantação, uma vez só</dt><dd>${R$(TRI.total)}</dd></div>
       <div><dt>12 mensalidades de ${R$(TRI.mensal)}</dt><dd>${R$(TRI.mensal * 12)}</dd></div>
@@ -1070,7 +1064,7 @@ read();p=target;draw();loop();
     else if (P.v) { const q = M.un && Math.ceil(TRI.mensal / ((com - ent) / ped)); fim += `<p>Não precisa sair ${P.f ? 'da' : 'do'} ${P.s}: ${P.f ? 'ela' : 'ele'} traz cliente novo.${q ? ` A mensalidade do site se paga com ${forte(`${q} ${M.un[q > 1 ? 1 : 0]} por mês`)} ${q > 1 ? M.un[2] : M.un[2].slice(0, -1)} direto com você.` : ''}</p>`; }
     ecoR.innerHTML = linhas + fim;
     const resp = M.ped[1].find(q => q[1] === ped)[0];
-    botao(eco < 20 ? 'Quero um site meu' : 'Quero pagar menos', `Olá! Fiz a conta no site da TriHub.\n• Negócio: ${nicho}\n• Hoje uso: ${P.n}\n• ${M.ped[0]} ${resp}${M.tic ? `\n• ${M.tic[0]} R$ ${tic}` : ''}\n• Custo hoje: ${R$(hoje)} por mês\n• TriHub: ${R$(TRI.total)} de implantação + ${R$(TRI.mensal)} por mês\nQuero entender como funciona.`);
+    botao(eco < 20 ? 'Quero um site meu' : 'Quero pagar menos', `Olá! Fiz a conta no site da TriHub.\n• Negócio: ${nicho}\n• Hoje uso: ${P.n}\n• ${M.ped[0]} ${resp}${M.tic ? `\n• ${M.tic[0]} R$ ${tic}` : ''}\n• Custo hoje: ${R$(hoje)} por mês\n• TriHub, ${TRI.nome}: ${R$(TRI.total)} de implantação + ${R$(TRI.mensal)} por mês\nQuero entender como funciona.`);
     const base = M === MODOS.gasto ? `Usei ${brl(ped)} por mês, dentro da faixa que você marcou.` : M === MODOS.equipe ? `Usei ${ped} ${ped > 1 ? 'profissionais' : 'profissional'}.` : `Usei ${ped} ${M.un[1]} de ${brl(tic)} por mês.`;
     ecoR.insertAdjacentHTML('beforeend', `<details><summary>Como fiz essa conta</summary><p style="font-size:14px;margin-top:6px">${base} ${P.o || ''} ${M.un ? 'A taxa do pagamento online ficou fora dos dois lados, porque a maquininha também cobra. ' : ''}${M === MODOS.gasto ? '' : `São valores públicos consultados em ${CONSULTA}. O seu contrato pode ser diferente, e cada marca pertence à sua empresa.`}</p></details>`);
   }
@@ -1095,9 +1089,14 @@ read();p=target;draw();loop();
   fetch('https://firestore.googleapis.com/v1/projects/trihub-7fae8/databases/(default)/documents/site/oferta?key=AIzaSyCEsWhNYoUrrkneSRefAVlv0-NOwHViNEM', {cache:'no-store'})
     .then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return;
-      const f = j.fields || {}, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue);
-      const o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue, parcelas:n('parcelas') || 1, pix:n('pix') || 0};
-      if (o.preco > 0 && o.mensal >= 0 && o.desconto >= 0 && o.desconto < 100) oferta(o);
+      // campos do Delivery e Loja sem prefixo; os outros com land e cine (landPreco, cinePreco...)
+      const f = j.fields || {}, O = {};
+      for (const k in OFERTA) {
+        const c = x => f[k === 'loja' ? x : k + x[0].toUpperCase() + x.slice(1)], n = (x, d) => { const v = Number(c(x)?.doubleValue ?? c(x)?.integerValue); return v >= 0 ? v : d; }, D = OFERTA[k];
+        const o = {preco:n('preco', D.preco), mensal:n('mensal', D.mensal), desconto:n('desconto', D.desconto), parcelas:n('parcelas', D.parcelas) || 1, pix:n('pix', D.pix), ate:c('ate')?.stringValue ?? D.ate, nome:c('nome')?.stringValue ?? D.nome, ativa:c('ativa')?.booleanValue ?? D.ativa};
+        O[k] = o.preco > 0 && o.desconto < 100 ? o : D;
+      }
+      oferta(O);
     }).catch(() => {});
 
   // linha do tempo que acende ao rolar
