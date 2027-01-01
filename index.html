@@ -272,35 +272,9 @@
   .ganho b{display:block;font:700 clamp(38px,4.6vw,56px)/1 var(--display);letter-spacing:-.045em;color:var(--accent-2);white-space:nowrap}
   .ganho span{display:block;margin-top:6px;font-weight:600;font-size:17px}
   .ecoR .btn{width:100%;justify-content:center;text-align:center;margin-top:22px}
-  .ecoR .lk{display:inline-block;margin-top:16px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-size:15.5px}
   .ecoR details{margin-top:18px;color:#97a1b2;font-size:14px;line-height:1.55}
   .ecoR summary{cursor:pointer;min-height:32px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
   .ecoR details a{text-decoration:underline;text-underline-offset:3px}
-
-  /* onde perde venda */
-  .dores{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
-  .dor-l{display:grid;gap:12px;list-style:none}
-  .dor{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:border-color .3s,background .3s}
-  .dor.on{border-color:#ff8a3d88;background:linear-gradient(135deg,#ff8a3d14,transparent 60%),var(--card)}
-  .dor>button{width:100%;min-height:64px;display:flex;align-items:center;gap:16px;padding:18px 20px;border:0;background:none;color:var(--text);font:600 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.015em;text-align:left;cursor:pointer}
-  .dor>button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:18px}
-  @media (hover:hover){.dor:not(.on):hover{border-color:#ff8a3d55}}
-  .ck{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #3a4658;display:grid;place-items:center;transition:background .25s,border-color .25s}
-  .ck svg{width:16px;height:16px;fill:none;stroke:#1a0d02;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s var(--ease)}
-  .dor.on .ck{background:var(--accent);border-color:var(--accent)}
-  .dor.on .ck svg{stroke-dashoffset:0}
-  .dor-m{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
-  .dor.on .dor-m{grid-template-rows:1fr;visibility:visible}
-  .dor-m>div{overflow:hidden}
-  .dor-t{padding:0 20px 22px 64px;display:grid;gap:14px;font-size:16px}
-  .dor-t p{color:#b4bccb;max-width:58ch}
-  .dor-t .sol{color:var(--text);padding-left:16px;border-left:3px solid var(--accent-2)}
-  .dor-fim{position:sticky;top:110px;padding:30px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 80% 0,#ff8a3d26,transparent 60%),#0c1018}
-  .dor-n{font:700 84px/.9 var(--display);letter-spacing:-.05em;color:var(--accent);margin-bottom:14px}
-  .dor-fim:not(.tem) .dor-n{display:none}
-  .dor-fim h3{font:700 23px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 8px}
-  .dor-fim p{color:var(--muted);font-size:15.5px;margin-bottom:22px}
-  .dor-fim .btn{width:100%;justify-content:center;text-align:center}
 
   /* projetos */
   .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
@@ -380,9 +354,9 @@
     .nav-links,.chip{display:none}
     .precos{grid-template-columns:1fr}
     .oferta{padding:28px 24px}
-    .projects,.dores,.eco,.foot{grid-template-columns:1fr}
-    .dor-fim,.ecoR{position:static}
-    #diagnostico,#precos,#proposito,#economia{scroll-margin-top:42px}
+    .projects,.eco,.foot{grid-template-columns:1fr}
+    .ecoR{position:static}
+    #precos,#proposito,#economia{scroll-margin-top:42px}
     section.sec{padding:62px 0}
     .hero{min-height:auto;padding:130px 0 70px}
   }
@@ -394,7 +368,6 @@
     .products{margin-top:40px}
     .phone{width:240px}
     .float{display:none}
-    .dor>button{padding:16px;gap:13px}.dor-t{padding:0 16px 20px}.dor-fim{padding:24px}
     .tl{grid-template-columns:40px 1fr;gap:12px}
     .tl .num{width:40px;height:40px}
     .timeline::before,.timeline .fill{left:19px}
@@ -436,11 +409,10 @@
   <div class="nav">
     <a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a>
     <nav class="nav-links">
-      <a href="#proposito">Propósito</a>
+      <a href="#economia">Comparar custos</a>
       <a href="#precos">Preços</a>
       <a href="#projetos">Clientes</a>
-      <a href="#economia">Comparar custos</a>
-      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#proposito">Propósito</a>
       <a href="#como">Como funciona</a>
     </nav>
     <a class="btn btn-primary magnet nav-cta js-whats" href="#contato">Fale com a gente</a>
@@ -448,11 +420,10 @@
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="#proposito">Propósito</a>
+  <a href="#economia">Comparar custos</a>
   <a href="#precos">Preços</a>
   <a href="#projetos">Clientes</a>
-  <a href="#economia">Comparar custos</a>
-  <a href="#diagnostico">Diagnóstico</a>
+  <a href="#proposito">Propósito</a>
   <a href="#como">Como funciona</a>
   <a href="#contato" class="btn btn-primary js-whats">Fale com a gente</a>
 </nav>
@@ -738,36 +709,18 @@ read();p=target;draw();loop();
   </div></div></div>
 
 
-  <!-- PROPÓSITO -->
-  <section class="sec why" id="proposito">
+  <!-- COMPARADOR DE CUSTOS -->
+  <section class="sec" id="economia">
     <div class="wrap">
-      <div class="head reveal"><div class="kicker">Por que TriHub</div><h2 class="title">Três pilares. <span class="out">Um só lugar.</span></h2></div>
-      <div class="why-grid">
-        <div class="reveal">
-          <svg class="tri-svg" id="triSvg" viewBox="0 0 520 490" role="img" aria-label="Gestão, processos e resultados conectados ao centro, a TriHub">
-            <defs><radialGradient id="hubG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff8a3d"/></radialGradient>
-            <filter id="hubGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs>
-            <path class="edge" pathLength="1" d="M260 92 L440 392 L80 392 Z"/>
-            <path id="sp0" class="spoke s0" pathLength="1" d="M260 92 L260 292"/><path id="sp1" class="spoke s1" pathLength="1" d="M80 392 L260 292"/><path id="sp2" class="spoke s2" pathLength="1" d="M440 392 L260 292"/>
-            <circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.10s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle><circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.35s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.45s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle><circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.70s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.80s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle>
-            <g class="node n0" data-i="0"><circle class="halo" cx="260" cy="92" r="46"/><g class="nd"><circle class="base" cx="260" cy="92" r="46"/><g transform="translate(260,92)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 015-5h3a5 5 0 015 5v1"/><path d="M16 4.6a3.5 3.5 0 010 6.8M21.5 20v-1a5 5 0 00-3.5-4.8"/></g></g></g><text class="nlabel" x="260" y="22">Gestão</text></g><g class="node n1" data-i="1"><circle class="halo" cx="80" cy="392" r="46"/><g class="nd"><circle class="base" cx="80" cy="392" r="46"/><g transform="translate(80,392)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><path d="M20 12a8 8 0 01-14 5.3M4 12A8 8 0 0118 6.7"/><path d="M18 3v4h-4M6 21v-4h4"/></g></g></g><text class="nlabel" x="80" y="466">Processos</text></g><g class="node n2" data-i="2"><circle class="halo" cx="440" cy="392" r="46"/><g class="nd"><circle class="base" cx="440" cy="392" r="46"/><g transform="translate(440,392)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><path d="M3 21h18"/><path d="M6 17v-4M12 17V9M18 17V4"/></g></g></g><text class="nlabel" x="440" y="466">Resultados</text></g>
-            <g class="hub">
-              <circle cx="260" cy="292" r="60" fill="#ff8a3d" opacity=".45" filter="url(#hubGlow)"/>
-              <circle class="pulse" cx="260" cy="292" r="58"/>
-              <circle class="hub-ring" cx="260" cy="292" r="76"/>
-              <circle cx="260" cy="292" r="58" fill="url(#hubG)"/>
-              <g transform="translate(240,256) scale(1.65)" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></g>
-              <text class="hubname" x="260" y="318">TriHub</text>
-            </g>
-          </svg>
-        </div>
-        <div class="reveal" style="--d:.15s">
-          <div class="word"><span class="w">Tri</span><div><p class="def">Os três pilares de um negócio que cresce.</p>
-            <div class="pillars" id="pillars"><button class="pillar" data-i="0">Gestão</button><button class="pillar" data-i="1">Processos</button><button class="pillar" data-i="2">Resultados</button></div>
-            <p class="pdesc" id="pdesc"></p></div></div>
-          <div class="word"><span class="w hub-w">Hub</span><div><p class="def">O centro que conecta tudo isso em um só lugar.</p><p class="pdesc" style="min-height:0">Site, pedidos, preços e promoções num lugar só, sem planilha solta.</p></div></div>
-          <div class="purpose"><small>Nosso propósito</small><p>Levar ao pequeno negócio a <b>gestão de grandes empresas</b>.</p></div>
-        </div>
+      <div class="head reveal"><h2 class="title">Quanto você paga hoje? <span class="out">Veja quanto pagaria aqui.</span></h2><p class="sub">Escolha quatro respostas e a conta aparece.</p></div>
+      <div class="eco reveal">
+        <form class="ps" id="eco" onsubmit="return false">
+          <fieldset class="pg" data-k="nicho"><legend>Qual é o seu negócio?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="plat" hidden><legend>Onde você vende hoje?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="ped" hidden><legend>Quantos pedidos saem por mês?</legend><div class="cs"></div></fieldset>
+          <fieldset class="pg" data-k="tic" hidden><legend>Qual é o valor médio de cada pedido?</legend><div class="cs"></div></fieldset>
+        </form>
+        <div class="ecoR" id="ecoR" aria-live="polite"><h3>Sua conta aparece aqui</h3><p>Comece escolhendo o seu tipo de negócio.</p></div>
       </div>
     </div>
   </section>
@@ -829,43 +782,35 @@ read();p=target;draw();loop();
     </div>
   </section>
 
-  <!-- COMPARADOR DE CUSTOS -->
-  <section class="sec" id="economia">
+  <!-- PROPÓSITO -->
+  <section class="sec why" id="proposito">
     <div class="wrap">
-      <div class="head reveal"><h2 class="title">Quanto você paga hoje? <span class="out">Veja quanto pagaria aqui.</span></h2><p class="sub">Escolha quatro respostas e a conta aparece.</p></div>
-      <div class="eco reveal">
-        <form class="ps" id="eco" onsubmit="return false">
-          <fieldset class="pg" data-k="nicho"><legend>Qual é o seu negócio?</legend><div class="cs"></div></fieldset>
-          <fieldset class="pg" data-k="plat" hidden><legend>Onde você vende hoje?</legend><div class="cs"></div></fieldset>
-          <fieldset class="pg" data-k="ped" hidden><legend>Quantos pedidos saem por mês?</legend><div class="cs"></div></fieldset>
-          <fieldset class="pg" data-k="tic" hidden><legend>Qual é o valor médio de cada pedido?</legend><div class="cs"></div></fieldset>
-        </form>
-        <div class="ecoR" id="ecoR" aria-live="polite"><h3>Sua conta aparece aqui</h3><p>Comece escolhendo o seu tipo de negócio.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ONDE PERDE VENDA -->
-  <section class="sec" id="diagnostico">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="title">Onde você está <span class="out">perdendo venda?</span></h2><p class="sub">Toque em tudo o que acontece no seu negócio.</p></div>
-      <div class="dores reveal">
-        <ul class="dor-l" id="dores">
-          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor0"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Perguntam o preço no WhatsApp e somem</span></button>
-            <div class="dor-m" id="dor0"><div><div class="dor-t"><p>Quem espera resposta pergunta em outro lugar. Muitas vezes a pessoa só queria ver foto e preço para decidir.</p><p class="sol">Seu catálogo fica aberto com foto, preço e botão de compra. Quem te chama já escolheu.</p></div></div></div></li>
-          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor1"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Respondo a mesma coisa o dia inteiro</span></button>
-            <div class="dor-m" id="dor1"><div><div class="dor-t"><p>“Tem?”, “Quanto custa?”, “Entrega aqui?”. O tempo que vai nessas respostas falta para atender quem está pronto para comprar.</p><p class="sol">O site responde sozinho, e o pedido chega no seu WhatsApp com itens, endereço e pagamento.</p></div></div></div></li>
-          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor2"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Fora do horário, ninguém atende</span></button>
-            <div class="dor-m" id="dor2"><div><div class="dor-t"><p>Tem gente que só consegue escolher à noite ou no domingo. Se não encontra você, compra de quem estiver aberto.</p><p class="sol">A loja mostra tudo e recebe o pedido a qualquer hora. Quando você abre, ele já está esperando.</p></div></div></div></li>
-          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor3"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Pago taxa em cada venda do aplicativo</span></button>
-            <div class="dor-m" id="dor3"><div><div class="dor-t"><p>Quanto mais você vende, mais o aplicativo leva. E o cliente fica sendo dele, não seu.</p><p><a href="#economia" style="color:var(--accent);text-decoration:underline;text-underline-offset:4px">Fazer a conta do meu negócio</a></p><p class="sol">No seu próprio delivery não tem taxa por venda. O valor é fixo por mês, e o cliente fala direto com você.</p></div></div></div></li>
-          <li class="dor"><button type="button" aria-expanded="false" aria-controls="dor4"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="q">Procuram no Google e não me acham</span></button>
-            <div class="dor-m" id="dor4"><div><div class="dor-t"><p>Quem procura e não encontra você encontra outra empresa. Só o Instagram nem sempre aparece nessa busca.</p><p class="sol">Um site seu, com endereço, horário e produtos, dá ao Google o que mostrar quando procurarem por você.</p></div></div></div></li>
-        </ul>
-        <div class="dor-fim" id="dorFim">
-          <div class="dor-n" id="dorN" aria-hidden="true">0</div>
-          <div aria-live="polite"><h3 id="dorH"></h3><p id="dorP"></p></div>
-          <a class="btn go" id="dorW" href="#contato">Falar com a TriHub</a>
+      <div class="head reveal"><div class="kicker">Por que TriHub</div><h2 class="title">Três pilares. <span class="out">Um só lugar.</span></h2></div>
+      <div class="why-grid">
+        <div class="reveal">
+          <svg class="tri-svg" id="triSvg" viewBox="0 0 520 490" role="img" aria-label="Gestão, processos e resultados conectados ao centro, a TriHub">
+            <defs><radialGradient id="hubG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff8a3d"/></radialGradient>
+            <filter id="hubGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+            <path class="edge" pathLength="1" d="M260 92 L440 392 L80 392 Z"/>
+            <path id="sp0" class="spoke s0" pathLength="1" d="M260 92 L260 292"/><path id="sp1" class="spoke s1" pathLength="1" d="M80 392 L260 292"/><path id="sp2" class="spoke s2" pathLength="1" d="M440 392 L260 292"/>
+            <circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.10s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle><circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.35s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.45s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle><circle class="dot" r="4" fill="#ff8a3d"><animateMotion dur="2.2s" begin="0.70s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle><circle class="dot" r="4" fill="#3fd29a"><animateMotion dur="2.2s" begin="1.80s" repeatCount="indefinite" keyPoints="0.25;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle>
+            <g class="node n0" data-i="0"><circle class="halo" cx="260" cy="92" r="46"/><g class="nd"><circle class="base" cx="260" cy="92" r="46"/><g transform="translate(260,92)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 015-5h3a5 5 0 015 5v1"/><path d="M16 4.6a3.5 3.5 0 010 6.8M21.5 20v-1a5 5 0 00-3.5-4.8"/></g></g></g><text class="nlabel" x="260" y="22">Gestão</text></g><g class="node n1" data-i="1"><circle class="halo" cx="80" cy="392" r="46"/><g class="nd"><circle class="base" cx="80" cy="392" r="46"/><g transform="translate(80,392)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><path d="M20 12a8 8 0 01-14 5.3M4 12A8 8 0 0118 6.7"/><path d="M18 3v4h-4M6 21v-4h4"/></g></g></g><text class="nlabel" x="80" y="466">Processos</text></g><g class="node n2" data-i="2"><circle class="halo" cx="440" cy="392" r="46"/><g class="nd"><circle class="base" cx="440" cy="392" r="46"/><g transform="translate(440,392)"><g class="ico" transform="translate(-14,-14) scale(1.17)"><path d="M3 21h18"/><path d="M6 17v-4M12 17V9M18 17V4"/></g></g></g><text class="nlabel" x="440" y="466">Resultados</text></g>
+            <g class="hub">
+              <circle cx="260" cy="292" r="60" fill="#ff8a3d" opacity=".45" filter="url(#hubGlow)"/>
+              <circle class="pulse" cx="260" cy="292" r="58"/>
+              <circle class="hub-ring" cx="260" cy="292" r="76"/>
+              <circle cx="260" cy="292" r="58" fill="url(#hubG)"/>
+              <g transform="translate(240,256) scale(1.65)" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></g>
+              <text class="hubname" x="260" y="318">TriHub</text>
+            </g>
+          </svg>
+        </div>
+        <div class="reveal" style="--d:.15s">
+          <div class="word"><span class="w">Tri</span><div><p class="def">Os três pilares de um negócio que cresce.</p>
+            <div class="pillars" id="pillars"><button class="pillar" data-i="0">Gestão</button><button class="pillar" data-i="1">Processos</button><button class="pillar" data-i="2">Resultados</button></div>
+            <p class="pdesc" id="pdesc"></p></div></div>
+          <div class="word"><span class="w hub-w">Hub</span><div><p class="def">O centro que conecta tudo isso em um só lugar.</p><p class="pdesc" style="min-height:0">Site, pedidos, preços e promoções num lugar só, sem planilha solta.</p></div></div>
+          <div class="purpose"><small>Nosso propósito</small><p>Levar ao pequeno negócio a <b>gestão de grandes empresas</b>.</p></div>
         </div>
       </div>
     </div>
@@ -892,7 +837,7 @@ read();p=target;draw();loop();
     <div class="foot">
       <div><a href="#topo" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d02" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="m-line" d="M4 17l6-6 4 4 6-8"/><path class="m-head" d="M15 7h5v5"/></svg></span><span class="js-brand">TriHub</span></a><p>Sites, delivery próprio e lojas online, com suporte todo mês.</p></div>
       <div><h5>O que criamos</h5><ul><li><a href="#precos">Site Cinematográfico</a></li><li><a href="#precos">Delivery Próprio</a></li><li><a href="#precos">Loja Online</a></li><li><a href="#precos">Página de Vendas</a></li></ul></div>
-      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Comparar custos</a></li><li><a href="#diagnostico">Onde perco venda</a></li><li><a href="#projetos">Nossos clientes</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a class="js-whats" href="#contato">WhatsApp</a></li><li><a href="#economia">Comparar custos</a></li><li><a href="#projetos">Nossos clientes</a></li><li><a href="admin.html" rel="nofollow">Área do dono</a></li></ul></div>
     </div>
     <div class="copy">© <span id="ano"></span> <span class="js-brand">TriHub</span> · atendimento online para todo o Brasil</div>
   </div>
@@ -1070,7 +1015,6 @@ read();p=target;draw();loop();
     if (!pl) return falta(nicho, 'Agora escolha onde você vende hoje.');
     if (pl === 'nada') {
       falta('Hoje você não paga plataforma', `Então seu custo é outro: o tempo respondendo mensagem e a venda que escapa. O site custa ${R$(TRI.mensal)} por mês, sem comissão.`);
-      ecoR.insertAdjacentHTML('beforeend', '<a class="lk" href="#diagnostico">Ver onde a venda escapa</a>');
       return botao('Falar com a TriHub', `Olá! Vim pelo site da TriHub. Tenho ${nicho} e vendo só por WhatsApp e Instagram. Quero um site próprio.`);
     }
     if (!ped) return falta(PLATS[pl].n, 'Falta dizer quantos pedidos saem por mês.');
@@ -1112,19 +1056,6 @@ read();p=target;draw();loop();
       const o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue, parcelas:n('parcelas') || 1, pix:n('pix') || 0};
       if (o.preco > 0 && o.mensal >= 0 && o.desconto >= 0 && o.desconto < 100) oferta(o);
     }).catch(() => {});
-
-  // onde perde venda: marca os problemas e leva a lista para o WhatsApp
-  const dores = [...$$('.dor')];
-  function resumo(){
-    const m = dores.filter(d => d.classList.contains('on')).map(d => d.querySelector('.q').textContent), n = m.length;
-    $('#dorN').textContent = n; $('#dorFim').classList.toggle('tem', n > 0);
-    $('#dorH').textContent = !n ? 'Marque o que você reconhece' : n === 1 ? 'ponto onde a venda escapa' : 'pontos onde a venda escapa';
-    $('#dorP').textContent = !n ? 'Ou fale direto com a gente e conte como você vende hoje.' : 'Mande sua lista e a conversa já começa pelo que importa.';
-    $('#dorW').textContent = n ? 'Enviar minha lista no WhatsApp' : 'Falar com a TriHub';
-    if (WHATSAPP) { const a = $('#dorW'); a.href = waUrl(n ? 'Olá! Vim pelo site da TriHub. Isto acontece no meu negócio:\n' + m.map(t => '• ' + t).join('\n') + '\nQuero resolver.' : MSG); a.target = '_blank'; a.rel = 'noopener'; }
-  }
-  dores.forEach(d => { const b = d.querySelector('button'); b.addEventListener('click', () => { b.setAttribute('aria-expanded', d.classList.toggle('on')); resumo(); }); });
-  resumo();
 
   // linha do tempo que acende ao rolar
   const tlBox = $('#timeline'), tlFill = $('#tlFill'), tls = $$('.tl');
