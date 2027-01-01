@@ -23,9 +23,9 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 var(--d);letter-spacing:-.035em;margin:22px
 form{display:grid;gap:20px}
 label.c{display:grid;gap:7px;font-weight:600}
 label.c small,.nota{font-weight:400;color:var(--muted);font-size:14.5px}
-input:not([type=checkbox]){width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 18px Inter,sans-serif}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input:not([type=checkbox]),select{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 18px Inter,sans-serif}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
 .liga{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 .liga input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;border-radius:20px;background:#38445a;position:relative;cursor:pointer;transition:background .2s}
 .liga input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -41,6 +41,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .of .s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:18px;font-weight:600}
 .of .s b{background:#1a0d02;color:#ffb36b;border-radius:99px;padding:6px 14px;font:700 16px var(--d)}
 .of .v{font:700 54px/1.05 var(--d);letter-spacing:-.05em;overflow-wrap:anywhere}
+.of .f{margin-top:10px;display:grid;gap:4px;font-weight:600}
 .of .m{margin-top:16px;padding-top:14px;border-top:2px solid #1a0d0233;font:700 22px var(--d)}
 @media(max-width:820px){.grade{grid-template-columns:1fr}.previa{position:static}}
 @media(max-width:380px){.dois{grid-template-columns:1fr}}
@@ -68,6 +69,10 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
           <label class="c">Preço cheio (R$)<input id="preco" inputmode="decimal" autocomplete="off"></label>
           <label class="c">Mensalidade (R$)<input id="mensal" inputmode="decimal" autocomplete="off"></label>
         </div>
+        <div class="dois">
+          <label class="c">Parcelar sem juros em até<select id="parcelas"></select></label>
+          <label class="c">Desconto no PIX (%)<input id="pix" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        </div>
         <label class="liga"><input type="checkbox" id="ativa" role="switch">Promoção ligada</label>
         <div id="promo" style="display:grid;gap:20px">
           <div class="dois">
@@ -81,7 +86,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
         <p class="msg" id="m2" role="status"></p>
       </form>
       <div class="previa"><p>Como fica no site</p>
-        <div class="of"><div class="s" id="pS"><b id="pD"></b><span id="pA"></span></div><div id="pC">De <s></s> por</div><div class="v" id="pV"></div><div class="m" id="pM"></div></div>
+        <div class="of"><div class="s" id="pS"><b id="pD"></b><span id="pA"></span></div><div id="pC">De <s></s> por</div><div class="v" id="pV"></div><div class="f"><span id="pP"></span><span id="pX"></span></div><div class="m" id="pM"></div></div>
       </div>
     </div>
   </section>
@@ -89,8 +94,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 <script>
 // Firebase da TriHub (o mesmo projeto e chave ficam em index.html)
 const PROJETO = 'trihub-7fae8', CHAVE = 'AIzaSyCEsWhNYoUrrkneSRefAVlv0-NOwHViNEM', DOC = `https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/(default)/documents/site/oferta`;
-const PADRAO = {preco:1297, desconto:40, mensal:99.9, ate:'2027-01-31', nome:'', ativa:true};
+const PADRAO = {preco:1297, desconto:40, mensal:99.9, ate:'2027-01-31', nome:'', ativa:true, parcelas:1, pix:0};
 const $ = i => document.getElementById(i);
+$('parcelas').innerHTML = '<option value="1">Não mostrar</option>' + Array.from({length:17}, (_, i) => `<option value="${i + 2}">${i + 2}x</option>`).join('');
 let mem = null;
 const sessao = {
   get(){ try { return JSON.parse(localStorage.getItem('trihub-dono')); } catch { return mem; } },
@@ -112,10 +118,11 @@ async function token(){
   if (r.status >= 500) throw Error('servidor'); if (!r.ok) throw Error('sessao');
   const j = await r.json(); sessao.set({a:j.id_token, r:j.refresh_token, fim:Date.now() + j.expires_in * 1000}); return j.id_token;
 }
-function atual(){ return {preco:le($('preco').value), mensal:le($('mensal').value), desconto:$('ativa').checked ? le($('desconto').value) : (le($('desconto').value) || 0), ate:$('ate').value, nome:$('nome').value.trim(), ativa:$('ativa').checked}; }
+function atual(){ return {preco:le($('preco').value), mensal:le($('mensal').value), desconto:$('ativa').checked ? le($('desconto').value) : (le($('desconto').value) || 0), ate:$('ate').value, nome:$('nome').value.trim(), ativa:$('ativa').checked, parcelas:+$('parcelas').value || 1, pix:$('pix').value.trim() ? le($('pix').value) : 0}; }
 function erro(o){
   if (!(o.preco > 0)) return ['preco', 'Confira o preço cheio. Exemplo: 1.297,00'];
   if (!(o.mensal >= 0)) return ['mensal', 'Confira a mensalidade. Exemplo: 99,90'];
+  if (!(o.pix >= 0 && o.pix <= 50)) return ['pix', 'O desconto no PIX precisa ficar entre 0 e 50. Deixe 0 para não mostrar.'];
   if (o.ativa && !(o.desconto > 0 && o.desconto <= 90)) return ['desconto', 'O desconto precisa ficar entre 1 e 90.'];
   if (o.ativa && !o.ate) return ['ate', 'Escolha o último dia da promoção.'];
   if (o.ativa && new Date(o.ate + 'T23:59:59-03:00') < new Date()) return ['ate', 'Esse dia já passou. Escolha outro ou desligue a promoção.'];
@@ -127,7 +134,10 @@ function previa(){
   $('pD').textContent = (o.desconto || 0).toLocaleString('pt-BR') + '% de desconto';
   $('pA').textContent = [o.nome, o.ate && 'Só até ' + new Date(o.ate + 'T12:00:00-03:00').toLocaleDateString('pt-BR', {day:'numeric', month:'long', timeZone:'America/Sao_Paulo'})].filter(Boolean).join('. ');
   $('pC').querySelector('s').textContent = 'R$ ' + num(o.preco || 0);
-  $('pV').textContent = 'R$ ' + num(Math.round((o.preco || 0) * (v ? 100 - o.desconto : 100)) / 100);
+  const total = Math.round((o.preco || 0) * (v ? 100 - o.desconto : 100)) / 100;
+  $('pV').textContent = 'R$ ' + num(total);
+  $('pP').textContent = o.parcelas > 1 ? `ou ${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '';
+  $('pX').textContent = o.pix > 0 && o.pix <= 50 ? `ou R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}% a menos)` : '';
   $('pM').textContent = '+ R$ ' + num(o.mensal || 0) + ' por mês';
 }
 async function abre(){
@@ -135,11 +145,11 @@ async function abre(){
   let o = PADRAO;
   try {
     const r = await fetch(DOC + '?key=' + CHAVE, {cache:'no-store'});
-    if (r.ok){ const f = (await r.json()).fields, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue ?? 0); o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue}; }
+    if (r.ok){ const f = (await r.json()).fields, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue ?? 0); o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue, parcelas:n('parcelas') || 1, pix:n('pix')}; }
     else if (r.status !== 404) throw 0;
     diz('m2', ''); $('salvar').disabled = false;
   } catch { diz('m2', 'Não deu para carregar os valores salvos. Atualize a página antes de mudar algo.', 'er'); }
-  $('preco').value = num(o.preco); $('mensal').value = num(o.mensal); $('desconto').value = String(o.desconto).replace('.', ','); $('ate').value = o.ate; $('nome').value = o.nome; $('ativa').checked = o.ativa; previa();
+  $('preco').value = num(o.preco); $('mensal').value = num(o.mensal); $('desconto').value = String(o.desconto).replace('.', ','); $('ate').value = o.ate; $('nome').value = o.nome; $('ativa').checked = o.ativa; $('parcelas').value = o.parcelas; $('pix').value = String(o.pix).replace('.', ','); previa();
 }
 function fecha(t){ sessao.set(null); $('painel').hidden = $('sair').hidden = true; $('login').hidden = false; diz('m1', t || '', t ? 'er' : ''); }
 
@@ -160,7 +170,7 @@ $('oferta').onsubmit = async e => {
   e.preventDefault(); const o = atual(), x = erro(o); if (x){ diz('m2', x[1], 'er'); return $(x[0]).focus(); }
   const b = $('salvar'); b.disabled = true; diz('m2', 'Salvando…');
   try {
-    const f = {preco:{doubleValue:o.preco}, mensal:{doubleValue:o.mensal}, desconto:{doubleValue:o.desconto}, ate:{stringValue:o.ate}, nome:{stringValue:o.nome}, ativa:{booleanValue:o.ativa}};
+    const f = {preco:{doubleValue:o.preco}, mensal:{doubleValue:o.mensal}, desconto:{doubleValue:o.desconto}, ate:{stringValue:o.ate}, nome:{stringValue:o.nome}, ativa:{booleanValue:o.ativa}, parcelas:{integerValue:String(o.parcelas)}, pix:{doubleValue:o.pix}};
     const r = await fetch(DOC + '?key=' + CHAVE, {method:'PATCH', headers:{Authorization:'Bearer ' + await token(), 'Content-Type':'application/json'}, body:JSON.stringify({fields:f})});
     if (r.status === 401) throw Error('sessao'); if (r.status === 403) throw Error('Esta conta não pode mudar os preços da TriHub.'); if (!r.ok) throw Error('servidor');
     diz('m2', 'Publicado. Quem abrir o site agora já vê o novo preço.', 'ok');

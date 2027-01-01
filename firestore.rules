@@ -5,9 +5,11 @@ service cloud.firestore {
     match /site/oferta {
       allow get: if true;
       allow create, update: if request.auth != null && request.auth.uid == 'VhNC20mdetQazMWkqsfETsJRjp72'
-        && request.resource.data.keys().hasOnly(['preco', 'mensal', 'desconto', 'ate', 'nome', 'ativa'])
+        && request.resource.data.keys().hasOnly(['preco', 'mensal', 'desconto', 'ate', 'nome', 'ativa', 'parcelas', 'pix'])
         && request.resource.data.preco > 0 && request.resource.data.mensal >= 0
-        && request.resource.data.desconto >= 0 && request.resource.data.desconto <= 90;
+        && request.resource.data.desconto >= 0 && request.resource.data.desconto <= 90
+        && request.resource.data.get('parcelas', 1) >= 1 && request.resource.data.get('parcelas', 1) <= 18
+        && request.resource.data.get('pix', 0) >= 0 && request.resource.data.get('pix', 0) <= 50;
     }
     // Todo o resto fica fechado.
     match /{document=**} {

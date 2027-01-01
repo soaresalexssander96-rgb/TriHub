@@ -215,6 +215,7 @@
   .de s{text-decoration-thickness:2px}
   .por{font:700 clamp(52px,6.6vw,86px)/1 var(--display);letter-spacing:-.055em;white-space:nowrap;margin:2px 0 6px}
   .por small{font-size:.42em;letter-spacing:-.02em;margin-right:.18em;vertical-align:.75em}
+  .formas{display:grid;gap:4px;font-weight:600;font-size:18px;margin-bottom:8px}.formas:not(:has(span:not([hidden]))){display:none}.formas [hidden]{display:none}
   .oferta .uma{font-size:17px;font-weight:500}
   .mens{margin:24px 0;padding-top:20px;border-top:2px solid #1a0d0233}
   .mens b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.035em}
@@ -775,6 +776,7 @@ read();p=target;draw();loop();
           <div class="promo js-promo"><b id="promoSelo">40% de desconto</b><span id="promoAte">Só até 31 de janeiro</span></div>
           <div class="de js-promo">De <s class="js-cheio">R$ 1.297,00</s> por</div>
           <div class="por" id="por"><small>R$</small>778,20</div>
+          <div class="formas"><span id="parc" hidden></span><span id="pix" hidden></span></div>
           <div class="uma">para criar o seu site, uma vez só</div>
           <div class="mens"><b><span id="mens" style="font-size:1em">+ R$ 99,90</span> <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
           <a class="btn" id="quero" href="#contato">Quero o meu</a>
@@ -893,7 +895,7 @@ read();p=target;draw();loop();
   const BRAND = 'TriHub';
   const WHATSAPP = '5545998059555';
   // >>> PREÇOS: o dono edita em admin.html. Estes valores só valem se o banco não responder.
-  const OFERTA = {preco:1297, desconto:40, mensal:99.90, ate:'2027-01-31', nome:'', ativa:true};
+  const OFERTA = {preco:1297, desconto:40, mensal:99.90, ate:'2027-01-31', nome:'', ativa:true, parcelas:1, pix:0};
   const MSG = 'Olá! Vi o site e quero saber mais.';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1002,6 +1004,9 @@ read();p=target;draw();loop();
     $('#por').innerHTML = '<small>R$</small>' + num(total);
     $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(total));
     $$('.js-cheio').forEach(e => e.textContent = 'R$ ' + num(o.preco));
+    const mostra = (id, t) => { $(id).textContent = t; $(id).hidden = !t; };
+    mostra('#parc', o.parcelas > 1 ? `ou ${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '');
+    mostra('#pix', o.pix > 0 ? `ou R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}% a menos)` : '');
     $('#mens').textContent = '+ R$ ' + num(o.mensal);
     $$('.js-promo').forEach(e => e.hidden = !vale);
     $('#promoSelo').textContent = o.desconto.toLocaleString('pt-BR') + '% de desconto';
@@ -1018,7 +1023,7 @@ read();p=target;draw();loop();
     .then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return;
       const f = j.fields || {}, n = k => Number(f[k]?.doubleValue ?? f[k]?.integerValue);
-      const o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue};
+      const o = {preco:n('preco'), desconto:n('desconto'), mensal:n('mensal'), ate:f.ate?.stringValue || '', nome:f.nome?.stringValue || '', ativa:!!f.ativa?.booleanValue, parcelas:n('parcelas') || 1, pix:n('pix') || 0};
       if (o.preco > 0 && o.mensal >= 0 && o.desconto >= 0 && o.desconto < 100) oferta(o);
     }).catch(() => {});
 
