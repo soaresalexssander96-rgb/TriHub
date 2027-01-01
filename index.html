@@ -280,7 +280,7 @@
   .dor-fim .btn{width:100%;justify-content:center;text-align:center}
 
   /* projetos */
-  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),border-color .3s,opacity 1s var(--ease);transform-style:preserve-3d}
   .proj:hover{border-color:#ff8a3d55}
   .proj .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),#ffffff12,transparent 40%);opacity:0;transition:opacity .3s;z-index:2}
@@ -288,7 +288,7 @@
   .pv-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0c1018;border-bottom:1px solid var(--line)}
   .pv-bar i{width:8px;height:8px;border-radius:50%;background:#2a3446}
   .pv-bar span{margin-left:6px;flex:1;background:var(--card-2);border-radius:6px;font-size:11px;color:var(--muted);padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .preview{position:relative;height:220px;overflow:hidden;background:#0c1018}
+  .preview{position:relative;height:clamp(220px,24vw,320px);overflow:hidden;background:#0c1018}
   .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px}
   .fallback h4{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
   .cov-a{background:radial-gradient(circle at 80% 10%,#ffb34766,transparent 50%),linear-gradient(135deg,#141414,#2e1c0c)}
@@ -793,6 +793,12 @@ read();p=target;draw();loop();
           <div class="pv-bar"><i></i><i></i><i></i><span>ricardogarage.vercel.app</span></div>
           <div class="preview"><div class="fallback cov-d"><h4>Ricardo Garage</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
           <div class="pbody"><span class="tag">Carros e motos</span><h3>Ricardo Garage</h3><p>Estoque com fotos, link próprio para cada veículo e painel para o dono publicar e destacar ofertas.</p></div>
+        </button>
+        <button class="proj reveal" style="--d:.36s" data-url="https://brazollasgrill-delivery.vercel.app/" data-shot="brazollas" data-title="Brazollas Grill">
+          <span class="shine"></span>
+          <div class="pv-bar"><i></i><i></i><i></i><span>brazollasgrill-delivery.vercel.app</span></div>
+          <div class="preview"><div class="fallback cov-d"><h4>Brazollas Grill</h4></div><span class="open-tag">Abrir aqui ↗</span></div>
+          <div class="pbody"><span class="tag">Hamburgueria</span><h3>Brazollas Grill</h3><p>O hambúrguer se monta na brasa conforme a tela rola. Cardápio, combos e pedido pelo WhatsApp.</p></div>
         </button>
       </div>
     </div>
