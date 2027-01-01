@@ -215,7 +215,7 @@
   .de s{text-decoration-thickness:2px}
   .por{font:700 clamp(52px,6.6vw,86px)/1 var(--display);letter-spacing:-.055em;white-space:nowrap;margin:2px 0 6px}
   .por small{font-size:.42em;letter-spacing:-.02em;margin-right:.18em;vertical-align:.75em}
-  .formas{display:grid;gap:4px;font-weight:600;font-size:18px;margin-bottom:8px}.formas:not(:has(span:not([hidden]))){display:none}.formas [hidden]{display:none}
+  .formas{display:grid;justify-items:start;gap:10px;font-size:18px;line-height:1.3;margin:6px 0 14px}.formas span{display:flex;align-items:center;gap:10px}.formas b{font-weight:600}@media(max-width:480px){.formas{font-size:16.5px}}.formas svg{flex:none;width:24px;height:24px}#pix{background:#0a6b47;color:#fff;border-radius:12px;padding:10px 14px}.formas:not(:has(span:not([hidden]))){display:none}.formas span[hidden]{display:none}
   .oferta .uma{font-size:17px;font-weight:500}
   .mens{margin:24px 0;padding-top:20px;border-top:2px solid #1a0d0233}
   .mens b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.035em}
@@ -776,7 +776,7 @@ read();p=target;draw();loop();
           <div class="promo js-promo"><b id="promoSelo">40% de desconto</b><span id="promoAte">Só até 31 de janeiro</span></div>
           <div class="de js-promo">De <s class="js-cheio">R$ 1.297,00</s> por</div>
           <div class="por" id="por"><small>R$</small>778,20</div>
-          <div class="formas"><span id="parc" hidden></span><span id="pix" hidden></span></div>
+          <div class="formas"><span id="parc" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 9.5h20M6 15h4"/></svg><b></b></span><span id="pix" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><b></b></span></div>
           <div class="uma">para criar o seu site, uma vez só</div>
           <div class="mens"><b><span id="mens" style="font-size:1em">+ R$ 99,90</span> <span>por mês</span></b><p>Manutenção: ajustes no site e suporte pelo WhatsApp.</p></div>
           <a class="btn" id="quero" href="#contato">Quero o meu</a>
@@ -1004,9 +1004,9 @@ read();p=target;draw();loop();
     $('#por').innerHTML = '<small>R$</small>' + num(total);
     $$('.js-valor').forEach(e => e.textContent = 'R$ ' + num(total));
     $$('.js-cheio').forEach(e => e.textContent = 'R$ ' + num(o.preco));
-    const mostra = (id, t) => { $(id).textContent = t; $(id).hidden = !t; };
-    mostra('#parc', o.parcelas > 1 ? `ou ${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '');
-    mostra('#pix', o.pix > 0 ? `ou R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}% a menos)` : '');
+    const mostra = (id, t) => { $(id + ' b').textContent = t; $(id).hidden = !t; };
+    mostra('#parc', o.parcelas > 1 ? `${o.parcelas}x de R$ ${num(total / o.parcelas)} sem juros` : '');
+    mostra('#pix', o.pix > 0 ? `R$ ${num(Math.round(total * (100 - o.pix)) / 100)} no PIX (${o.pix.toLocaleString('pt-BR')}%\u00a0a\u00a0menos)` : '');
     $('#mens').textContent = '+ R$ ' + num(o.mensal);
     $$('.js-promo').forEach(e => e.hidden = !vale);
     $('#promoSelo').textContent = o.desconto.toLocaleString('pt-BR') + '% de desconto';
